@@ -1,0 +1,32 @@
+{
+  "run_id": "repro-v1-rerun-full-lr0.002-s0-20261120-152119-p11835",
+  "status": "running",
+  "note": "rerun-test",
+  "config_sha": "c35b3772b562",
+  "code_sha": "86e7429e4d8e",
+  "variant": "full",
+  "commit": "324ce5ae5d3cd75bf9794317a24d27f31e4c9bad",
+  "dirty": true,
+  "host": "agent-box",
+  "python": "3.12.15",
+  "torch": "2.8.0+cu128",
+  "platform": "Linux-5.15.0-91-generic-x86_64-with-glibc2.36",
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "argv": [
+    "/workspace/8006/attnres_repro/src/attnres/train.py",
+    "--config",
+    "configs/base.yaml",
+    "--set",
+    "group=repro-v1-rerun",
+    "train.seed=0",
+    "train.lr=2e-3",
+    "model.residual=full",
+    "train.save_ckpt=true",
+    "train.ckpt_dir=/data/extra/weights/cisc8006",
+    "--note",
+    "rerun-test",
+    "--final-test"
+  ],
+  "start_time": "2026-11-20T15:21:19"
+}

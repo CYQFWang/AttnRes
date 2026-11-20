@@ -1,0 +1,8 @@
+[repro-v1-rerun-full-lr0.002-s0-20261120-152119-p11835] non-embedding params 28,349,568 | device cuda | accum 4
+step     0 loss 10.8896 lr 2.00e-05 gnorm 8.28 44,555 tok/s
+step    20 loss 8.4181 lr 4.20e-04 gnorm 1.69 47,362 tok/s
+step    40 loss 6.8801 lr 8.20e-04 gnorm 1.21 47,690 tok/s
+step    60 loss 6.5393 lr 1.22e-03 gnorm 1.16 47,687 tok/s
+step    80 loss 6.2556 lr 1.62e-03 gnorm 2.55 47,692 tok/s
+step   100 loss 6.0209 lr 2.00e-03 gnorm 1.29 47,698 tok/s
+step   120 loss 5.8448 lr 2.00e-03 gnorm 0.59 47,695 tok/s
