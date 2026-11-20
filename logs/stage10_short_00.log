@@ -1,0 +1,8 @@
+[scale-v1-XL-baseline-lr0.001-s2-20261120-182942-p480] non-embedding params 113,271,552 | device cuda | accum 4
+step     0 loss 10.9534 lr 1.00e-05 gnorm 11.62 77,175 tok/s
+step    20 loss 7.9049 lr 2.10e-04 gnorm 2.06 87,587 tok/s
+step    40 loss 6.7070 lr 4.10e-04 gnorm 1.09 87,476 tok/s
+step    60 loss 6.3933 lr 6.10e-04 gnorm 1.49 87,423 tok/s
+step    80 loss 6.2236 lr 8.10e-04 gnorm 0.86 87,379 tok/s
+step   100 loss 5.9513 lr 1.00e-03 gnorm 0.46 87,283 tok/s
+step   120 loss 5.7857 lr 1.00e-03 gnorm 0.89 87,272 tok/s

@@ -242,13 +242,38 @@ def train(cfg: dict, note: str = "", final_test: bool = False) -> dict:
                     "depth_entropy": depth_entropy(dyn.get("depth_weights"))}
 
         mlog = open(out / "metrics.jsonl", "w")
-        rec = do_eval(0)
-        mlog.write(json.dumps({"type": "eval", **rec}) + "\n")
-        initial_val = rec["val_loss"]
-        grad_hist = []
+        mlines = []
+
+        def W(line):  # every metrics line is also kept for the resume state
+            mlog.write(line); mlines.append(line)
+
+        # ---- optional resume (train.resume_every > 0): state keyed by the resolved-config hash
+        every = int(tc.get("resume_every", 0) or 0)
+        rpath = Path(os.path.expandvars(str(tc.get("resume_dir", "/data/extra/weights/cisc8006/resume")))) / f"{cfg_sha}.pt"
+        start_step = 0
+        if every and rpath.exists():
+            stt = torch.load(rpath, map_location=device, weights_only=False)
+            model.load_state_dict(stt["model"]); opt.load_state_dict(stt["opt"])
+            sampler.rng.bit_generator.state = stt["sampler_rng"]
+            if objective == "mlm" and stt.get("train_gen") is not None:
+                train_gen.set_state(stt["train_gen"])
+            start_step, grad_hist, tokens_seen, initial_val = stt["step"], stt["grad_hist"], stt["tokens_seen"], stt["initial_val"]
+            for line in stt["mlines"]:
+                W(line)
+            meta["resumed_from"] = {"step": start_step, "run_id": stt["run_id"], "file": str(rpath)}
+            (out / "meta.json").write_text(json.dumps(meta, indent=2))
+            print(f"[{run_id}] resumed at step {start_step} from {stt['run_id']}")
+        else:
+            rec = do_eval(0)
+            W(json.dumps({"type": "eval", **rec}) + "\n")
+            initial_val = rec["val_loss"]
+            grad_hist = []
         t_last = time.time()
         model.train()
-        for step in range(tc["max_steps"]):
+        crash_at = int(os.environ.get("ATTNRES_TEST_CRASH_AT_STEP", -1))  # test hook for the resume check
+        for step in range(start_step, tc["max_steps"]):
+            if step == crash_at:
+                raise RuntimeError(f"test crash at step {step}")
             lr = lr_at(step, tc)
             for g in opt.param_groups:
                 g["lr"] = lr * g.get("lr_mult", 1.0)
@@ -275,20 +300,29 @@ def train(cfg: dict, note: str = "", final_test: bool = False) -> dict:
                 dt = time.time() - t_last
                 t_last = time.time()
                 tps = tc["global_batch"] * mc.seq_len * (tc["log_interval"] if step else 1) / max(dt, 1e-9)
-                mlog.write(json.dumps({"type": "train", "step": step, "loss": loss_acc, "lr": lr,
-                                       "grad_norm": gnorm, "tok_per_s": tps}) + "\n")
+                W(json.dumps({"type": "train", "step": step, "loss": loss_acc, "lr": lr,
+                              "grad_norm": gnorm, "tok_per_s": tps}) + "\n")
                 mlog.flush()
                 print(f"step {step:5d} loss {loss_acc:.4f} lr {lr:.2e} gnorm {gnorm:.2f} {tps:,.0f} tok/s")
             if (step + 1) % tc["eval_interval"] == 0 and step + 1 < tc["max_steps"]:
                 rec = do_eval(step + 1)
-                mlog.write(json.dumps({"type": "eval", **rec}) + "\n")
+                W(json.dumps({"type": "eval", **rec}) + "\n")
                 print(f"  eval step {step + 1}: val_loss {rec['val_loss']:.4f}")
+            if every and (step + 1) % every == 0 and step + 1 < tc["max_steps"]:
+                mlog.flush()
+                rpath.parent.mkdir(parents=True, exist_ok=True)
+                tmp = rpath.with_suffix(f".tmp{os.getpid()}")
+                torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "sampler_rng": sampler.rng.bit_generator.state,
+                            "train_gen": train_gen.get_state() if objective == "mlm" else None, "step": step + 1,
+                            "grad_hist": grad_hist, "tokens_seen": tokens_seen, "initial_val": initial_val,
+                            "mlines": list(mlines), "run_id": run_id}, tmp)
+                os.replace(tmp, rpath)
 
         # ------------------------------------------------------ final evaluation
         final_ev = evaluate_lm_(fwd, splits["validation"], mc.seq_len, tc["eval_batch"], device,
                                tc.get("eval_max_windows"), autocast)
-        mlog.write(json.dumps({"type": "eval", "step": tc["max_steps"], "val_loss": final_ev["loss"],
-                               "val_ppl": final_ev["ppl"]}) + "\n")
+        W(json.dumps({"type": "eval", "step": tc["max_steps"], "val_loss": final_ev["loss"],
+                      "val_ppl": final_ev["ppl"]}) + "\n")
         mlog.close()
         dyn = dyn_collect(tc["dyn_batches"])
         k = tc.get("grad_avg_last", 20)
@@ -316,6 +350,8 @@ def train(cfg: dict, note: str = "", final_test: bool = False) -> dict:
             final["ckpt"] = str(ck)
         (out / "final.json").write_text(json.dumps(final, indent=2))
         meta["status"] = "ok"
+        if every and rpath.exists():
+            rpath.unlink()  # finished: the resume state is no longer needed
         row.update(status="ok", val_loss=f"{final['val_loss']:.5f}", val_ppl=f"{final['val_ppl']:.3f}",
                    test_loss=final.get("test_loss", ""), test_ppl=final.get("test_ppl", ""))
         print(f"[{run_id}] done: val_loss {final['val_loss']:.4f} (init {initial_val:.4f}) in {runtime/60:.1f} min")

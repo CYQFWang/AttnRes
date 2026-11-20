@@ -1,0 +1,30 @@
+# re-queued after container disconnect (PROTOCOL §17/§18 jobs, unchanged)
+--set group=scale-v1-XL train.seed=2 train.lr=1e-3 model.residual=baseline model.n_layer=16 model.d_model=768 model.n_head=12 model.ffn_hidden=2048 --note scale
+--set group=mlm-improve train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=mlm-improve train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=mlm-improve train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=mlm-v1 train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block --note mlm-extra-seeds
+--set group=mlm-v1 train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=baseline --note mlm-extra-seeds
+--set group=mlm-v1 train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block --note mlm-extra-seeds
+--set group=mlm-v1 train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=baseline --note mlm-extra-seeds
+--set group=mlm-improve-abl train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.03 --note D4-abl
+--set group=mlm-improve-abl train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.3 --note D4-abl
+--set group=mlm-improve-abl train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.03 --note D4-abl
+--set group=mlm-improve-abl train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.3 --note D4-abl
+--set group=mlm-improve-abl train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.03 --note D4-abl
+--set group=mlm-improve-abl train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.3 --note D4-abl
+--set group=mlm-improve-d5 train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_kernel=static --note D5-confirm
+--set group=mlm-improve-d5 train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_kernel=static --note D5-confirm
+--set group=mlm-improve-d5 train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_kernel=static --note D5-confirm
+--set group=clm-check train.seed=1 train.lr=2e-3 model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=clm-check train.seed=2 train.lr=2e-3 model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=clm-check train.seed=3 train.lr=2e-3 model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+vit:--group vit-d --residual block --seed 0 --epochs 15 --warmup-epochs 2 --depth-query-lr-mult 0.1 --note D4-dqlr0.1
+vit:--group vit-d --residual block --seed 1 --epochs 15 --warmup-epochs 2 --depth-query-lr-mult 0.1 --note D4-dqlr0.1
+vit:--group vit-d --residual block --seed 2 --epochs 15 --warmup-epochs 2 --depth-query-lr-mult 0.1 --note D4-dqlr0.1
+vit:--group vit-d60 --residual block --seed 0 --depth-query-lr-mult 0.1 --note D4-vit60
+vit:--group vit-d2a --residual block --seed 0 --depth-query-lr-mult 0.1 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note D4-vitc2a
+vit:--group vit-d60 --residual block --seed 1 --depth-query-lr-mult 0.1 --note D4-vit60
+vit:--group vit-d2a --residual block --seed 1 --depth-query-lr-mult 0.1 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note D4-vitc2a
+vit:--group vit-d60 --residual block --seed 2 --depth-query-lr-mult 0.1 --note D4-vit60
+vit:--group vit-d2a --residual block --seed 2 --depth-query-lr-mult 0.1 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note D4-vitc2a

@@ -41,6 +41,7 @@ def main():
     ap.add_argument("--after-stage", default=None)
     ap.add_argument("--n-after", type=int, default=0)
     ap.add_argument("--est-min", type=float, default=30)
+    ap.add_argument("--gpus", default="0,1,2,3,4,5,6,7", help="only these GPUs may be used")
     a = ap.parse_args()
     stage = Path(a.jobs).stem
     jobs = [l.strip() for l in open(a.jobs) if l.strip() and not l.startswith("#")]
@@ -60,7 +61,7 @@ def main():
                 log({"stage": stage, "event": "skipped-deadline", "job": ji, "args": jobs[ji]})
             pending = []
         for g in free_gpus():
-            if not pending or g in running:
+            if not pending or g in running or g not in a.gpus.split(","):
                 continue
             ji = pending.pop(0)
             line = jobs[ji]

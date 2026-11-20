@@ -1,0 +1,33 @@
+{
+  "run_id": "mlm-improve-block-S4-bidir-dqlr0.1-lr0.002-s2-20261120-181040-p24029",
+  "status": "killed",
+  "note": "D4-dqlr0.1",
+  "config_sha": "e5f7cd6c74f1",
+  "code_sha": "86e7429e4d8e",
+  "variant": "block-S4-bidir-dqlr0.1",
+  "commit": "859aa7890f2cd974a90626da6aedca6199ddaa32",
+  "dirty": true,
+  "host": "agent-box",
+  "python": "3.12.15",
+  "torch": "2.8.0+cu128",
+  "platform": "Linux-5.15.0-91-generic-x86_64-with-glibc2.36",
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "argv": [
+    "/workspace/8006/attnres_repro/src/attnres/train.py",
+    "--config",
+    "configs/base.yaml",
+    "--set",
+    "group=mlm-improve",
+    "train.seed=2",
+    "train.lr=2e-3",
+    "model.causal=false",
+    "train.objective=mlm",
+    "model.residual=block",
+    "train.depth_query_lr_mult=0.1",
+    "--note",
+    "D4-dqlr0.1"
+  ],
+  "start_time": "2026-11-20T18:10:40",
+  "killed_note": "container disconnect ~2026-11-20 18:15 UTC"
+}

@@ -1,2 +1,3 @@
 {"note": "first lrsweep attempt 17:30 failed before run creation: lr override parsed as string by YAML (1e-3); fixed in load_config; see logs/queue.jsonl"}
 {"t": "2026-11-19 17:57", "note": "1-epoch ViT functional check (vit-smoke-cpu, runs_smoke/) ran on GPU 0 for ~30 s while stage-3 job 0 (full s0) was running there; may have slowed that run slightly (runtime only, not results)."}
+{"t": "2026-11-20 18:30", "note": "container disconnect ~18:15 UTC killed all processes incl. stage8/stage9 orchestrators and the watchdog; 8 runs marked killed in the registry and re-queued; watchdog restarted with the same deadline (00:17)."}

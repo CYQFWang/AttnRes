@@ -1,6 +1,6 @@
 {
   "run_id": "fineweb-v1-block-S4-lr0.002-s1-20261120-170919-p20030",
-  "status": "running",
+  "status": "killed",
   "note": "fineweb",
   "config_sha": "4872aaa05b36",
   "code_sha": "86e7429e4d8e",
@@ -29,5 +29,6 @@
     "--note",
     "fineweb"
   ],
-  "start_time": "2026-11-20T17:09:19"
+  "start_time": "2026-11-20T17:09:19",
+  "killed_note": "container disconnect ~2026-11-20 18:15 UTC"
 }

@@ -1,0 +1,8 @@
+[mlm-improve-block-S4-bidir-dqlr0.1-lr0.002-s2-20261120-182941-p481] non-embedding params 28,349,568 | device cuda | accum 4
+step     0 loss 10.7710 lr 2.00e-05 gnorm 25.38 77,825 tok/s
+step    20 loss 8.7138 lr 4.20e-04 gnorm 2.18 86,545 tok/s
+step    40 loss 7.2827 lr 8.20e-04 gnorm 1.96 86,575 tok/s
+step    60 loss 7.1282 lr 1.22e-03 gnorm 3.33 86,490 tok/s
+step    80 loss 7.1989 lr 1.62e-03 gnorm 1.91 86,571 tok/s
+step   100 loss 6.9560 lr 2.00e-03 gnorm 4.32 86,591 tok/s
+step   120 loss 6.6990 lr 2.00e-03 gnorm 2.78 85,880 tok/s
