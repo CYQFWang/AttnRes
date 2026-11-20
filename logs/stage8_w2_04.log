@@ -2,3 +2,7 @@
 step     0 loss 10.9890 lr 1.00e-05 gnorm 13.64 44,312 tok/s
 step    20 loss 7.8039 lr 2.10e-04 gnorm 1.37 47,909 tok/s
 step    40 loss 6.5564 lr 4.10e-04 gnorm 0.76 47,887 tok/s
+step    60 loss 6.2163 lr 6.10e-04 gnorm 0.99 47,877 tok/s
+step    80 loss 5.8633 lr 8.10e-04 gnorm 1.03 47,871 tok/s
+step   100 loss 5.6487 lr 1.00e-03 gnorm 0.91 47,864 tok/s
+step   120 loss 5.4127 lr 1.00e-03 gnorm 1.76 47,869 tok/s
