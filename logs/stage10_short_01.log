@@ -6,3 +6,9 @@ step    60 loss 7.1282 lr 1.22e-03 gnorm 3.33 86,490 tok/s
 step    80 loss 7.1989 lr 1.62e-03 gnorm 1.91 86,571 tok/s
 step   100 loss 6.9560 lr 2.00e-03 gnorm 4.32 86,591 tok/s
 step   120 loss 6.6990 lr 2.00e-03 gnorm 2.78 85,880 tok/s
+step   140 loss 6.3447 lr 2.00e-03 gnorm 2.68 86,522 tok/s
+step   160 loss 6.1289 lr 1.99e-03 gnorm 1.20 86,573 tok/s
+step   180 loss 5.7315 lr 1.99e-03 gnorm 4.65 86,621 tok/s
+  eval step 200: val_loss 5.5173
+step   200 loss 5.5117 lr 1.98e-03 gnorm 4.10 76,558 tok/s
+step   220 loss 5.2215 lr 1.98e-03 gnorm 1.93 86,591 tok/s

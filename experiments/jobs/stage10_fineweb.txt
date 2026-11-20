@@ -1,0 +1,5 @@
+# FineWeb re-run after container disconnect, with resume state every 1000 steps (no effect on results)
+--set group=fineweb-v1 train.seed=0 train.lr=2e-3 model.residual=block data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 train.resume_every=1000 --note fineweb
+--set group=fineweb-v1 train.seed=1 train.lr=2e-3 model.residual=block data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 train.resume_every=1000 --note fineweb
+--set group=fineweb-v1 train.seed=2 train.lr=2e-3 model.residual=block data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 train.resume_every=1000 --note fineweb
+--set group=fineweb-v1 train.seed=2 train.lr=2e-3 model.residual=baseline data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 train.resume_every=1000 --note fineweb

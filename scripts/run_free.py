@@ -35,6 +35,20 @@ def free_gpus():
     return [l.split(",")[0].strip() for l in out.strip().splitlines() if int(l.split(",")[1]) < 1000]
 
 
+def done_sha(line):
+    """config_sha a job line would get (same recipe as attnres.train) -> skip it if already ok in the registry."""
+    import csv, hashlib, yaml
+    sys.path.insert(0, "src")
+    from attnres.train import load_config
+    toks = shlex.split(line)
+    sets = toks[toks.index("--set") + 1:] if "--set" in toks else []
+    sets = sets[:next((i for i, t in enumerate(sets) if t.startswith("--")), len(sets))]
+    cfg = load_config("configs/base.yaml", sets)
+    sha = hashlib.sha256(yaml.safe_dump(cfg, sort_keys=True).encode()).hexdigest()[:12]
+    ok = {r["config_sha"] for r in csv.DictReader(open("experiments/registry.csv")) if r["status"] == "ok"}
+    return sha in ok
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", required=True)
@@ -42,6 +56,7 @@ def main():
     ap.add_argument("--n-after", type=int, default=0)
     ap.add_argument("--est-min", type=float, default=30)
     ap.add_argument("--gpus", default="0,1,2,3,4,5,6,7", help="only these GPUs may be used")
+    ap.add_argument("--skip-done", action="store_true", help="skip LM jobs whose config already has an ok run")
     a = ap.parse_args()
     stage = Path(a.jobs).stem
     jobs = [l.strip() for l in open(a.jobs) if l.strip() and not l.startswith("#")]
@@ -50,6 +65,11 @@ def main():
             time.sleep(30)
     deadline = float(Path("logs/deadline.txt").read_text().split()[0]) if Path("logs/deadline.txt").exists() else float("inf")
     running, pending = {}, list(range(len(jobs)))
+    if a.skip_done:
+        skip = [i for i in pending if not jobs[i].startswith("vit:") and done_sha(jobs[i])]
+        for i in skip:
+            log({"stage": stage, "event": "skipped-done", "job": i, "args": jobs[i]})
+        pending = [i for i in pending if i not in skip]
     env = dict(os.environ, PYTHONPATH="src", PYTHONUNBUFFERED="1")
     while pending or running:
         for g, (p, ji) in list(running.items()):
