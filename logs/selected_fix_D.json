@@ -1,0 +1,13 @@
+{
+  "rule": "PROTOCOL \u00a717 W1c",
+  "block_bidir_mean_s01": 3.22778,
+  "pilot_means": {
+    "D6-full": 2.752075,
+    "D1-lr1e-3": 2.952535,
+    "D2-cap5": 2.734495,
+    "D3-cap2": 2.5648850000000003,
+    "D4-dqlr0.1": 2.506325,
+    "D5-static": 2.5096600000000002
+  },
+  "chosen": "D4-dqlr0.1"
+}

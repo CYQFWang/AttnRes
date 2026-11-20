@@ -1,6 +1,6 @@
 {
   "run_id": "paperabl-v1-full-sigmoid-lr0.002-s1-20261120-152119-p11833",
-  "status": "running",
+  "status": "ok",
   "note": "paperabl-sigmoid",
   "config_sha": "db52118a31a1",
   "code_sha": "86e7429e4d8e",
@@ -26,5 +26,8 @@
     "--note",
     "paperabl-sigmoid"
   ],
-  "start_time": "2026-11-20T15:21:19"
+  "start_time": "2026-11-20T15:21:19",
+  "params_non_embedding": 28349568,
+  "params_total": 47666304,
+  "runtime_s": 2670.0235497951508
 }

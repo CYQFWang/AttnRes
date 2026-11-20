@@ -1,6 +1,6 @@
 {
   "run_id": "repro-v1-rerun-full-lr0.002-s0-20261120-152119-p11835",
-  "status": "running",
+  "status": "ok",
   "note": "rerun-test",
   "config_sha": "c35b3772b562",
   "code_sha": "86e7429e4d8e",
@@ -28,5 +28,8 @@
     "rerun-test",
     "--final-test"
   ],
-  "start_time": "2026-11-20T15:21:19"
+  "start_time": "2026-11-20T15:21:19",
+  "params_non_embedding": 28349568,
+  "params_total": 47666304,
+  "runtime_s": 2588.218240261078
 }

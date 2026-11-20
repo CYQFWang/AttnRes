@@ -1,0 +1,11 @@
+[fineweb-v1-baseline-lr0.002-s1-20261120-170919-p20036] non-embedding params 28,324,224 | device cuda | accum 4
+step     0 loss 10.9190 lr 1.00e-05 gnorm 7.57 75,966 tok/s
+step    20 loss 9.3863 lr 2.10e-04 gnorm 1.82 163,068 tok/s
+step    40 loss 7.7258 lr 4.10e-04 gnorm 1.98 163,396 tok/s
+step    60 loss 7.0083 lr 6.10e-04 gnorm 0.55 163,406 tok/s
+step    80 loss 6.7841 lr 8.10e-04 gnorm 0.58 163,335 tok/s
+step   100 loss 6.5150 lr 1.01e-03 gnorm 0.82 163,341 tok/s
+step   120 loss 6.4845 lr 1.21e-03 gnorm 0.84 163,305 tok/s
+step   140 loss 6.2480 lr 1.41e-03 gnorm 0.45 163,338 tok/s
+step   160 loss 6.0682 lr 1.61e-03 gnorm 0.35 163,349 tok/s
+step   180 loss 6.0471 lr 1.81e-03 gnorm 0.62 163,349 tok/s

@@ -1,6 +1,6 @@
 {
   "run_id": "paperabl-v1-full-static-lr0.002-s0-20261120-152119-p11829",
-  "status": "running",
+  "status": "ok",
   "note": "paperabl-static",
   "config_sha": "9ebdbfa0dd37",
   "code_sha": "86e7429e4d8e",
@@ -26,5 +26,8 @@
     "--note",
     "paperabl-static"
   ],
-  "start_time": "2026-11-20T15:21:19"
+  "start_time": "2026-11-20T15:21:19",
+  "params_non_embedding": 28350657,
+  "params_total": 47667393,
+  "runtime_s": 1807.8849663734436
 }

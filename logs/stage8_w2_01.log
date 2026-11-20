@@ -1,0 +1,6 @@
+[fineweb-v1-block-S4-lr0.002-s1-20261120-170919-p20030] non-embedding params 28,349,568 | device cuda | accum 4
+step     0 loss 10.9181 lr 1.00e-05 gnorm 7.55 78,935 tok/s
+step    20 loss 9.3755 lr 2.10e-04 gnorm 2.06 86,024 tok/s
+step    40 loss 7.7469 lr 4.10e-04 gnorm 1.13 88,449 tok/s
+step    60 loss 6.9717 lr 6.10e-04 gnorm 0.92 88,462 tok/s
+step    80 loss 6.7146 lr 8.10e-04 gnorm 1.99 88,451 tok/s

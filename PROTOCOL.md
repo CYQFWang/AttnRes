@@ -294,3 +294,12 @@ Motivation: routing collapse (normalised depth entropy ≈0.35 vs 0.83) in bidir
 - Baseline vs Block-S4, seeds 0–2. H1/H2 rules as in §6.2.
 
 Budget: hard stop by watchdog at 2026-11-21 00:17. `scripts/stage8.py` applies the rules above automatically and writes each decision to `logs/` before the next wave starts.
+
+## 18. Amendment v0.6 (2026-11-20 17:12) — wave 3, written after the W1c pilots and BEFORE any W2 result
+
+Pilot outcome (rule §17 applied automatically, `logs/selected_fix_D.json`): D4 (depth-query LR ×0.1) was selected, MLM mean 2.506 over seeds {0, 1}. D5 (static mixing) reached 2.510, D3 (cap 2) 2.565, Block-S4-bidir 3.228.
+Wave 3 uses GPUs as wave 2 frees them (`scripts/run_free.py`). All wave-3 MLM comparisons use seeds {2, 3, 4}, paired with `mlm-v1` and `mlm-improve`.
+- **D4 hyperparameter ablation (`mlm-improve-abl`)**: depth-query LR multiplier ∈ {0.03, 0.3}.
+- **D5 confirmation (`mlm-improve-d5`)**: static mixing. This is a secondary comparison: if D5 ≈ D4, the MLM gain does not need content-dependent depth weights.
+- **D4 on ViT, other recipes (`vit-d60`, `vit-d2a`)**: 60-epoch original recipe and the C2a regularised recipe, seeds {0, 1, 2}, paired with `vit-v1` and `vit-c2a`.
+- Verdicts as in §17 (paired 95% CI). No further selection happens on these results.
