@@ -1,0 +1,5 @@
+{"stage": "benchc", "event": "launched", "job": 0, "gpu": "4", "pid": 235249, "args": "--set group=bench train.max_steps=40 train.warmup_steps=10 train.log_interval=10 train.eval_interval=1000 train.eval_max_windows=8 train.dyn_batches=1 train.out_dir=logs/bench_runs train.registry=logs/bench_registry.csv model.residual=block train.compile=true --note bench-compile", "t": "2026-11-19 17:24:00"}
+{"stage": "benchc", "event": "launched", "job": 1, "gpu": "5", "pid": 235252, "args": "--set group=bench train.max_steps=40 train.warmup_steps=10 train.log_interval=10 train.eval_interval=1000 train.eval_max_windows=8 train.dyn_batches=1 train.out_dir=logs/bench_runs train.registry=logs/bench_registry.csv model.residual=full train.compile=true --note bench-compile", "t": "2026-11-19 17:24:00"}
+{"stage": "benchc", "event": "finished", "job": 1, "gpu": "5", "rc": 1, "t": "2026-11-19 17:24:10"}
+{"stage": "benchc", "event": "finished", "job": 0, "gpu": "4", "rc": 1, "t": "2026-11-19 17:25:40"}
+{"stage": "benchc", "event": "stage-done", "t": "2026-11-19 17:25:50"}

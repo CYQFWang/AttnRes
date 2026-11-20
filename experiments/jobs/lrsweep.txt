@@ -1,0 +1,10 @@
+# Stage 2 (PROTOCOL §4.4, amended v0.2): baseline-only LR selection, seed 100 (disjoint from eval seeds)
+--set group=lrsweep-v1 model.residual=baseline train.seed=100 train.lr=1e-3 --note lr-sweep
+--set group=lrsweep-v1 model.residual=baseline train.seed=100 train.lr=2e-3 --note lr-sweep
+--set group=lrsweep-v1 model.residual=baseline train.seed=100 train.lr=3e-3 --note lr-sweep
+--set group=lrsweep-v1 model.residual=baseline train.seed=100 train.lr=4e-3 --note lr-sweep
+--set group=lrsweep-v1 model.residual=baseline train.seed=100 train.lr=6e-3 --note lr-sweep
+# sensitivity only (NOT used for selection): does Block AttnRes prefer a different LR?
+--set group=lrsens-v1 model.residual=block train.seed=100 train.lr=1e-3 --note lr-sensitivity
+--set group=lrsens-v1 model.residual=block train.seed=100 train.lr=2e-3 --note lr-sensitivity
+--set group=lrsens-v1 model.residual=block train.seed=100 train.lr=4e-3 --note lr-sensitivity

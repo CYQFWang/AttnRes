@@ -1,0 +1,33 @@
+{
+  "run_id": "pilot-v1-block-S4-rb2-lr0.002-s0-20261119-181648-p254976",
+  "status": "ok",
+  "note": "pilot-B",
+  "config_sha": "aa188e137197",
+  "code_sha": "9692de8c2a59",
+  "variant": "block-S4-rb2",
+  "commit": "nogit",
+  "dirty": true,
+  "host": "agent-box",
+  "python": "3.12.15",
+  "torch": "2.8.0+cu128",
+  "platform": "Linux-5.15.0-91-generic-x86_64-with-glibc2.36",
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "argv": [
+    "/workspace/8006/attnres_repro/src/attnres/train.py",
+    "--config",
+    "configs/base.yaml",
+    "--set",
+    "group=pilot-v1",
+    "train.lr=0.002",
+    "train.seed=0",
+    "model.residual=block",
+    "model.recency_bias=2.0",
+    "--note",
+    "pilot-B"
+  ],
+  "start_time": "2026-11-19T18:16:48",
+  "params_non_embedding": 28349601,
+  "params_total": 47666337,
+  "runtime_s": 1384.522406578064
+}

@@ -1,0 +1,43 @@
+data:
+  dir: ${ATTNRES_DATA}/wikitext103
+  source: wikitext103
+group: ablation-v1
+model:
+  block_size: 4
+  d_model: 384
+  ffn_hidden: 1024
+  init_std: 0.02
+  key_norm: false
+  n_head: 6
+  n_layer: 16
+  residual: block
+  rope_base: 10000.0
+  seq_len: 1024
+  tie_embeddings: true
+  vocab_size: 50304
+train:
+  beta1: 0.9
+  beta2: 0.95
+  ckpt_dir: ${ATTNRES_CKPT}
+  compile: false
+  device: cuda
+  dtype: bf16
+  dyn_batches: 8
+  eval_batch: 32
+  eval_interval: 200
+  eval_max_windows: null
+  global_batch: 64
+  grad_avg_last: 20
+  grad_clip: 1.0
+  grad_log_interval: 10
+  log_interval: 20
+  lr: 0.002
+  max_steps: 1800
+  micro_batch: 16
+  min_lr_ratio: 0.1
+  out_dir: runs
+  registry: experiments/registry.csv
+  save_ckpt: false
+  seed: 0
+  warmup_steps: 100
+  weight_decay: 0.1

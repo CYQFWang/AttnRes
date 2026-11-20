@@ -1,0 +1,10 @@
+{
+  "val_loss": 2.874747998046875,
+  "val_acc": 0.5514,
+  "test_loss": 2.829728564453125,
+  "test_acc": 0.565,
+  "runtime_s": 296.9410436153412,
+  "epochs": 60,
+  "growth_ratio_input_attn": 2.134698055986197,
+  "peak_mem_gb": 2.587700366973877
+}

@@ -1,0 +1,33 @@
+{
+  "run_id": "improve-v1-block-S4-qr4-lr0.002-s2-20261119-184849-p258794",
+  "status": "ok",
+  "note": "improve-A-r4",
+  "config_sha": "6ede8777b35d",
+  "code_sha": "9692de8c2a59",
+  "variant": "block-S4-qr4",
+  "commit": "nogit",
+  "dirty": true,
+  "host": "agent-box",
+  "python": "3.12.15",
+  "torch": "2.8.0+cu128",
+  "platform": "Linux-5.15.0-91-generic-x86_64-with-glibc2.36",
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "argv": [
+    "/workspace/8006/attnres_repro/src/attnres/train.py",
+    "--config",
+    "configs/base.yaml",
+    "--set",
+    "group=improve-v1",
+    "train.lr=0.002",
+    "train.seed=2",
+    "model.residual=block",
+    "model.query_rank=4",
+    "--note",
+    "improve-A-r4"
+  ],
+  "start_time": "2026-11-19T18:48:49",
+  "params_non_embedding": 28463616,
+  "params_total": 47780352,
+  "runtime_s": 1692.777803182602
+}

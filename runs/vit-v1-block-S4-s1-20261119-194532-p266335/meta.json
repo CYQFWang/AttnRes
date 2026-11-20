@@ -1,0 +1,35 @@
+{
+  "run_id": "vit-v1-block-S4-s1-20261119-194532-p266335",
+  "args": {
+    "residual": "block",
+    "block_size": 4,
+    "seed": 1,
+    "epochs": 60,
+    "warmup_epochs": 5,
+    "lr": 0.001,
+    "wd": 0.05,
+    "batch": 256,
+    "group": "vit-v1",
+    "data": "/data/extra/datasets/cifar100",
+    "out_dir": "runs",
+    "registry": "experiments/registry_vit.csv",
+    "note": "vit-scope"
+  },
+  "code_sha": "afde41a70015",
+  "host": "agent-box",
+  "status": "ok",
+  "torch": "2.8.0+cu128",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "argv": [
+    "/workspace/8006/attnres_repro/src/attnres_vit/train_vit.py",
+    "--residual",
+    "block",
+    "--seed",
+    "1",
+    "--note",
+    "vit-scope"
+  ],
+  "start_time": "2026-11-19T19:45:32",
+  "params_total": 7133568,
+  "runtime_s": 702.8891010284424
+}

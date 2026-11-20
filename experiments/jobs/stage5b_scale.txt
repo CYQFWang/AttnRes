@@ -1,0 +1,12 @@
+--set group=scale-v1-L model.residual=block train.seed=0 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale
+--set group=scale-v1-L model.residual=block train.seed=1 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale
+--set group=scale-v1-L model.residual=block train.seed=2 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale
+--set group=scale-v1-L model.residual=baseline train.seed=0 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale
+--set group=scale-v1-L model.residual=baseline train.seed=1 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale
+--set group=scale-v1-L model.residual=baseline train.seed=2 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale
+--set group=scale-v1-XS model.residual=block train.seed=0 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale
+--set group=scale-v1-XS model.residual=block train.seed=1 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale
+--set group=scale-v1-XS model.residual=block train.seed=2 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale
+--set group=scale-v1-XS model.residual=baseline train.seed=0 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale
+--set group=scale-v1-XS model.residual=baseline train.seed=1 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale
+--set group=scale-v1-XS model.residual=baseline train.seed=2 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale

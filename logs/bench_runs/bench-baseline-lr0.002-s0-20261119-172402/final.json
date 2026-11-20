@@ -1,0 +1,11 @@
+{
+  "val_loss": 7.37062406539917,
+  "val_ppl": 1588.624879577361,
+  "val_tokens": 8192,
+  "initial_val_loss": 10.922744750976562,
+  "tokens_seen": 2621440,
+  "runtime_s": 20.025675773620605,
+  "gpu_hours": 0.0055626877148946124,
+  "growth_ratio_input_attn": 4.363933341446767,
+  "peak_mem_gb": 15.484604358673096
+}

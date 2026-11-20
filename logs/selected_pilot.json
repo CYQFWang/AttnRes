@@ -1,0 +1,10 @@
+{
+  "rule": "PROTOCOL \u00a713.4",
+  "block_S4_seed0": 3.35686,
+  "delta_vs_block_S4": {
+    "block-S4-qr16": 1.1148799999999994,
+    "block-S4-rb2": 0.10701999999999989
+  },
+  "selected": "block-S4-qr16",
+  "idea": "A"
+}

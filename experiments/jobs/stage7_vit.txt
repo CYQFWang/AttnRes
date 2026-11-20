@@ -1,0 +1,12 @@
+--group vit-c2a --residual block --seed 0 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note c2a-regularised
+--group vit-c2a --residual baseline --seed 0 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note c2a-regularised
+--group vit-c2a --residual block --seed 1 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note c2a-regularised
+--group vit-c2a --residual baseline --seed 1 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note c2a-regularised
+--group vit-c2a --residual block --seed 2 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note c2a-regularised
+--group vit-c2a --residual baseline --seed 2 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note c2a-regularised
+--group vit-c2b --residual block --seed 0 --epochs 15 --warmup-epochs 2 --note c2b-15ep
+--group vit-c2b --residual baseline --seed 0 --epochs 15 --warmup-epochs 2 --note c2b-15ep
+--group vit-c2b --residual block --seed 1 --epochs 15 --warmup-epochs 2 --note c2b-15ep
+--group vit-c2b --residual baseline --seed 1 --epochs 15 --warmup-epochs 2 --note c2b-15ep
+--group vit-c2b --residual block --seed 2 --epochs 15 --warmup-epochs 2 --note c2b-15ep
+--group vit-c2b --residual baseline --seed 2 --epochs 15 --warmup-epochs 2 --note c2b-15ep

@@ -1,0 +1,6 @@
+[bench-full-lr0.002-s0-20261119-172813-p245959] non-embedding params 28,349,568 | device cuda | accum 2
+step     0 loss 10.8896 lr 2.00e-04 gnorm 8.29 32,913 tok/s
+step    10 loss 7.6355 lr 2.00e-03 gnorm 1.84 49,807 tok/s
+step    20 loss 7.1691 lr 1.55e-03 gnorm 4.28 51,630 tok/s
+step    30 loss 6.9389 lr 6.50e-04 gnorm 0.82 51,635 tok/s
+[bench-full-lr0.002-s0-20261119-172813-p245959] done: val_loss 6.9461 (init 10.9104) in 0.9 min

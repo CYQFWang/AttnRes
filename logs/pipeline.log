@@ -1,0 +1,113 @@
+[2026-11-19 17:31:26] waiting for lrsweep (ignoring the first 50 lines of logs/queue.jsonl)
+[2026-11-19 17:54:06] selected lr 0.002: {'0.002': 3.41043, '0.004': 3.62344, '0.001': 3.53254, '0.003': 3.45467, '0.006': 4.13735}
+[2026-11-19 17:54:06] stage stage3: 17 jobs
+{"stage": "stage3", "event": "launched", "job": 0, "gpu": "0", "pid": 251459, "args": "--set group=repro-v1 train.lr=0.002 train.seed=0 model.residual=full --note repro", "t": "2026-11-19 17:54:06"}
+{"stage": "stage3", "event": "launched", "job": 1, "gpu": "1", "pid": 251460, "args": "--set group=repro-v1 train.lr=0.002 train.seed=1 model.residual=full --note repro", "t": "2026-11-19 17:54:06"}
+{"stage": "stage3", "event": "launched", "job": 2, "gpu": "2", "pid": 251461, "args": "--set group=repro-v1 train.lr=0.002 train.seed=2 model.residual=full --note repro", "t": "2026-11-19 17:54:06"}
+{"stage": "stage3", "event": "launched", "job": 3, "gpu": "3", "pid": 251462, "args": "--set group=ablation-v1 train.lr=0.002 train.seed=0 model.residual=block model.block_size=2 --note ablation-blocksize", "t": "2026-11-19 17:54:06"}
+{"stage": "stage3", "event": "launched", "job": 4, "gpu": "4", "pid": 251463, "args": "--set group=pilot-v1 train.lr=0.002 train.seed=0 model.residual=block model.query_rank=16 --note pilot-A", "t": "2026-11-19 17:54:06"}
+{"stage": "stage3", "event": "launched", "job": 5, "gpu": "5", "pid": 251464, "args": "--set group=repro-v1 train.lr=0.002 train.seed=0 model.residual=block --note repro", "t": "2026-11-19 17:54:06"}
+{"stage": "stage3", "event": "launched", "job": 6, "gpu": "6", "pid": 251465, "args": "--set group=repro-v1 train.lr=0.002 train.seed=1 model.residual=block --note repro", "t": "2026-11-19 17:54:06"}
+{"stage": "stage3", "event": "launched", "job": 7, "gpu": "7", "pid": 251466, "args": "--set group=repro-v1 train.lr=0.002 train.seed=2 model.residual=block --note repro", "t": "2026-11-19 17:54:06"}
+{"stage": "stage3", "event": "finished", "job": 5, "gpu": "5", "rc": 0, "t": "2026-11-19 18:16:46"}
+{"stage": "stage3", "event": "finished", "job": 6, "gpu": "6", "rc": 0, "t": "2026-11-19 18:16:46"}
+{"stage": "stage3", "event": "finished", "job": 7, "gpu": "7", "rc": 0, "t": "2026-11-19 18:16:46"}
+{"stage": "stage3", "event": "launched", "job": 8, "gpu": "5", "pid": 254975, "args": "--set group=repro-v1-s3 train.lr=0.002 train.seed=3 model.residual=block --note extra-seed-for-improve", "t": "2026-11-19 18:16:46"}
+{"stage": "stage3", "event": "launched", "job": 9, "gpu": "6", "pid": 254976, "args": "--set group=pilot-v1 train.lr=0.002 train.seed=0 model.residual=block model.recency_bias=2.0 --note pilot-B", "t": "2026-11-19 18:16:46"}
+{"stage": "stage3", "event": "launched", "job": 10, "gpu": "7", "pid": 254977, "args": "--set group=ablation-v1 train.lr=0.002 train.seed=0 model.residual=block model.block_size=8 --note ablation-blocksize", "t": "2026-11-19 18:16:46"}
+{"stage": "stage3", "event": "finished", "job": 4, "gpu": "4", "rc": 0, "t": "2026-11-19 18:22:16"}
+{"stage": "stage3", "event": "launched", "job": 11, "gpu": "4", "pid": 255811, "args": "--set group=ablation-v1 train.lr=0.002 train.seed=0 model.residual=block model.block_size=16 --note ablation-blocksize", "t": "2026-11-19 18:22:16"}
+{"stage": "stage3", "event": "finished", "job": 3, "gpu": "3", "rc": 0, "t": "2026-11-19 18:23:16"}
+{"stage": "stage3", "event": "launched", "job": 12, "gpu": "3", "pid": 256020, "args": "--set group=ablation-v1 train.lr=0.002 train.seed=0 model.residual=block model.key_norm=false --note ablation-nokeynorm", "t": "2026-11-19 18:23:16"}
+{"stage": "stage3", "event": "finished", "job": 1, "gpu": "1", "rc": 0, "t": "2026-11-19 18:35:46"}
+{"stage": "stage3", "event": "finished", "job": 2, "gpu": "2", "rc": 0, "t": "2026-11-19 18:35:46"}
+{"stage": "stage3", "event": "launched", "job": 13, "gpu": "1", "pid": 257199, "args": "--set group=repro-v1 train.lr=0.002 train.seed=0 model.residual=baseline --note repro", "t": "2026-11-19 18:35:46"}
+{"stage": "stage3", "event": "launched", "job": 14, "gpu": "2", "pid": 257200, "args": "--set group=repro-v1 train.lr=0.002 train.seed=1 model.residual=baseline --note repro", "t": "2026-11-19 18:35:46"}
+{"stage": "stage3", "event": "finished", "job": 0, "gpu": "0", "rc": 0, "t": "2026-11-19 18:36:16"}
+{"stage": "stage3", "event": "finished", "job": 10, "gpu": "7", "rc": 0, "t": "2026-11-19 18:36:16"}
+{"stage": "stage3", "event": "launched", "job": 15, "gpu": "0", "pid": 257491, "args": "--set group=repro-v1 train.lr=0.002 train.seed=2 model.residual=baseline --note repro", "t": "2026-11-19 18:36:16"}
+{"stage": "stage3", "event": "launched", "job": 16, "gpu": "7", "pid": 257492, "args": "--set group=repro-v1-s3 train.lr=0.002 train.seed=3 model.residual=baseline --note extra-seed-for-improve", "t": "2026-11-19 18:36:16"}
+{"stage": "stage3", "event": "finished", "job": 8, "gpu": "5", "rc": 0, "t": "2026-11-19 18:39:26"}
+{"stage": "stage3", "event": "finished", "job": 9, "gpu": "6", "rc": 0, "t": "2026-11-19 18:39:56"}
+{"stage": "stage3", "event": "finished", "job": 11, "gpu": "4", "rc": 0, "t": "2026-11-19 18:40:06"}
+{"stage": "stage3", "event": "finished", "job": 12, "gpu": "3", "rc": 0, "t": "2026-11-19 18:44:16"}
+{"stage": "stage3", "event": "finished", "job": 13, "gpu": "1", "rc": 0, "t": "2026-11-19 18:48:06"}
+{"stage": "stage3", "event": "finished", "job": 14, "gpu": "2", "rc": 0, "t": "2026-11-19 18:48:06"}
+{"stage": "stage3", "event": "finished", "job": 15, "gpu": "0", "rc": 0, "t": "2026-11-19 18:48:36"}
+{"stage": "stage3", "event": "finished", "job": 16, "gpu": "7", "rc": 0, "t": "2026-11-19 18:48:36"}
+{"stage": "stage3", "event": "stage-done", "t": "2026-11-19 18:48:46"}
+[2026-11-19 18:48:46] stage stage3 done
+[2026-11-19 18:48:46] pilot deltas {'block-S4-qr16': 1.1148799999999994, 'block-S4-rb2': 0.10701999999999989} -> full test of idea A (block-S4-qr16)
+[2026-11-19 18:48:46] stage stage4: 9 jobs
+{"stage": "stage4", "event": "launched", "job": 0, "gpu": "0", "pid": 258790, "args": "--set group=improve-v1 train.lr=0.002 train.seed=1 model.residual=block model.query_rank=16 --note improve-A-r16", "t": "2026-11-19 18:48:46"}
+{"stage": "stage4", "event": "launched", "job": 1, "gpu": "1", "pid": 258791, "args": "--set group=improve-v1 train.lr=0.002 train.seed=2 model.residual=block model.query_rank=16 --note improve-A-r16", "t": "2026-11-19 18:48:46"}
+{"stage": "stage4", "event": "launched", "job": 2, "gpu": "2", "pid": 258792, "args": "--set group=improve-v1 train.lr=0.002 train.seed=3 model.residual=block model.query_rank=16 --note improve-A-r16", "t": "2026-11-19 18:48:46"}
+{"stage": "stage4", "event": "launched", "job": 3, "gpu": "3", "pid": 258793, "args": "--set group=improve-v1 train.lr=0.002 train.seed=1 model.residual=block model.query_rank=4 --note improve-A-r4", "t": "2026-11-19 18:48:46"}
+{"stage": "stage4", "event": "launched", "job": 4, "gpu": "4", "pid": 258794, "args": "--set group=improve-v1 train.lr=0.002 train.seed=2 model.residual=block model.query_rank=4 --note improve-A-r4", "t": "2026-11-19 18:48:46"}
+{"stage": "stage4", "event": "launched", "job": 5, "gpu": "5", "pid": 258795, "args": "--set group=improve-v1 train.lr=0.002 train.seed=3 model.residual=block model.query_rank=4 --note improve-A-r4", "t": "2026-11-19 18:48:46"}
+{"stage": "stage4", "event": "launched", "job": 6, "gpu": "6", "pid": 258796, "args": "--set group=improve-v1 train.lr=0.002 train.seed=1 model.residual=block model.query_rank=64 --note improve-A-r64", "t": "2026-11-19 18:48:46"}
+{"stage": "stage4", "event": "launched", "job": 7, "gpu": "7", "pid": 258797, "args": "--set group=improve-v1 train.lr=0.002 train.seed=2 model.residual=block model.query_rank=64 --note improve-A-r64", "t": "2026-11-19 18:48:46"}
+{"stage": "stage4", "event": "finished", "job": 1, "gpu": "1", "rc": 0, "t": "2026-11-19 19:16:56"}
+{"stage": "stage4", "event": "launched", "job": 8, "gpu": "1", "pid": 263658, "args": "--set group=improve-v1 train.lr=0.002 train.seed=3 model.residual=block model.query_rank=64 --note improve-A-r64", "t": "2026-11-19 19:16:56"}
+{"stage": "stage4", "event": "finished", "job": 0, "gpu": "0", "rc": 0, "t": "2026-11-19 19:17:06"}
+{"stage": "stage4", "event": "finished", "job": 2, "gpu": "2", "rc": 0, "t": "2026-11-19 19:17:06"}
+{"stage": "stage4", "event": "finished", "job": 3, "gpu": "3", "rc": 0, "t": "2026-11-19 19:17:06"}
+{"stage": "stage4", "event": "finished", "job": 4, "gpu": "4", "rc": 0, "t": "2026-11-19 19:17:06"}
+{"stage": "stage4", "event": "finished", "job": 5, "gpu": "5", "rc": 0, "t": "2026-11-19 19:17:06"}
+{"stage": "stage4", "event": "finished", "job": 6, "gpu": "6", "rc": 0, "t": "2026-11-19 19:17:06"}
+{"stage": "stage4", "event": "finished", "job": 7, "gpu": "7", "rc": 0, "t": "2026-11-19 19:17:06"}
+{"stage": "stage4", "event": "finished", "job": 8, "gpu": "1", "rc": 0, "t": "2026-11-19 19:45:06"}
+{"stage": "stage4", "event": "stage-done", "t": "2026-11-19 19:45:16"}
+[2026-11-19 19:45:16] stage stage4 done
+[2026-11-19 19:45:16] aggregating
+# repro-v1
+
+| variant | seeds | val loss (mean [95% CI]) | val ppl | growth ratio (input) | growth ratio (output) | min/run |
+|---|---|---|---|---|---|---|
+| baseline | [0, 1, 2] | 3.4264 [3.4026, 3.4503] | 30.77 | 2.91 [2.72, 3.11] | 4.25 [0.84, 7.65] | 12.2 |
+| block-S4 | [0, 1, 2] | 3.3597 [3.3348, 3.3845] | 28.78 | 3.34 [2.30, 4.38] | 1.09 [0.87, 1.30] | 22.5 |
+| full | [0, 1, 2] | 3.3664 [3.3380, 3.3948] | 28.98 | 0.79 [0.61, 0.98] | 1.34 [0.94, 1.74] | 41.7 |
+
+| variant vs baseline | Δ val loss (paired, 95% CI) | H2 (loss) | H1 (magnitude) |
+|---|---|---|---|
+| block-S4 | -0.0668 [-0.0830, -0.0505] | supported | not supported |
+| full | -0.0600 [-0.0697, -0.0504] | supported | supported |
+# ablation-v1
+
+| variant | seeds | val loss (mean [95% CI]) | val ppl | growth ratio (input) | growth ratio (output) | min/run |
+|---|---|---|---|---|---|---|
+| baseline | [0, 1, 2] | 3.4264 [3.4026, 3.4503] | 30.77 | 2.91 [2.72, 3.11] | 4.25 [0.84, 7.65] | 12.2 |
+| block-S16 | [0] | 3.3648 [nan, nan] | 28.93 | 5.84 [nan, nan] | 1.72 [nan, nan] | 17.8 |
+| block-S2 | [0] | 3.3418 [nan, nan] | 28.27 | 2.22 [nan, nan] | 1.65 [nan, nan] | 29.0 |
+| block-S4 | [0, 1, 2] | 3.3597 [3.3348, 3.3845] | 28.78 | 3.34 [2.30, 4.38] | 1.09 [0.87, 1.30] | 22.5 |
+| block-S4-nokeynorm | [0] | 3.3606 [nan, nan] | 28.81 | 1.39 [nan, nan] | 1.11 [nan, nan] | 20.8 |
+| block-S8 | [0] | 3.3547 [nan, nan] | 28.64 | 7.04 [nan, nan] | 1.21 [nan, nan] | 19.4 |
+| full | [0, 1, 2] | 3.3664 [3.3380, 3.3948] | 28.98 | 0.79 [0.61, 0.98] | 1.34 [0.94, 1.74] | 41.7 |
+
+| variant vs baseline | Δ val loss (paired, 95% CI) | H2 (loss) | H1 (magnitude) |
+|---|---|---|---|
+| block-S16 | -0.0528 [+nan, +nan] | inconclusive | not supported |
+| block-S2 | -0.0758 [+nan, +nan] | inconclusive | supported |
+| block-S4 | -0.0668 [-0.0830, -0.0505] | supported | not supported |
+| block-S4-nokeynorm | -0.0570 [+nan, +nan] | inconclusive | supported |
+| block-S8 | -0.0629 [+nan, +nan] | inconclusive | not supported |
+| full | -0.0600 [-0.0697, -0.0504] | supported | supported |
+# improve-v1
+
+| variant | seeds | val loss (mean [95% CI]) | val ppl | growth ratio (input) | growth ratio (output) | min/run |
+|---|---|---|---|---|---|---|
+| baseline | [0, 1, 2, 3] | 3.4269 [3.4144, 3.4395] | 30.78 | 2.92 [2.82, 3.02] | 4.49 [2.55, 6.43] | 12.2 |
+| block-S4 | [0, 1, 2, 3] | 3.3578 [3.3436, 3.3721] | 28.73 | 3.39 [2.82, 3.96] | 1.21 [0.82, 1.59] | 22.5 |
+| block-S4-qr16 | [1, 2, 3] | 4.0919 [3.2460, 4.9378] | 62.05 | 2.64 [-0.99, 6.27] | 0.68 [0.31, 1.06] | 28.1 |
+| block-S4-qr4 | [1, 2, 3] | 3.3997 [3.3572, 3.4422] | 29.96 | 1.60 [0.72, 2.48] | 1.53 [1.13, 1.93] | 28.2 |
+| block-S4-qr64 | [1, 2, 3] | 4.6146 [2.7579, 6.4713] | 123.46 | 3.58 [-3.37, 10.53] | 0.91 [-1.83, 3.64] | 28.1 |
+| full | [0, 1, 2] | 3.3664 [3.3380, 3.3948] | 28.98 | 0.79 [0.61, 0.98] | 1.34 [0.94, 1.74] | 41.7 |
+
+| variant vs baseline | Δ val loss (paired, 95% CI) | H2 (loss) | H1 (magnitude) |
+|---|---|---|---|
+| baseline | +0.0691 [+0.0578, +0.0804] | not supported | supported |
+| block-S4-qr16 | +0.7337 [-0.1016, +1.5691] | inconclusive | inconclusive |
+| block-S4-qr4 | +0.0415 [-0.0267, +0.1098] | inconclusive | supported |
+| block-S4-qr64 | +1.2564 [-0.5731, +3.0860] | inconclusive | inconclusive |
+| full | +0.0067 [-0.0192, +0.0327] | inconclusive | supported |
+[2026-11-19 19:45:26] pipeline finished

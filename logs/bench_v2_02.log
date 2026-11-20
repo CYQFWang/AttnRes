@@ -1,0 +1,6 @@
+[bench-block-S4-qr16-lr0.002-s0-20261119-172813-p245958] non-embedding params 28,767,744 | device cuda | accum 4
+step     0 loss 10.8893 lr 2.00e-04 gnorm 8.76 61,350 tok/s
+step    10 loss 7.6857 lr 2.00e-03 gnorm 5.88 67,350 tok/s
+step    20 loss 7.2353 lr 1.55e-03 gnorm 2.72 70,817 tok/s
+step    30 loss 7.0121 lr 6.50e-04 gnorm 1.31 70,796 tok/s
+[bench-block-S4-qr16-lr0.002-s0-20261119-172813-p245958] done: val_loss 6.9800 (init 10.9100) in 0.7 min

@@ -1,0 +1,6 @@
+--set group=mlm-v1 model.residual=block model.causal=false train.objective=mlm train.seed=0 train.lr=0.002 --note mlm-main
+--set group=mlm-v1 model.residual=baseline model.causal=false train.objective=mlm train.seed=0 train.lr=0.002 --note mlm-main
+--set group=mlm-v1 model.residual=block model.causal=false train.objective=mlm train.seed=1 train.lr=0.002 --note mlm-main
+--set group=mlm-v1 model.residual=baseline model.causal=false train.objective=mlm train.seed=1 train.lr=0.002 --note mlm-main
+--set group=mlm-v1 model.residual=block model.causal=false train.objective=mlm train.seed=2 train.lr=0.002 --note mlm-main
+--set group=mlm-v1 model.residual=baseline model.causal=false train.objective=mlm train.seed=2 train.lr=0.002 --note mlm-main
