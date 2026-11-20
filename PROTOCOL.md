@@ -173,6 +173,7 @@ Plan: pilot A and B, then fully test the more promising one against `block-S4`. 
 | Date | Change | Reason |
 |---|---|---|
 | 2026-11-19 | v0.1 draft | initial |
+| 2026-11-20 | v0.5: §17 session-3 plan (test confirmation, paper ablations, improvement D, XL, FineWeb) | 8×A100 for 9 h |
 | 2026-11-20 | v0.4: §16 C2 (ViT regularised / short) + C3 (bidirectional MLM), pre-registered | de-confound idea C |
 | 2026-11-19 | §15 exploratory stage 6 (post hoc, after pilot A diverged) | diagnose pilot A collapse |
 | 2026-11-19 | v0.3: stage 5a (ViT scope pilot), 5b (mini scaling), written before stage-3 results (§14) | spare budget |
@@ -257,3 +258,39 @@ The ViT result (§14, 5a: Block −2.31 pp accuracy) is confounded. Both models 
 - AttnRes **helps in C3 but not in C2** → the ViT drop is specific to vision / patch inputs.
 - AttnRes **helps in C3 and the C2 gap closes or reverses** → the ViT drop was caused by the over-fitting regime.
 - AttnRes **does not help in C3** → the benefit appears specific to causal LM in our setting.
+
+## 17. Amendment v0.5 (2026-11-20 15:30) — session 3 plan (8×A100, 9 h), pre-registered before any session-3 run
+
+**W1a — Test-split confirmation and rerun reproducibility (`repro-v1-rerun`).** The `repro-v1` runs saved no checkpoints, so the pre-registered one-time test evaluation (§4.1) could not be done on them. All 9 reproduction runs (3 variants × seeds 0–2) are re-executed with identical configs, `--final-test` and checkpoints saved (`/data/extra/weights/cisc8006`).
+- Reported: the test loss/ppl, and the rerun-vs-original difference in val loss per run (a measure of GPU non-determinism).
+- The reproduction verdicts (§6.2) stay based on `repro-v1`. The rerun verdicts are reported alongside.
+
+**W1b — Paper ablations on Full AttnRes, CLM, seeds 0–2 (`paperabl-v1`).**
+- (i) Input-independent mixing (`depth_kernel=static`): one learnable scalar per source, softmax-normalised, zero init. Paper: 1.749 vs 1.737.
+- (ii) Sigmoid instead of softmax (`depth_kernel=sigmoid`): unnormalised gates σ(wᵀRMSNorm(v)). Paper: 1.741 vs 1.737.
+- Compared paired with `full` from `repro-v1`. The paper's claim is supported if Δ > 0 with the 95% CI above 0.
+
+**W1c → W2a — Improvement D: preventing depth-routing collapse outside causal LM.**
+Motivation: routing collapse (normalised depth entropy ≈0.35 vs 0.83) in bidirectional MLM (§16) and with input-dependent queries (§15).
+- Pilots on MLM (`mlm-pilot`), seeds {0, 1}, all Block-S4-bidir unless noted:
+  - D1: lr 1e-3
+  - D2: logit cap 5
+  - D3: logit cap 2
+  - D4: depth-query LR ×0.1
+  - D5: static (input-independent) mixing
+  - D6: Full-bidir
+- **Selection rule:** the lowest mean val MLM loss over seeds {0, 1}. It must also be below Block-S4-bidir's mean over the same seeds (3.228). If none qualifies, there is no full test and the result is reported as negative.
+- **Full test (`mlm-improve`)**: seeds {2, 3, 4} (disjoint from selection seeds), paired against both baseline-bidir and Block-S4-bidir; the missing seeds 3 and 4 of those are added.
+  - Verdict vs baseline-bidir: supported if the 95% CI of Δ lies below 0.
+  - Collapse repaired (descriptive): final depth entropy ≥ 0.6.
+- **Transfer checks of the selected fix:**
+  - CLM, seeds {1, 2, 3}, vs Block-S4 (`clm-check`): must not hurt, reported with CI.
+  - ViT C2b recipe, seeds {0, 1, 2}, vs `vit-c2b` (`vit-d`).
+
+**W1d → W2b — Scaling to XL (`scale-lr-XL`, `scale-v1-XL`).** 16 layers, d=768, 12 heads, FFN 2048 (≈113M non-embedding), 1 epoch of WikiText-103. LR on the baseline only from {1e-3, 2e-3}, seed 100; then baseline vs Block-S4 at seeds 0–2.
+
+**W2c — Different corpus and 5× tokens (`fineweb-v1`).** FineWeb-Edu `sample/10BT` shard 000: 600M train tokens, plus 2.5M validation and 2.5M test tokens from disjoint documents (EOS after each document).
+- Main model (16×384), 9,000 steps ≈ 590M tokens. LR 2e-3, transferred from WikiText-103 without a new sweep (a stated limitation).
+- Baseline vs Block-S4, seeds 0–2. H1/H2 rules as in §6.2.
+
+Budget: hard stop by watchdog at 2026-11-21 00:17. `scripts/stage8.py` applies the rules above automatically and writes each decision to `logs/` before the next wave starts.

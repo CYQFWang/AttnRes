@@ -37,6 +37,7 @@ class ModelConfig:
     query_rank: int = 0        # A: low-rank input-dependent query, q = w + U V norm(v_last); 0 = off
     recency_bias: float | None = None  # B: learnable logit bias on the most recent source, init value; None = off
     causal: bool = True        # C3 (§16): False -> bidirectional attention (masked LM)
+    depth_kernel: str = "softmax"  # §17 paper ablations: softmax (paper) | sigmoid | static (input-independent)
     depth_logit_cap: float | None = None  # exploratory (§15): soft cap c*tanh(logit/c) on depth logits; None = off
     tie_embeddings: bool = True
     rope_base: float = 10000.0
@@ -137,9 +138,15 @@ class DepthAttention(nn.Module):
     """
 
     def __init__(self, d_model: int, key_norm: bool = True, query_rank: int = 0, recency_bias=None,
-                 logit_cap=None):
+                 logit_cap=None, kernel: str = "softmax", max_sources: int = 0):
         super().__init__()
+        assert kernel in ("softmax", "sigmoid", "static")
+        self.kernel = kernel
         self.logit_cap = logit_cap
+        if kernel == "static":
+            # paper ablation "input-independent mixing": no query/key, one learnable scalar per source,
+            # softmax-normalised; zero init = uniform average (same as the paper's init)
+            self.static_logits = nn.Parameter(torch.zeros(max_sources))
         self.query = nn.Parameter(torch.zeros(d_model))
         self.norm = RMSNorm(d_model) if key_norm else nn.Identity()
         self.query_rank = query_rank
@@ -160,7 +167,10 @@ class DepthAttention(nn.Module):
         if keys is None:
             keys = [unit_rms(v) for v in sources] if isinstance(self.norm, RMSNorm) else [v.float() for v in sources]
         g = self.norm.weight.float() if isinstance(self.norm, RMSNorm) else None
-        if self.query_rank > 0:
+        if self.kernel == "static":
+            B, T = sources[0].shape[:2]
+            logits = self.static_logits[:len(sources)].float().view(-1, 1, 1).expand(len(sources), B, T)
+        elif self.query_rank > 0:
             q = self.query.float() + self.q_up(self.q_down(self.q_norm(sources[-1]))).float()  # [B, T, D]
             q = q * g if g is not None else q
             logits = torch.stack([(k * q).sum(-1) for k in keys])
@@ -173,7 +183,8 @@ class DepthAttention(nn.Module):
             bias = torch.zeros(len(keys), device=logits.device, dtype=logits.dtype)
             bias[-1] = 1.0
             logits = logits + (bias * self.recency).view(-1, 1, 1)
-        w = logits.softmax(dim=0)
+        # sigmoid ablation: independent gates, NOT normalised over sources (paper: "replacing softmax with sigmoid")
+        w = torch.sigmoid(logits) if self.kernel == "sigmoid" else logits.softmax(dim=0)
         h = w[0].unsqueeze(-1) * sources[0].float()
         for i in range(1, len(sources)):
             h = h + w[i].unsqueeze(-1) * sources[i].float()
@@ -183,7 +194,9 @@ class DepthAttention(nn.Module):
     def forward_reference(self, sources: list[torch.Tensor]):
         V = torch.stack([v.float() for v in sources], dim=0)
         K = self.norm(V)
-        if self.query_rank > 0:
+        if self.kernel == "static":
+            logits = self.static_logits[:V.size(0)].view(-1, 1, 1).expand(V.shape[:3])
+        elif self.query_rank > 0:
             q = self.query + self.q_up(self.q_down(self.q_norm(V[-1])))
             logits = torch.einsum("btd,sbtd->sbt", q, K)
         else:
@@ -192,7 +205,7 @@ class DepthAttention(nn.Module):
             logits = self.logit_cap * torch.tanh(logits / self.logit_cap)
         if self.recency is not None:
             logits = torch.cat([logits[:-1], logits[-1:] + self.recency])
-        w = logits.softmax(dim=0)
+        w = torch.sigmoid(logits) if self.kernel == "sigmoid" else logits.softmax(dim=0)
         return torch.einsum("sbt,sbtd->btd", w, V)
 
 
@@ -217,11 +230,12 @@ class GPT(nn.Module):
         if cfg.residual != "baseline":
             # one depth-attention module before every sublayer + one for the final output
             self.depth_attn = nn.ModuleList(
-                [DepthAttention(cfg.d_model, cfg.key_norm, cfg.query_rank, cfg.recency_bias, cfg.depth_logit_cap)
+                [DepthAttention(cfg.d_model, cfg.key_norm, cfg.query_rank, cfg.recency_bias, cfg.depth_logit_cap,
+                                cfg.depth_kernel, 2 * cfg.n_layer + 1)
                  for _ in range(2 * cfg.n_layer)]
             )
             self.depth_final = DepthAttention(cfg.d_model, cfg.key_norm, cfg.query_rank, cfg.recency_bias,
-                                              cfg.depth_logit_cap)
+                                              cfg.depth_logit_cap, cfg.depth_kernel, 2 * cfg.n_layer + 1)
         self.norm_f = RMSNorm(cfg.d_model)
         self.lm_head = nn.Linear(cfg.d_model, cfg.vocab_size, bias=False)
         if cfg.tie_embeddings:

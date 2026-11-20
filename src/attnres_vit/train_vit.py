@@ -63,9 +63,9 @@ class BiAttention(nn.Module):
         return self.proj(y.transpose(1, 2).reshape(B, T, D))
 
 
-def build_vit(residual, n_layer=12, d=192, n_head=3, ffn=768, block_size=4, n_classes=100):
+def build_vit(residual, n_layer=12, d=192, n_head=3, ffn=768, block_size=4, n_classes=100, **overrides):
     cfg = ModelConfig(vocab_size=n_classes, seq_len=65, n_layer=n_layer, d_model=d, n_head=n_head,
-                      ffn_hidden=ffn, residual=residual, block_size=block_size, tie_embeddings=False)
+                      ffn_hidden=ffn, residual=residual, block_size=block_size, tie_embeddings=False, **overrides)
     m = GPT(cfg)
     m.wte = PatchEmbed(d)
     for j, sub in enumerate(m.sublayers):
@@ -171,9 +171,26 @@ def main(argv=None):
     ap.add_argument("--mixup", type=float, default=0.0, help="mixup Beta alpha; 0 = off")
     ap.add_argument("--cutmix", type=float, default=0.0, help="cutmix Beta alpha; 0 = off (50/50 with mixup if both on)")
     ap.add_argument("--label-smoothing", type=float, default=0.0)
+    # §17: same ModelConfig switches as the LM (e.g. depth_logit_cap=5.0 depth_kernel=static)
+    ap.add_argument("--model-set", nargs="*", default=[], help="ModelConfig overrides key=value")
+    ap.add_argument("--depth-query-lr-mult", type=float, default=1.0)
     a = ap.parse_args(argv)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
+    import yaml
+    overrides = {}
+    for kv in a.model_set:
+        k, v = kv.split("=", 1)
+        v = yaml.safe_load(v)
+        if isinstance(v, str):
+            try:
+                v = float(v)
+            except ValueError:
+                pass
+        overrides[k] = v
     variant = a.residual + (f"-S{a.block_size}" if a.residual == "block" else "")
+    variant += "".join(f"-{k}{v}" for k, v in sorted(overrides.items()))
+    if a.depth_query_lr_mult != 1.0:
+        variant += f"-dqlr{a.depth_query_lr_mult:g}"
     run_id = f"{a.group}-{variant}-s{a.seed}-{datetime.now():%Y%m%d-%H%M%S}-p{os.getpid()}"
     out = Path(a.out_dir) / run_id
     out.mkdir(parents=True)
@@ -192,11 +209,15 @@ def main(argv=None):
         perm = torch.from_numpy(np.random.default_rng(0).permutation(len(X)))  # fixed split, independent of seed
         Xv, Yv = X[perm[:5000]].to(dev), Y[perm[:5000]].to(dev)
         Xtr, Ytr = X[perm[5000:]].to(dev), Y[perm[5000:]].to(dev)
-        model = build_vit(a.residual, block_size=a.block_size).to(dev)
-        decay = [p for p in model.parameters() if p.dim() >= 2]
-        nodecay = [p for p in model.parameters() if p.dim() < 2]
-        opt = torch.optim.AdamW([{"params": decay, "weight_decay": a.wd}, {"params": nodecay, "weight_decay": 0.0}],
-                                lr=a.lr, betas=(0.9, 0.999), fused=dev == "cuda")
+        model = build_vit(a.residual, block_size=a.block_size, **overrides).to(dev)
+        is_dq = lambda n: (n.endswith(".query") or n.endswith(".static_logits")) and a.depth_query_lr_mult != 1.0
+        named = list(model.named_parameters())
+        decay = [p for n, p in named if p.dim() >= 2]
+        nodecay = [p for n, p in named if p.dim() < 2 and not is_dq(n)]
+        groups = [{"params": decay, "weight_decay": a.wd}, {"params": nodecay, "weight_decay": 0.0}]
+        if a.depth_query_lr_mult != 1.0:
+            groups.append({"params": [p for n, p in named if is_dq(n)], "weight_decay": 0.0, "lr_mult": a.depth_query_lr_mult})
+        opt = torch.optim.AdamW(groups, lr=a.lr, betas=(0.9, 0.999), fused=dev == "cuda")
         gen = torch.Generator(device=dev).manual_seed(a.seed)
         mix_rng = np.random.default_rng(a.seed + 99)
         steps_per_epoch = len(Xtr) // a.batch
@@ -210,7 +231,7 @@ def main(argv=None):
             for k in range(steps_per_epoch):
                 lr = a.lr * (step + 1) / warm if step < warm else a.lr * 0.5 * (1 + math.cos(math.pi * (step - warm) / (total - warm)))
                 for g in opt.param_groups:
-                    g["lr"] = lr
+                    g["lr"] = lr * g.get("lr_mult", 1.0)
                 idx = order[k * a.batch:(k + 1) * a.batch]
                 with torch.autocast("cuda", dtype=torch.bfloat16, enabled=dev == "cuda"):
                     xb, ya, yb, lam = mix(augment(Xtr[idx], gen), Ytr[idx], a, mix_rng, gen)

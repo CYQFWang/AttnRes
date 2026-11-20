@@ -60,6 +60,61 @@ def prepare_wikitext103(out: Path, num_proc: int = 8):
     return meta
 
 
+FINEWEB = ("HuggingFaceFW/fineweb-edu", "sample/10BT/000_00000.parquet")
+
+
+def prepare_fineweb(out: Path, train_tokens: int = 600_000_000, eval_tokens: int = 2_500_000):
+    """FineWeb-Edu (sample-10BT, first shard) -> GPT-2 BPE uint16 with <|endoftext|> after each document.
+
+    Document order of the shard is kept. validation = first documents until >= eval_tokens, test = the
+    next documents until >= eval_tokens, train = the following documents until train_tokens (truncated).
+    """
+    import pyarrow.parquet as pq
+    from huggingface_hub import hf_hub_download
+    from transformers import AutoTokenizer
+
+    out.mkdir(parents=True, exist_ok=True)
+    path = hf_hub_download(FINEWEB[0], FINEWEB[1], repo_type="dataset")
+    tok = AutoTokenizer.from_pretrained(TOKENIZER)
+    eos = tok.eos_token_id
+    pf = pq.ParquetFile(path)
+    targets = [("validation", eval_tokens), ("test", eval_tokens), ("train", train_tokens)]
+    si, buf, n_docs = 0, [], 0
+    files = {name: open(out / f"{name}.bin", "wb") for name, _ in targets}
+    counts = {name: 0 for name, _ in targets}
+    docs = {name: 0 for name, _ in targets}
+    done = False
+    for rg in range(pf.num_row_groups):
+        texts = pf.read_row_group(rg, columns=["text"]).column("text").to_pylist()
+        for i in range(0, len(texts), 5000):
+            for ids in tok(texts[i:i + 5000], add_special_tokens=False)["input_ids"]:
+                name, cap = targets[si]
+                arr = np.asarray(ids + [eos], dtype=np.uint16)
+                if name == "train" and counts[name] + arr.size > cap:
+                    arr = arr[:cap - counts[name]]
+                files[name].write(arr.tobytes())
+                counts[name] += int(arr.size); docs[name] += 1
+                if counts[name] >= cap:
+                    si += 1
+                    if si == len(targets):
+                        done = True
+                        break
+            if done:
+                break
+        print(f"row group {rg}: {counts}", flush=True)
+        if done:
+            break
+    for f in files.values():
+        f.close()
+    meta = {"dataset": f"{FINEWEB[0]}:{FINEWEB[1]}", "tokenizer": TOKENIZER, "vocab_size": tok.vocab_size,
+            "dtype": "uint16", "eos_after_each_document": eos, "parquet_sha256": sha256(Path(path)), "splits": {}}
+    for name, _ in targets:
+        meta["splits"][name] = {"n_tokens": counts[name], "n_docs": docs[name], "sha256": sha256(out / f"{name}.bin")}
+    (out / "meta.json").write_text(json.dumps(meta, indent=2))
+    print(json.dumps(meta, indent=2))
+    return meta
+
+
 def verify(data_dir: Path) -> bool:
     meta = json.loads((data_dir / "meta.json").read_text())
     ok = True
@@ -149,11 +204,12 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prepare")
     p.add_argument("--out", required=True)
+    p.add_argument("--dataset", default="wikitext103", choices=["wikitext103", "fineweb"])
     v = sub.add_parser("verify")
     v.add_argument("--dir", required=True)
     a = ap.parse_args()
     if a.cmd == "prepare":
-        prepare_wikitext103(Path(a.out))
+        (prepare_fineweb if a.dataset == "fineweb" else prepare_wikitext103)(Path(a.out))
     else:
         raise SystemExit(0 if verify(Path(a.dir)) else 1)
 

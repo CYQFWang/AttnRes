@@ -40,3 +40,8 @@ def test_mix_off_and_cutmix_lambda():
     for i in range(8):
         if not perm_same[i]:
             assert abs(changed[i].item() - (1 - lam)) < 1e-6
+
+
+def test_vit_model_overrides():
+    m = build_vit("block", n_layer=2, d=32, n_head=2, ffn=64, depth_logit_cap=5.0, depth_kernel="static")
+    assert m.depth_attn[0].logit_cap == 5.0 and m.depth_attn[0].kernel == "static"

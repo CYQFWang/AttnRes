@@ -259,7 +259,9 @@ def test_recency_bias_zero_equals_paper():
                                 dict(residual="block", block_size=3), dict(residual="full", key_norm=False),
                                 dict(residual="block", block_size=2, query_rank=4),
                                 dict(residual="block", block_size=2, recency_bias=1.5),
-                                dict(residual="block", block_size=2, query_rank=4, depth_logit_cap=2.0)])
+                                dict(residual="block", block_size=2, query_rank=4, depth_logit_cap=2.0),
+                                dict(residual="full", depth_kernel="sigmoid"),
+                                dict(residual="block", block_size=3, depth_kernel="static")])
 def test_cached_key_path_equals_reference(kw):
     """Cached unit-RMS keys with the norm weight folded into the query must equal the stacked formula."""
     torch.manual_seed(0)
@@ -333,3 +335,40 @@ def test_mlm_eval_uniform_model():
     r = evaluate_mlm(_UniformLM(97), toks, seq_len=32, batch_size=7, device="cpu")
     assert math.isclose(r["loss"], math.log(97), rel_tol=1e-5)
     assert 0.12 < r["n_tokens"] / (((5000 - 1) // 32) * 32) < 0.18
+
+
+# ------------------------------------------------------------ §17 paper ablation kernels
+def test_static_kernel_ignores_content():
+    """Input-independent mixing: weights do not depend on the sources' values."""
+    da = DepthAttention(D, kernel="static", max_sources=6)
+    da.static_logits.data = torch.randn(6)
+    a = [torch.randn(2, 3, D) for _ in range(4)]
+    b = [torch.randn(2, 3, D) * 10 for _ in range(4)]
+    _, wa = da(a, return_weights=True)
+    _, wb = da(b, return_weights=True)
+    assert torch.allclose(wa, wb) and torch.allclose(wa.sum(0), torch.ones(2, 3))
+
+
+def test_sigmoid_kernel_unnormalised_half_at_init():
+    da = DepthAttention(D, kernel="sigmoid")
+    srcs = [torch.randn(1, 2, D) for _ in range(3)]
+    h, w = da(srcs, return_weights=True)
+    assert torch.allclose(w, torch.full_like(w, 0.5))
+    assert torch.allclose(h, 0.5 * sum(srcs), atol=1e-6)
+
+
+def test_depth_entropy():
+    from attnres.metrics import depth_entropy
+    assert abs(depth_entropy([[0.25] * 4, [1.0]]) - 1.0) < 1e-9
+    assert depth_entropy([[1.0, 0.0, 0.0]]) < 1e-6
+    assert depth_entropy(None) is None
+
+
+def test_depth_query_lr_mult_group():
+    from attnres.train import build_optimizer
+    m = GPT(small_cfg(residual="block", block_size=2))
+    tc = dict(weight_decay=0.1, lr=1e-3, beta1=0.9, beta2=0.95, depth_query_lr_mult=0.1)
+    opt = build_optimizer(m, tc, "cpu")
+    assert sum(p.numel() for g in opt.param_groups for p in g["params"]) == sum(p.numel() for p in m.parameters())
+    g = [g for g in opt.param_groups if g.get("lr_mult") == 0.1][0]
+    assert len(g["params"]) == 2 * 4 + 1  # one pseudo-query per DepthAttention

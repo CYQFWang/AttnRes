@@ -33,7 +33,8 @@ import torch
 import yaml
 
 from .data import RandomWindows, load_splits, mlm_mask
-from .metrics import collect_dynamics, evaluate_lm, evaluate_mlm, growth_ratio, layer_grad_norms, per_layer
+from .metrics import (collect_dynamics, depth_entropy, evaluate_lm, evaluate_mlm, growth_ratio, layer_grad_norms,
+                      per_layer)
 from .model import GPT, ModelConfig
 
 REGISTRY_FIELDS = [
@@ -107,6 +108,8 @@ def variant_of(mc: ModelConfig) -> str:
             v += f"-rb{mc.recency_bias:g}"
         if mc.depth_logit_cap is not None:
             v += f"-cap{mc.depth_logit_cap:g}"
+        if mc.depth_kernel != "softmax":
+            v += f"-{mc.depth_kernel}"
     return v
 
 
@@ -114,6 +117,8 @@ def variant_with_train(mc: ModelConfig, tc: dict) -> str:
     v = variant_of(mc)
     if float(tc.get("query_lr_mult", 1.0)) != 1.0:
         v += f"-qlr{float(tc['query_lr_mult']):g}"
+    if float(tc.get("depth_query_lr_mult", 1.0)) != 1.0:
+        v += f"-dqlr{float(tc['depth_query_lr_mult']):g}"
     return v
 
 
@@ -137,15 +142,19 @@ def lr_at(step: int, tc: dict) -> float:
 
 def build_optimizer(model: GPT, tc: dict, device: str):
     mult = float(tc.get("query_lr_mult", 1.0))  # exploratory (§15): LR multiplier for idea-A query params
+    dmult = float(tc.get("depth_query_lr_mult", 1.0))  # §17: LR multiplier for depth pseudo-queries / static logits
     is_q = lambda n: ".q_down." in n or ".q_up." in n
+    is_dq = lambda n: n.endswith(".query") or n.endswith(".static_logits")
     named = list(model.named_parameters())
     decay = [p for n, p in named if p.dim() >= 2 and not (mult != 1.0 and is_q(n))]
-    no_decay = [p for n, p in named if p.dim() < 2]  # norms, depth queries
+    no_decay = [p for n, p in named if p.dim() < 2 and not (dmult != 1.0 and is_dq(n))]  # norms, depth queries
     groups = [{"params": decay, "weight_decay": tc["weight_decay"]},
               {"params": no_decay, "weight_decay": 0.0}]
     if mult != 1.0:
         groups.append({"params": [p for n, p in named if p.dim() >= 2 and is_q(n)],
                        "weight_decay": tc["weight_decay"], "lr_mult": mult})
+    if dmult != 1.0:
+        groups.append({"params": [p for n, p in named if p.dim() < 2 and is_dq(n)], "weight_decay": 0.0, "lr_mult": dmult})
     return torch.optim.AdamW(groups, lr=tc["lr"], betas=(tc["beta1"], tc["beta2"]),
                              fused=device.startswith("cuda"))
 
@@ -229,7 +238,8 @@ def train(cfg: dict, note: str = "", final_test: bool = False) -> dict:
                              tc.get("eval_max_windows"), autocast)
             dyn = dyn_collect(n_dyn)
             return {"step": step, "val_loss": ev["loss"], "val_ppl": ev["ppl"],
-                    "input_rms": dyn["input_rms"], "output_rms": dyn["output_rms"]}
+                    "input_rms": dyn["input_rms"], "output_rms": dyn["output_rms"],
+                    "depth_entropy": depth_entropy(dyn.get("depth_weights"))}
 
         mlog = open(out / "metrics.jsonl", "w")
         rec = do_eval(0)
@@ -285,6 +295,7 @@ def train(cfg: dict, note: str = "", final_test: bool = False) -> dict:
         recent = [g for _, g in grad_hist[-k:]]
         dyn["layer_grad_norm"] = np.mean(recent, axis=0).tolist() if recent else None
         dyn["growth_ratio_input_attn"] = growth_ratio(per_layer(dyn["input_rms"], "attn"))
+        dyn["depth_entropy"] = depth_entropy(dyn.get("depth_weights"))
         dyn["growth_ratio_output_attn"] = growth_ratio(per_layer(dyn["output_rms"], "attn"))
         (out / "dynamics.json").write_text(json.dumps(dyn))
         (out / "grad_history.json").write_text(json.dumps(grad_hist))

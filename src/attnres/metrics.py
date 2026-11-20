@@ -111,6 +111,23 @@ def growth_ratio(per_layer: list[float], k: int = 4) -> float:
     return float(np.mean(v[-k:]) / np.mean(v[:k]))
 
 
+def depth_entropy(depth_weights) -> float | None:
+    """Mean over sublayers (with >1 source) of the normalised entropy of the token-averaged depth weights.
+
+    1 = uniform over sources, 0 = one-hot. Used to detect routing collapse (PROTOCOL §15-17).
+    Weights are renormalised first, so the sigmoid kernel (unnormalised gates) is handled too.
+    """
+    if not depth_weights:
+        return None
+    ents = []
+    for w in depth_weights:
+        if len(w) < 2:
+            continue
+        p = np.asarray(w, float); p = p / p.sum()
+        ents.append(float(-(p * np.log(p + 1e-12)).sum() / np.log(len(p))))
+    return float(np.mean(ents)) if ents else None
+
+
 def per_layer(sub_values: list, which: str = "attn") -> list:
     """Select the pre-attention (even j) or pre-MLP (odd j) entries -> one value per Transformer layer."""
     return sub_values[0::2] if which == "attn" else sub_values[1::2]
