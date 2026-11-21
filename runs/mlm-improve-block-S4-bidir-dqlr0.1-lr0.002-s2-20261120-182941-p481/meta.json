@@ -1,6 +1,6 @@
 {
   "run_id": "mlm-improve-block-S4-bidir-dqlr0.1-lr0.002-s2-20261120-182941-p481",
-  "status": "running",
+  "status": "ok",
   "note": "D4-dqlr0.1",
   "config_sha": "e5f7cd6c74f1",
   "code_sha": "86e7429e4d8e",
@@ -28,5 +28,8 @@
     "--note",
     "D4-dqlr0.1"
   ],
-  "start_time": "2026-11-20T18:29:42"
+  "start_time": "2026-11-20T18:29:42",
+  "params_non_embedding": 28349568,
+  "params_total": 47666304,
+  "runtime_s": 1378.624677181244
 }

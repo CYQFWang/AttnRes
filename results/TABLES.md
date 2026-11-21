@@ -27,6 +27,13 @@ Paper (Table 1, 5 sizes): Block −0.020 to −0.026, Full −0.020 to −0.032.
 | XS 12×256 | 9.6M | 0.002 | 3.589 [3.585, 3.592] | 3.543 [3.531, 3.556] | -0.045 [-0.057, -0.033] | supported | 3 |
 | M 16×384 | 28.3M | 0.002 | 3.426 [3.403, 3.450] | 3.360 [3.335, 3.385] | -0.067 [-0.083, -0.051] | supported | 3 |
 | L 16×512 | 50.6M | 0.002 | 3.361 [3.348, 3.373] | 3.280 [3.272, 3.288] | -0.080 [-0.090, -0.071] | supported | 3 |
+| XL 16×768 | 113.3M | 0.001 | 3.297 [3.291, 3.304] | 3.222 [3.201, 3.243] | -0.076 [-0.103, -0.048] | supported | 3 |
+
+## T4. Different corpus, 5× tokens — FineWeb-Edu, 590M tokens (`fineweb-v1`)
+
+| baseline | Block-S4 | Δ | verdict | post-hoc growth (base / block) | seeds |
+|---|---|---|---|---|---|
+| 3.570 [3.567, 3.573] | 3.498 [3.485, 3.510] | -0.072 [-0.088, -0.057] | supported | 2.24 / 0.81 | 3 |
 
 ## T5. Paper ablations — ours vs paper
 
@@ -58,12 +65,13 @@ Paper (Table 1, 5 sizes): Block −0.020 to −0.026, Full −0.020 to −0.032.
 | A r=16 + logit cap 5 | exploratory §15 | +0.165 [+0.092, +0.238] | not supported | 0.70 | [1, 2, 3] |
 | A r=16 + query LR ×0.1 | exploratory §15 | +0.013 [+0.007, +0.018] | not supported | 0.85 | [1, 2, 3] |
 | logit cap 5 only (control) | exploratory §15 | -0.002 [-0.009, +0.005] | inconclusive | 0.84 | [1, 2, 3] |
+| D4 depth-query LR ×0.1 on CLM | transfer check §17 | +0.023 [-0.015, +0.062] | inconclusive | 0.93 | [1, 2, 3] |
 
 ## T8. Idea C — beyond causal LM (scope)
 
 | setting | baseline | Block-S4 | Δ (Block − baseline) | verdict | seeds |
 |---|---|---|---|---|---|
-| bidirectional MLM, WikiText-103 (Δ MLM loss) | 2.604 [2.484, 2.723] | 3.153 [2.501, 3.805] | +0.549 [-0.080, +1.178] | inconclusive | [0, 1, 2] |
+| bidirectional MLM, WikiText-103 (Δ MLM loss) | 2.597 [2.550, 2.643] | 3.262 [2.846, 3.679] | +0.666 [+0.259, +1.072] | not supported | [0, 1, 2, 3, 4] |
 | ViT CIFAR-100, 60 ep (Δ acc, pp) (train loss ≈0.002) | 55.29 | 52.98 | -2.307 [-2.481, -2.132] | not supported | [0, 1, 2] |
 | ViT, 60 ep + mixup/cutmix/LS (clean-train acc 97%) | 63.12 | 61.32 | -1.800 [-4.402, +0.802] | inconclusive | [0, 1, 2] |
 | ViT, 15 ep (clean-train acc 67%) | 50.93 | 49.53 | -1.393 [-2.269, -0.518] | not supported | [0, 1, 2] |
@@ -85,18 +93,40 @@ Pilots (seeds 0, 1; selection rule PROTOCOL §17):
 
 Selected by rule: **D4-dqlr0.1**.
 
+Confirmation on fresh seeds {2, 3, 4}:
+
+| variant | val MLM loss | Δ vs baseline-bidir | verdict | Δ vs Block-S4-bidir | verdict | depth entropy | seeds |
+|---|---|---|---|---|---|---|---|
+| block-S4-bidir-dqlr0.03 | 2.541 [2.459, 2.623] | -0.064 [-0.237, +0.108] | inconclusive | -0.745 [-1.771, +0.281] | inconclusive | 0.96 | [2, 3, 4] |
+| block-S4-bidir-dqlr0.1 | 2.542 [2.458, 2.626] | -0.063 [-0.077, -0.049] | supported | -0.744 [-1.797, +0.309] | inconclusive | 0.91 | [2, 3, 4] |
+| block-S4-bidir-dqlr0.3 | 2.598 [2.491, 2.706] | -0.007 [-0.204, +0.191] | inconclusive | -0.687 [-1.720, +0.346] | inconclusive | 0.76 | [2, 3, 4] |
+| block-S4-bidir-static | 2.560 [2.410, 2.711] | -0.044 [-0.129, +0.040] | inconclusive | -0.725 [-1.850, +0.400] | inconclusive | 0.97 | [2, 3, 4] |
+
+Transfer of D to ViT (Δ val accuracy, pp):
+
+| recipe | variant | Δ vs baseline | verdict | Δ vs Block-S4 | seeds |
+|---|---|---|---|---|---|
+| ViT 15 ep | block-S4-dqlr0.1 | -0.113 [-2.760, +2.533] | inconclusive | +1.280 [-0.786, +3.346] | [0, 1, 2] |
+| ViT 60 ep | block-S4-dqlr0.1 | -0.700 [-1.388, -0.012] | not supported | +1.607 [+0.769, +2.444] | [0, 1, 2] |
+| ViT 60 ep + mixup/cutmix/LS | block-S4-dqlr0.1 | -0.633 [-1.634, +0.367] | inconclusive | +1.167 [-0.439, +2.772] | [0, 1, 2] |
+
 ## T10. Compute and run record
 
-| group | ok runs | failed/interrupted | GPU-hours (A100) |
+| group | ok runs | failed/interrupted/killed | GPU-hours (A100) |
 |---|---|---|---|
 | ablation-v1 | 4 | 0 | 1.4 |
+| clm-check | 3 | 0 | 1.1 |
 | explore-v1 | 9 | 0 | 3.9 |
+| fineweb-v1 | 6 | 4 | 8.7 |
 | improve-v1 | 9 | 0 | 4.2 |
 | lrsens-v1 | 3 | 0 | 1.1 |
 | lrsweep-v1 | 5 | 0 | 1.0 |
+| mlm-improve | 3 | 3 | 1.2 |
+| mlm-improve-abl | 6 | 0 | 2.3 |
+| mlm-improve-d5 | 3 | 0 | 0.9 |
 | mlm-lr | 3 | 0 | 0.6 |
 | mlm-pilot | 12 | 0 | 5.1 |
-| mlm-v1 | 6 | 0 | 1.8 |
+| mlm-v1 | 10 | 0 | 3.0 |
 | paperabl-v1 | 6 | 0 | 3.7 |
 | pilot-v1 | 2 | 0 | 0.9 |
 | repro-v1 | 9 | 0 | 3.8 |
@@ -106,10 +136,14 @@ Selected by rule: **D4-dqlr0.1**.
 | scale-lr-XL | 2 | 0 | 0.8 |
 | scale-lr-XS | 2 | 0 | 0.3 |
 | scale-v1-L | 6 | 0 | 2.2 |
+| scale-v1-XL | 6 | 1 | 3.2 |
 | scale-v1-XS | 6 | 0 | 1.0 |
 | vit-c2a | 6 | 0 | 1.6 |
 | vit-c2b | 6 | 0 | 0.4 |
+| vit-d | 3 | 0 | 0.1 |
+| vit-d2a | 3 | 0 | 0.6 |
+| vit-d60 | 3 | 0 | 0.6 |
 | vit-v1 | 6 | 0 | 0.8 |
-| **total** | 115 | 0 | 39.7 |
+| **total** | 155 | 8 | 59.6 |
 
 Benchmarks (`logs/bench_registry.csv`) and launch failures before run creation (`logs/queue.jsonl`, `logs/incidents.jsonl`) are not included above.

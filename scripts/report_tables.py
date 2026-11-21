@@ -275,10 +275,10 @@ def main():
             tot[(r["group"], "gpu_h")] += float(r["gpu_hours"] or 0)
     groups = sorted({g for g, _ in tot})
     for g in groups:
-        rows.append([g, int(tot[(g, "ok")]), int(tot[(g, "failed")] + tot[(g, "interrupted")]), f"{tot[(g, 'gpu_h')]:.1f}"])
-    rows.append(["**total**", int(sum(tot[(g, 'ok')] for g in groups)), int(sum(tot[(g, 'failed')] + tot[(g, 'interrupted')] for g in groups)),
+        rows.append([g, int(tot[(g, "ok")]), int(tot[(g, "failed")] + tot[(g, "interrupted")] + tot[(g, "killed")]), f"{tot[(g, 'gpu_h')]:.1f}"])
+    rows.append(["**total**", int(sum(tot[(g, 'ok')] for g in groups)), int(sum(tot[(g, "failed")] + tot[(g, "interrupted")] + tot[(g, "killed")] for g in groups)),
                  f"{sum(tot[(g, 'gpu_h')] for g in groups):.1f}"])
-    tab(["group", "ok runs", "failed/interrupted", "GPU-hours (A100)"], rows)
+    tab(["group", "ok runs", "failed/interrupted/killed", "GPU-hours (A100)"], rows)
     L.append(""); L.append("Benchmarks (`logs/bench_registry.csv`) and launch failures before run creation (`logs/queue.jsonl`, `logs/incidents.jsonl`) are not included above.")
 
     (ROOT / "results" / "TABLES.md").write_text("\n".join(L) + "\n")

@@ -23,6 +23,12 @@ experiments/             registry.csv (every run, incl. failed) + README on reco
 tests/                   unit tests for the method and the evaluation code
 src/attnres_vit/         idea C scope pilot: same trunk as a bidirectional ViT on CIFAR-100
 scripts/stage5.py        session stage 5 (mini scaling + ViT), PROTOCOL §14
+scripts/stage6.py / stage7.py / stage8.py   later session stages (PROTOCOL §15–§17)
+scripts/run_free.py      opportunistic scheduler (idle GPUs only; --skip-done skips configs already ok)
+scripts/recover.sh       restart watchdog + queues after a container disconnect (runs resume, PROTOCOL §17)
+scripts/make_figures.py  report figures -> results/figures/, post-hoc metrics -> results/posthoc_metrics.json
+scripts/report_tables.py all report tables -> results/TABLES.md (numbers never typed by hand)
+docs/RESULTS.md          results write-up (claims, verdicts, differences, limitations)
 ```
 
 ## Setup
@@ -61,6 +67,17 @@ python scripts/run_queue.py --jobs experiments/jobs/lrsweep.txt --gpus 0,1,2,3,4
 nohup setsid python scripts/pipeline.py <lines-to-skip> > logs/pipeline.log 2>&1 &
 ```
 Decisions taken by the pipeline: `logs/selected_lr.json`, `logs/selected_pilot.json`.
+
+### Long runs and recovery
+`train.resume_every=N` saves model/optimizer/sampler-RNG state every N steps (keyed by the config hash) and a
+restarted identical job continues from it; a CPU test shows the resumed run ends bit-identical to an
+uninterrupted one. After a disconnect: mark killed runs (experiments/README.md), then `bash scripts/recover.sh`.
+
+### Reproduce every table and figure from the saved outputs
+```bash
+python scripts/report_tables.py   # results/TABLES.md
+python scripts/make_figures.py    # results/figures/*.png
+```
 
 ## Record keeping
 See [experiments/README.md](experiments/README.md), [AI_USAGE.md](AI_USAGE.md), [CONTRIBUTIONS.md](CONTRIBUTIONS.md).

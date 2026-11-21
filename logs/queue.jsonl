@@ -319,3 +319,63 @@
 {"stage": "stage10_fineweb", "event": "launched", "job": 1, "gpu": "1", "pid": 4115, "args": "--set group=fineweb-v1 train.seed=1 train.lr=2e-3 model.residual=block data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 train.resume_every=1000 --note fineweb", "t": "2026-11-20 18:31:32"}
 {"stage": "stage10_fineweb", "event": "launched", "job": 2, "gpu": "2", "pid": 4116, "args": "--set group=fineweb-v1 train.seed=2 train.lr=2e-3 model.residual=block data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 train.resume_every=1000 --note fineweb", "t": "2026-11-20 18:31:32"}
 {"stage": "stage10_fineweb", "event": "launched", "job": 3, "gpu": "3", "pid": 4117, "args": "--set group=fineweb-v1 train.seed=2 train.lr=2e-3 model.residual=baseline data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 train.resume_every=1000 --note fineweb", "t": "2026-11-20 18:31:32"}
+{"stage": "stage10_short", "event": "finished", "job": 0, "gpu": "4", "rc": 0, "t": "2026-11-20 18:52:57"}
+{"stage": "stage10_short", "event": "finished", "job": 1, "gpu": "5", "rc": 0, "t": "2026-11-20 18:52:57"}
+{"stage": "stage10_short", "event": "finished", "job": 2, "gpu": "6", "rc": 0, "t": "2026-11-20 18:52:57"}
+{"stage": "stage10_short", "event": "finished", "job": 3, "gpu": "7", "rc": 0, "t": "2026-11-20 18:52:57"}
+{"stage": "stage10_short", "event": "launched", "job": 4, "gpu": "4", "pid": 6206, "args": "--set group=mlm-v1 train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block --note mlm-extra-seeds", "t": "2026-11-20 18:52:58"}
+{"stage": "stage10_short", "event": "launched", "job": 5, "gpu": "5", "pid": 6207, "args": "--set group=mlm-v1 train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=baseline --note mlm-extra-seeds", "t": "2026-11-20 18:52:58"}
+{"stage": "stage10_short", "event": "launched", "job": 6, "gpu": "6", "pid": 6208, "args": "--set group=mlm-v1 train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block --note mlm-extra-seeds", "t": "2026-11-20 18:52:58"}
+{"stage": "stage10_short", "event": "launched", "job": 7, "gpu": "7", "pid": 6209, "args": "--set group=mlm-v1 train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=baseline --note mlm-extra-seeds", "t": "2026-11-20 18:52:58"}
+{"stage": "stage10_short", "event": "finished", "job": 5, "gpu": "5", "rc": 0, "t": "2026-11-20 19:06:06"}
+{"stage": "stage10_short", "event": "finished", "job": 7, "gpu": "7", "rc": 0, "t": "2026-11-20 19:06:06"}
+{"stage": "stage10_short", "event": "launched", "job": 8, "gpu": "5", "pid": 7352, "args": "--set group=mlm-improve-abl train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.03 --note D4-abl", "t": "2026-11-20 19:06:06"}
+{"stage": "stage10_short", "event": "launched", "job": 9, "gpu": "7", "pid": 7353, "args": "--set group=mlm-improve-abl train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.3 --note D4-abl", "t": "2026-11-20 19:06:06"}
+{"stage": "stage10_short", "event": "finished", "job": 4, "gpu": "4", "rc": 0, "t": "2026-11-20 19:16:11"}
+{"stage": "stage10_short", "event": "finished", "job": 6, "gpu": "6", "rc": 0, "t": "2026-11-20 19:16:11"}
+{"stage": "stage10_short", "event": "launched", "job": 10, "gpu": "4", "pid": 8078, "args": "--set group=mlm-improve-abl train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.03 --note D4-abl", "t": "2026-11-20 19:16:11"}
+{"stage": "stage10_short", "event": "launched", "job": 11, "gpu": "6", "pid": 8079, "args": "--set group=mlm-improve-abl train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.3 --note D4-abl", "t": "2026-11-20 19:16:11"}
+{"stage": "stage10_short", "event": "finished", "job": 8, "gpu": "5", "rc": 0, "t": "2026-11-20 19:29:21"}
+{"stage": "stage10_short", "event": "finished", "job": 9, "gpu": "7", "rc": 0, "t": "2026-11-20 19:29:21"}
+{"stage": "stage10_short", "event": "launched", "job": 12, "gpu": "5", "pid": 8944, "args": "--set group=mlm-improve-abl train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.03 --note D4-abl", "t": "2026-11-20 19:29:22"}
+{"stage": "stage10_short", "event": "launched", "job": 13, "gpu": "7", "pid": 8945, "args": "--set group=mlm-improve-abl train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.3 --note D4-abl", "t": "2026-11-20 19:29:22"}
+{"stage": "stage10_fineweb", "event": "finished", "job": 3, "gpu": "3", "rc": 0, "t": "2026-11-20 19:33:19"}
+{"stage": "stage10_short", "event": "finished", "job": 10, "gpu": "4", "rc": 0, "t": "2026-11-20 19:39:29"}
+{"stage": "stage10_short", "event": "finished", "job": 11, "gpu": "6", "rc": 0, "t": "2026-11-20 19:39:29"}
+{"stage": "stage10_short", "event": "launched", "job": 14, "gpu": "4", "pid": 9648, "args": "--set group=mlm-improve-d5 train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_kernel=static --note D5-confirm", "t": "2026-11-20 19:39:29"}
+{"stage": "stage10_short", "event": "launched", "job": 15, "gpu": "6", "pid": 9649, "args": "--set group=mlm-improve-d5 train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_kernel=static --note D5-confirm", "t": "2026-11-20 19:39:29"}
+{"stage": "stage10_short", "event": "finished", "job": 12, "gpu": "5", "rc": 0, "t": "2026-11-20 19:52:39"}
+{"stage": "stage10_short", "event": "finished", "job": 13, "gpu": "7", "rc": 0, "t": "2026-11-20 19:52:39"}
+{"stage": "stage10_short", "event": "launched", "job": 16, "gpu": "5", "pid": 10508, "args": "--set group=mlm-improve-d5 train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_kernel=static --note D5-confirm", "t": "2026-11-20 19:52:40"}
+{"stage": "stage10_short", "event": "launched", "job": 17, "gpu": "7", "pid": 10509, "args": "--set group=clm-check train.seed=1 train.lr=2e-3 model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1", "t": "2026-11-20 19:52:40"}
+{"stage": "stage10_short", "event": "finished", "job": 14, "gpu": "4", "rc": 0, "t": "2026-11-20 19:57:45"}
+{"stage": "stage10_short", "event": "finished", "job": 15, "gpu": "6", "rc": 0, "t": "2026-11-20 19:57:45"}
+{"stage": "stage10_short", "event": "launched", "job": 18, "gpu": "4", "pid": 10998, "args": "--set group=clm-check train.seed=2 train.lr=2e-3 model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1", "t": "2026-11-20 19:57:45"}
+{"stage": "stage10_short", "event": "launched", "job": 19, "gpu": "6", "pid": 10999, "args": "--set group=clm-check train.seed=3 train.lr=2e-3 model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1", "t": "2026-11-20 19:57:45"}
+{"stage": "stage10_short", "event": "finished", "job": 16, "gpu": "5", "rc": 0, "t": "2026-11-20 20:11:24"}
+{"stage": "stage10_short", "event": "launched", "job": 20, "gpu": "5", "pid": 11866, "args": "vit:--group vit-d --residual block --seed 0 --epochs 15 --warmup-epochs 2 --depth-query-lr-mult 0.1 --note D4-dqlr0.1", "t": "2026-11-20 20:11:24"}
+{"stage": "stage10_short", "event": "finished", "job": 20, "gpu": "5", "rc": 0, "t": "2026-11-20 20:14:27"}
+{"stage": "stage10_short", "event": "launched", "job": 21, "gpu": "5", "pid": 12124, "args": "vit:--group vit-d --residual block --seed 1 --epochs 15 --warmup-epochs 2 --depth-query-lr-mult 0.1 --note D4-dqlr0.1", "t": "2026-11-20 20:14:27"}
+{"stage": "stage10_short", "event": "finished", "job": 17, "gpu": "7", "rc": 0, "t": "2026-11-20 20:15:28"}
+{"stage": "stage10_short", "event": "launched", "job": 22, "gpu": "7", "pid": 12293, "args": "vit:--group vit-d --residual block --seed 2 --epochs 15 --warmup-epochs 2 --depth-query-lr-mult 0.1 --note D4-dqlr0.1", "t": "2026-11-20 20:15:28"}
+{"stage": "stage10_short", "event": "finished", "job": 21, "gpu": "5", "rc": 0, "t": "2026-11-20 20:17:29"}
+{"stage": "stage10_short", "event": "launched", "job": 23, "gpu": "5", "pid": 12503, "args": "vit:--group vit-d60 --residual block --seed 0 --depth-query-lr-mult 0.1 --note D4-vit60", "t": "2026-11-20 20:17:29"}
+{"stage": "stage10_short", "event": "finished", "job": 22, "gpu": "7", "rc": 0, "t": "2026-11-20 20:18:29"}
+{"stage": "stage10_short", "event": "launched", "job": 24, "gpu": "7", "pid": 12670, "args": "vit:--group vit-d2a --residual block --seed 0 --depth-query-lr-mult 0.1 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note D4-vitc2a", "t": "2026-11-20 20:18:30"}
+{"stage": "stage10_short", "event": "finished", "job": 18, "gpu": "4", "rc": 0, "t": "2026-11-20 20:20:31"}
+{"stage": "stage10_short", "event": "finished", "job": 19, "gpu": "6", "rc": 0, "t": "2026-11-20 20:20:31"}
+{"stage": "stage10_short", "event": "launched", "job": 25, "gpu": "4", "pid": 12878, "args": "vit:--group vit-d60 --residual block --seed 1 --depth-query-lr-mult 0.1 --note D4-vit60", "t": "2026-11-20 20:20:31"}
+{"stage": "stage10_short", "event": "launched", "job": 26, "gpu": "6", "pid": 12879, "args": "vit:--group vit-d2a --residual block --seed 1 --depth-query-lr-mult 0.1 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note D4-vitc2a", "t": "2026-11-20 20:20:31"}
+{"stage": "stage10_fineweb", "event": "finished", "job": 0, "gpu": "0", "rc": 0, "t": "2026-11-20 20:24:34"}
+{"stage": "stage10_fineweb", "event": "finished", "job": 1, "gpu": "1", "rc": 0, "t": "2026-11-20 20:25:04"}
+{"stage": "stage10_fineweb", "event": "finished", "job": 2, "gpu": "2", "rc": 0, "t": "2026-11-20 20:25:04"}
+{"stage": "stage10_fineweb", "event": "stage-done", "t": "2026-11-20 20:25:35"}
+{"stage": "stage10_short", "event": "finished", "job": 23, "gpu": "5", "rc": 0, "t": "2026-11-20 20:29:06"}
+{"stage": "stage10_short", "event": "launched", "job": 27, "gpu": "5", "pid": 13506, "args": "vit:--group vit-d60 --residual block --seed 2 --depth-query-lr-mult 0.1 --note D4-vit60", "t": "2026-11-20 20:29:06"}
+{"stage": "stage10_short", "event": "finished", "job": 24, "gpu": "7", "rc": 0, "t": "2026-11-20 20:30:06"}
+{"stage": "stage10_short", "event": "launched", "job": 28, "gpu": "7", "pid": 13670, "args": "vit:--group vit-d2a --residual block --seed 2 --depth-query-lr-mult 0.1 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note D4-vitc2a", "t": "2026-11-20 20:30:07"}
+{"stage": "stage10_short", "event": "finished", "job": 26, "gpu": "6", "rc": 0, "t": "2026-11-20 20:32:08"}
+{"stage": "stage10_short", "event": "finished", "job": 25, "gpu": "4", "rc": 0, "t": "2026-11-20 20:32:39"}
+{"stage": "stage10_short", "event": "finished", "job": 27, "gpu": "5", "rc": 0, "t": "2026-11-20 20:40:41"}
+{"stage": "stage10_short", "event": "finished", "job": 28, "gpu": "7", "rc": 0, "t": "2026-11-20 20:42:11"}
+{"stage": "stage10_short", "event": "stage-done", "t": "2026-11-20 20:42:42"}

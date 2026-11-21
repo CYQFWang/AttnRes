@@ -1,6 +1,6 @@
 {
   "run_id": "scale-v1-XL-baseline-lr0.001-s2-20261120-182942-p480",
-  "status": "running",
+  "status": "ok",
   "note": "scale",
   "config_sha": "af551280b665",
   "code_sha": "86e7429e4d8e",
@@ -29,5 +29,8 @@
     "--note",
     "scale"
   ],
-  "start_time": "2026-11-20T18:29:42"
+  "start_time": "2026-11-20T18:29:42",
+  "params_non_embedding": 113271552,
+  "params_total": 151905024,
+  "runtime_s": 1370.2867667675018
 }

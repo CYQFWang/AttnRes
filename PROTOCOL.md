@@ -173,6 +173,7 @@ Plan: pilot A and B, then fully test the more promising one against `block-S4`. 
 | Date | Change | Reason |
 |---|---|---|
 | 2026-11-19 | v0.1 draft | initial |
+| 2026-11-21 | v0.7: §19 session 4 (tighten paper ablation & D4 CLM cost, D4 at size L, MLM test split) | GPUs 4–7 for 5 h |
 | 2026-11-20 | v0.5: §17 session-3 plan (test confirmation, paper ablations, improvement D, XL, FineWeb) | 8×A100 for 9 h |
 | 2026-11-20 | v0.4: §16 C2 (ViT regularised / short) + C3 (bidirectional MLM), pre-registered | de-confound idea C |
 | 2026-11-19 | §15 exploratory stage 6 (post hoc, after pilot A diverged) | diagnose pilot A collapse |
@@ -303,3 +304,13 @@ Wave 3 uses GPUs as wave 2 frees them (`scripts/run_free.py`). All wave-3 MLM co
 - **D5 confirmation (`mlm-improve-d5`)**: static mixing. This is a secondary comparison: if D5 ≈ D4, the MLM gain does not need content-dependent depth weights.
 - **D4 on ViT, other recipes (`vit-d60`, `vit-d2a`)**: 60-epoch original recipe and the C2a regularised recipe, seeds {0, 1, 2}, paired with `vit-v1` and `vit-c2a`.
 - Verdicts as in §17 (paired 95% CI). No further selection happens on these results.
+
+## 19. Amendment v0.7 (2026-11-21 19:10) — session 4 (GPUs 4–7, 5 h), pre-registered before any session-4 run
+
+Session-3 results are known when this is written (see `results/TABLES.md`). The runs below tighten inconclusive comparisons and test the generality of improvement D. They do not re-select anything.
+- **P1 (paper ablation, `paperabl-v1` + `repro-v1-s34`)**: Full-static and Full at seeds 3 and 4. The input-independent-mixing comparison is then judged on seeds 0–4 (was +0.031 [−0.001, +0.062] on 0–2).
+- **P2 (cost of D4 on CLM, `clm-check` + `repro-v1-s45`)**: D4 and Block-S4 at seeds 4 and 5. The CLM check is then judged on seeds 1–5.
+- **P3 (D4 at a larger size, `mlm-L`)**: bidirectional MLM at size L (16×512), lr 2e-3 (the L-size CLM LR, no new sweep), with baseline, Block-S4 and Block-S4 + D4 at seeds 0–2. Checkpoints are saved and the test split is evaluated at the end (`--final-test`).
+  - Same verdict rule as §17. D4's multiplier stays 0.1 (fixed by the §17 selection).
+- **P4 (if budget remains, `mlm-improve-test`)**: rerun of the M-size MLM confirmation (baseline, Block, D4; seeds 2–4) with `--final-test`, giving test-split numbers and rerun reproducibility for the MLM result.
+Hard stop by `scripts/watchdog.sh` at 2026-11-22 00:05.

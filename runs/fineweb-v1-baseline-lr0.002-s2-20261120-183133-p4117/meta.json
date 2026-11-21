@@ -1,6 +1,6 @@
 {
   "run_id": "fineweb-v1-baseline-lr0.002-s2-20261120-183133-p4117",
-  "status": "running",
+  "status": "ok",
   "note": "fineweb",
   "config_sha": "9411727fe68a",
   "code_sha": "18a3b07ddc70",
@@ -30,5 +30,8 @@
     "--note",
     "fineweb"
   ],
-  "start_time": "2026-11-20T18:31:33"
+  "start_time": "2026-11-20T18:31:33",
+  "params_non_embedding": 28324224,
+  "params_total": 47640960,
+  "runtime_s": 3691.3483788967133
 }

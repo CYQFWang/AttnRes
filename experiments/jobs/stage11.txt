@@ -1,0 +1,26 @@
+--set group=repro-v1-s34 train.seed=3 train.lr=2e-3 model.residual=full --note paperabl-ref
+--set group=repro-v1-s34 train.seed=4 train.lr=2e-3 model.residual=full --note paperabl-ref
+--set group=paperabl-v1 train.seed=3 train.lr=2e-3 model.residual=full model.depth_kernel=static --note paperabl-static
+--set group=paperabl-v1 train.seed=4 train.lr=2e-3 model.residual=full model.depth_kernel=static --note paperabl-static
+--set group=mlm-L train.seed=0 train.lr=2e-3 model.causal=false train.objective=mlm model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 model.residual=block train.depth_query_lr_mult=0.1 train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note D4-L --final-test
+--set group=mlm-L train.seed=0 train.lr=2e-3 model.causal=false train.objective=mlm model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 model.residual=block train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note mlm-L --final-test
+--set group=mlm-L train.seed=1 train.lr=2e-3 model.causal=false train.objective=mlm model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 model.residual=block train.depth_query_lr_mult=0.1 train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note D4-L --final-test
+--set group=mlm-L train.seed=1 train.lr=2e-3 model.causal=false train.objective=mlm model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 model.residual=block train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note mlm-L --final-test
+--set group=mlm-L train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 model.residual=block train.depth_query_lr_mult=0.1 train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note D4-L --final-test
+--set group=mlm-L train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 model.residual=block train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note mlm-L --final-test
+--set group=clm-check train.seed=4 train.lr=2e-3 model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=repro-v1-s45 train.seed=4 train.lr=2e-3 model.residual=block --note clm-ref
+--set group=clm-check train.seed=5 train.lr=2e-3 model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=repro-v1-s45 train.seed=5 train.lr=2e-3 model.residual=block --note clm-ref
+--set group=mlm-L train.seed=0 train.lr=2e-3 model.causal=false train.objective=mlm model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 model.residual=baseline train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note mlm-L --final-test
+--set group=mlm-L train.seed=1 train.lr=2e-3 model.causal=false train.objective=mlm model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 model.residual=baseline train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note mlm-L --final-test
+--set group=mlm-L train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 model.residual=baseline train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note mlm-L --final-test
+--set group=mlm-improve-test train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.1 train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note P4 --final-test
+--set group=mlm-improve-test train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note P4 --final-test
+--set group=mlm-improve-test train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=baseline train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note P4 --final-test
+--set group=mlm-improve-test train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.1 train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note P4 --final-test
+--set group=mlm-improve-test train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note P4 --final-test
+--set group=mlm-improve-test train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=baseline train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note P4 --final-test
+--set group=mlm-improve-test train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.1 train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note P4 --final-test
+--set group=mlm-improve-test train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note P4 --final-test
+--set group=mlm-improve-test train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=baseline train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note P4 --final-test
