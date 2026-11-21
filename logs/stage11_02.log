@@ -1,0 +1,9 @@
+[paperabl-v1-full-static-lr0.002-s3-20261121-190643-p699] non-embedding params 28,350,657 | device cuda | accum 4
+step     0 loss 10.8636 lr 2.00e-05 gnorm 7.04 62,689 tok/s
+step    20 loss 8.4691 lr 4.20e-04 gnorm 1.68 66,952 tok/s
+step    40 loss 6.9866 lr 8.20e-04 gnorm 1.23 68,712 tok/s
+step    60 loss 6.6902 lr 1.22e-03 gnorm 0.65 68,668 tok/s
+step    80 loss 6.5041 lr 1.62e-03 gnorm 1.17 68,701 tok/s
+step   100 loss 6.2700 lr 2.00e-03 gnorm 0.37 68,705 tok/s
+step   120 loss 6.0451 lr 2.00e-03 gnorm 0.38 68,619 tok/s
+step   140 loss 5.7788 lr 2.00e-03 gnorm 0.33 68,653 tok/s

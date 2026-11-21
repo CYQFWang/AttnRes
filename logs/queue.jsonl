@@ -379,3 +379,7 @@
 {"stage": "stage10_short", "event": "finished", "job": 27, "gpu": "5", "rc": 0, "t": "2026-11-20 20:40:41"}
 {"stage": "stage10_short", "event": "finished", "job": 28, "gpu": "7", "rc": 0, "t": "2026-11-20 20:42:11"}
 {"stage": "stage10_short", "event": "stage-done", "t": "2026-11-20 20:42:42"}
+{"stage": "stage11", "event": "launched", "job": 0, "gpu": "4", "pid": 697, "args": "--set group=repro-v1-s34 train.seed=3 train.lr=2e-3 model.residual=full --note paperabl-ref", "t": "2026-11-21 19:06:40"}
+{"stage": "stage11", "event": "launched", "job": 1, "gpu": "5", "pid": 698, "args": "--set group=repro-v1-s34 train.seed=4 train.lr=2e-3 model.residual=full --note paperabl-ref", "t": "2026-11-21 19:06:40"}
+{"stage": "stage11", "event": "launched", "job": 2, "gpu": "6", "pid": 699, "args": "--set group=paperabl-v1 train.seed=3 train.lr=2e-3 model.residual=full model.depth_kernel=static --note paperabl-static", "t": "2026-11-21 19:06:40"}
+{"stage": "stage11", "event": "launched", "job": 3, "gpu": "7", "pid": 700, "args": "--set group=paperabl-v1 train.seed=4 train.lr=2e-3 model.residual=full model.depth_kernel=static --note paperabl-static", "t": "2026-11-21 19:06:40"}

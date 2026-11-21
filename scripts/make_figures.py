@@ -340,6 +340,38 @@ def fig_entropy():
     return [(lab, [x for x, _ in e]) for lab, e in pts]
 
 
+def fig_entropy_traj():
+    """Depth-attention entropy during training (runs from session 3 on log it at every eval)."""
+    sets = [("CLM Block-S4", ["repro-v1-rerun"], "block-S4", C["block"], "-"),
+            ("MLM Block-S4", ["mlm-v1"], "block-S4-bidir", C["block"], "--"),
+            ("MLM Block-S4 + D4 (query LR ×0.1)", ["mlm-improve", "mlm-improve-test"], "block-S4-bidir-dqlr0.1", C["full"], "-"),
+            ("MLM Block-S4 + D4 ×0.3", ["mlm-improve-abl"], "block-S4-bidir-dqlr0.3", C["other"], "-"),
+            ("CLM Block-S4 + D4", ["clm-check"], "block-S4-dqlr0.1", C["full"], ":")]
+    fig, ax = plt.subplots(1, 2, figsize=(11, 3.6))
+    any_ = False
+    for lab, groups, v, col, ls in sets:
+        runs = {}
+        for g in groups:
+            runs.update(load(g))
+        curves = []
+        for (vv, s), r in runs.items():
+            if vv != v:
+                continue
+            ev = [(e["step"], e.get("depth_entropy"), e["val_loss"]) for e in r["curve"] if e["type"] == "eval" and e.get("depth_entropy") is not None]
+            if len(ev) > 2:
+                curves.append(ev)
+        for i, ev in enumerate(curves):
+            ax[0].plot([e[0] for e in ev], [e[1] for e in ev], color=col, ls=ls, lw=1.5, alpha=0.85, label=lab if i == 0 else None)
+            ax[1].plot([e[0] for e in ev], [e[2] for e in ev], color=col, ls=ls, lw=1.5, alpha=0.85, label=lab if i == 0 else None)
+            any_ = True
+    if not any_:
+        plt.close(fig); return
+    ax[0].set(title="(a) depth-attention entropy during training (one line per seed)", xlabel="step", ylabel="normalised entropy", ylim=(0, 1))
+    ax[1].set(title="(b) validation loss (CLM: next-token; MLM: masked-token)", xlabel="step", ylim=(2.2, 5))
+    ax[0].legend(fontsize=7)
+    fig.tight_layout(); fig.savefig(OUT / "fig10_entropy_trajectories.png", dpi=170); plt.close(fig)
+
+
 def fig_heatmaps():
     runs = load("repro-v1")
     fig, axes = plt.subplots(1, 2, figsize=(10, 4))
@@ -372,6 +404,7 @@ def main():
     fig_forests()
     post["depth_entropy"] = fig_entropy()
     fig_heatmaps()
+    fig_entropy_traj()
     (ROOT / "results" / "posthoc_metrics.json").write_text(json.dumps(post, indent=2, default=float))
     print(json.dumps(post, indent=1, default=float)[:3000])
 
