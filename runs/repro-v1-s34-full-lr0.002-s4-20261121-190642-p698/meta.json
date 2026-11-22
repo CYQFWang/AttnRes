@@ -1,6 +1,6 @@
 {
   "run_id": "repro-v1-s34-full-lr0.002-s4-20261121-190642-p698",
-  "status": "running",
+  "status": "ok",
   "note": "paperabl-ref",
   "config_sha": "cf2889fe476f",
   "code_sha": "18a3b07ddc70",
@@ -25,5 +25,8 @@
     "--note",
     "paperabl-ref"
   ],
-  "start_time": "2026-11-21T19:06:43"
+  "start_time": "2026-11-21T19:06:43",
+  "params_non_embedding": 28349568,
+  "params_total": 47666304,
+  "runtime_s": 2508.7361195087433
 }

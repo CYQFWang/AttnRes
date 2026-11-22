@@ -1,0 +1,14 @@
+{
+  "val_loss": 2.5752243653206834,
+  "val_ppl": 13.134263701213916,
+  "val_tokens": 36773,
+  "initial_val_loss": 10.66653294579243,
+  "tokens_seen": 117964800,
+  "runtime_s": 761.6096992492676,
+  "gpu_hours": 0.2115582497914632,
+  "growth_ratio_input_attn": 2.1592640995271237,
+  "peak_mem_gb": 15.906874656677246,
+  "test_loss": 2.488879206944873,
+  "test_ppl": 12.047765498652804,
+  "ckpt": "/data/extra/weights/cisc8006/mlm-improve-test-baseline-bidir-lr0.002-s3-20261121-212135-p7251.pt"
+}

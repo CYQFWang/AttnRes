@@ -147,7 +147,7 @@ def main():
             [[f3(vals(fw, "baseline")), f3(vals(fw, "block-S4")), f3(d, True), verdict(d), f"{G['baseline']:.2f} / {G['block-S4']:.2f}", len(s)]])
 
     # ---------------------------------------------------------------- T5 paper ablations
-    pa = merged("repro-v1", "paperabl-v1"); ab = merged("repro-v1", "ablation-v1")
+    pa = merged("repro-v1", "repro-v1-s34", "paperabl-v1"); ab = merged("repro-v1", "ablation-v1")
     h("T5. Paper ablations — ours vs paper")
     rows = []
     paper = {"full-static": ("input-independent mixing", "+0.012 (1.749 vs 1.737)"), "full-sigmoid": ("sigmoid instead of softmax", "+0.004 (1.741)")}
@@ -174,7 +174,7 @@ def main():
                                                ["Block-S4"] + [f"{kl[x]:.3f}" if x in kl else "" for x in lrs]])
 
     # ---------------------------------------------------------------- T7 improvements A/B (CLM)
-    pool = merged("repro-v1", "repro-v1-s3", "improve-v1", "explore-v1", "clm-check")
+    pool = merged("repro-v1", "repro-v1-s3", "repro-v1-s45", "improve-v1", "explore-v1", "clm-check")
     pilots = load("pilot-v1")
     h("T7. Improvements on causal LM, vs Block-S4 (paired)")
     rows = []
@@ -265,6 +265,32 @@ def main():
         if rows:
             L.append(""); L.append("Transfer of D to ViT (Δ val accuracy, pp):"); L.append("")
             tab(["recipe", "variant", "Δ vs baseline", "verdict", "Δ vs Block-S4", "seeds"], rows)
+
+    # ---------------------------------------------------------------- T11/T12 session 4
+    for g, title in (("mlm-L", "T11. Improvement D at size L (16×512) — bidirectional MLM, seeds 0–2, with test split (`mlm-L`)"),
+                     ("mlm-improve-test", "T12. Improvement D at size M — rerun of the confirmation (seeds 2–4) with test split (`mlm-improve-test`)")):
+        r = load(g)
+        if not r:
+            continue
+        h(title)
+        rows = []
+        for v in ("baseline-bidir", "block-S4-bidir", "block-S4-bidir-dqlr0.1"):
+            if not seeds_of(r, v):
+                continue
+            tk = lambda x: x["final"].get("test_loss", np.nan)
+            dv, s_ = pair(r, v, "baseline-bidir") if v != "baseline-bidir" else ((np.nan,) * 3, seeds_of(r, v))
+            dt, _ = pair(r, v, "baseline-bidir", key=tk) if v != "baseline-bidir" else ((np.nan,) * 3, [])
+            db, _ = pair(r, v, "block-S4-bidir", key=tk) if v == "block-S4-bidir-dqlr0.1" else ((np.nan,) * 3, [])
+            e = "—" if v.startswith("baseline") else f"{np.mean([ent(r[(v, x)]) for x in seeds_of(r, v)]):.2f}"
+            rows.append([v, f3(vals(r, v)), f3(vals(r, v, tk)), f3(dv, True), f3(dt, True),
+                         "—" if v.startswith("baseline") else verdict(dt), f3(db, True), e, s_])
+        tab(["variant", "val MLM loss", "test MLM loss", "Δ val vs baseline", "Δ test vs baseline", "verdict (test)",
+             "Δ test vs Block", "depth entropy", "seeds"], rows)
+        if g == "mlm-improve-test":
+            orig = merged("mlm-v1", "mlm-improve")
+            diffs = [f"{v}/s{x}: {r[(v, x)]['final']['val_loss'] - orig[(v, x)]['final']['val_loss']:+.4f}"
+                     for (v, x) in sorted(r) if (v, x) in orig]
+            L.append(""); L.append("Rerun − original val loss: " + ", ".join(diffs))
 
     # ---------------------------------------------------------------- T10 compute
     h("T10. Compute and run record")

@@ -39,7 +39,7 @@ Paper (Table 1, 5 sizes): Block −0.020 to −0.026, Full −0.020 to −0.032.
 
 | ablation | paper Δ | ours Δ (vs same-seed reference) | verdict | seeds |
 |---|---|---|---|---|
-| Full: input-independent mixing | +0.012 (1.749 vs 1.737) | +0.031 [-0.001, +0.062] | inconclusive | 3 |
+| Full: input-independent mixing | +0.012 (1.749 vs 1.737) | +0.029 [+0.017, +0.041] | supported (worse than Full) | 5 |
 | Full: sigmoid instead of softmax | +0.004 (1.741) | +0.001 [-0.019, +0.021] | inconclusive | 3 |
 | Block: w/o key RMSNorm | +0.004 (1.750 vs 1.746) | +0.004 | 1 seed, descriptive | 1 |
 | Block S=2 | ≈0 (1.746) | -0.015 | 1 seed, descriptive | 1 |
@@ -65,7 +65,7 @@ Paper (Table 1, 5 sizes): Block −0.020 to −0.026, Full −0.020 to −0.032.
 | A r=16 + logit cap 5 | exploratory §15 | +0.165 [+0.092, +0.238] | not supported | 0.70 | [1, 2, 3] |
 | A r=16 + query LR ×0.1 | exploratory §15 | +0.013 [+0.007, +0.018] | not supported | 0.85 | [1, 2, 3] |
 | logit cap 5 only (control) | exploratory §15 | -0.002 [-0.009, +0.005] | inconclusive | 0.84 | [1, 2, 3] |
-| D4 depth-query LR ×0.1 on CLM | transfer check §17 | +0.023 [-0.015, +0.062] | inconclusive | 0.93 | [1, 2, 3] |
+| D4 depth-query LR ×0.1 on CLM | transfer check §17 | +0.027 [+0.008, +0.046] | not supported | 0.93 | [1, 2, 3, 4, 5] |
 
 ## T8. Idea C — beyond causal LM (scope)
 
@@ -110,28 +110,50 @@ Transfer of D to ViT (Δ val accuracy, pp):
 | ViT 60 ep | block-S4-dqlr0.1 | -0.700 [-1.388, -0.012] | not supported | +1.607 [+0.769, +2.444] | [0, 1, 2] |
 | ViT 60 ep + mixup/cutmix/LS | block-S4-dqlr0.1 | -0.633 [-1.634, +0.367] | inconclusive | +1.167 [-0.439, +2.772] | [0, 1, 2] |
 
+## T11. Improvement D at size L (16×512) — bidirectional MLM, seeds 0–2, with test split (`mlm-L`)
+
+| variant | val MLM loss | test MLM loss | Δ val vs baseline | Δ test vs baseline | verdict (test) | Δ test vs Block | depth entropy | seeds |
+|---|---|---|---|---|---|---|---|---|
+| baseline-bidir | 2.541 [2.479, 2.602] | 2.466 [2.431, 2.502] | n/a | n/a | — | n/a | — | [0, 1, 2] |
+| block-S4-bidir | 3.203 [2.853, 3.553] | 3.164 [2.776, 3.553] | +0.663 [+0.312, +1.013] | +0.698 [+0.307, +1.089] | not supported | n/a | 0.40 | [0, 1, 2] |
+| block-S4-bidir-dqlr0.1 | 2.482 [2.446, 2.518] | 2.409 [2.394, 2.424] | -0.059 [-0.110, -0.007] | -0.057 [-0.081, -0.034] | supported | -0.755 [-1.136, -0.375] | 0.89 | [0, 1, 2] |
+
+## T12. Improvement D at size M — rerun of the confirmation (seeds 2–4) with test split (`mlm-improve-test`)
+
+| variant | val MLM loss | test MLM loss | Δ val vs baseline | Δ test vs baseline | verdict (test) | Δ test vs Block | depth entropy | seeds |
+|---|---|---|---|---|---|---|---|---|
+| baseline-bidir | 2.692 [2.206, 3.178] | 2.621 [2.099, 3.142] | n/a | n/a | — | n/a | — | [2, 3, 4] |
+| block-S4-bidir | 3.007 [2.535, 3.479] | 2.923 [2.449, 3.398] | +0.315 [-0.493, +1.123] | +0.303 [-0.538, +1.144] | inconclusive | n/a | 0.39 | [2, 3, 4] |
+| block-S4-bidir-dqlr0.1 | 2.556 [2.532, 2.581] | 2.476 [2.456, 2.496] | -0.136 [-0.606, +0.335] | -0.145 [-0.647, +0.358] | inconclusive | -0.447 [-0.937, +0.042] | 0.91 | [2, 3, 4] |
+
+Rerun − original val loss: baseline-bidir/s2: +0.2759, baseline-bidir/s3: -0.0286, baseline-bidir/s4: +0.0137, block-S4-bidir/s2: -0.0919, block-S4-bidir/s3: -0.8756, block-S4-bidir/s4: +0.1317, block-S4-bidir-dqlr0.1/s2: -0.0142, block-S4-bidir-dqlr0.1/s3: +0.0248, block-S4-bidir-dqlr0.1/s4: +0.0336
+
 ## T10. Compute and run record
 
 | group | ok runs | failed/interrupted/killed | GPU-hours (A100) |
 |---|---|---|---|
 | ablation-v1 | 4 | 0 | 1.4 |
-| clm-check | 3 | 0 | 1.1 |
+| clm-check | 5 | 0 | 1.9 |
 | explore-v1 | 9 | 0 | 3.9 |
 | fineweb-v1 | 6 | 4 | 8.7 |
 | improve-v1 | 9 | 0 | 4.2 |
 | lrsens-v1 | 3 | 0 | 1.1 |
 | lrsweep-v1 | 5 | 0 | 1.0 |
+| mlm-L | 9 | 0 | 3.8 |
 | mlm-improve | 3 | 3 | 1.2 |
 | mlm-improve-abl | 6 | 0 | 2.3 |
 | mlm-improve-d5 | 3 | 0 | 0.9 |
+| mlm-improve-test | 9 | 0 | 2.9 |
 | mlm-lr | 3 | 0 | 0.6 |
 | mlm-pilot | 12 | 0 | 5.1 |
 | mlm-v1 | 10 | 0 | 3.0 |
-| paperabl-v1 | 6 | 0 | 3.7 |
+| paperabl-v1 | 8 | 0 | 4.7 |
 | pilot-v1 | 2 | 0 | 0.9 |
 | repro-v1 | 9 | 0 | 3.8 |
 | repro-v1-rerun | 9 | 0 | 3.9 |
 | repro-v1-s3 | 2 | 0 | 0.6 |
+| repro-v1-s34 | 2 | 0 | 1.4 |
+| repro-v1-s45 | 2 | 0 | 0.8 |
 | scale-lr-L | 2 | 0 | 0.5 |
 | scale-lr-XL | 2 | 0 | 0.8 |
 | scale-lr-XS | 2 | 0 | 0.3 |
@@ -144,6 +166,6 @@ Transfer of D to ViT (Δ val accuracy, pp):
 | vit-d2a | 3 | 0 | 0.6 |
 | vit-d60 | 3 | 0 | 0.6 |
 | vit-v1 | 6 | 0 | 0.8 |
-| **total** | 155 | 8 | 59.6 |
+| **total** | 181 | 8 | 70.2 |
 
 Benchmarks (`logs/bench_registry.csv`) and launch failures before run creation (`logs/queue.jsonl`, `logs/incidents.jsonl`) are not included above.

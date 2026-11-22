@@ -1,0 +1,14 @@
+{
+  "val_loss": 2.5188385234666057,
+  "val_ppl": 12.414169520225885,
+  "val_tokens": 36773,
+  "initial_val_loss": 10.784832366818046,
+  "tokens_seen": 117964800,
+  "runtime_s": 975.0799260139465,
+  "gpu_hours": 0.27085553500387405,
+  "growth_ratio_input_attn": 1.8244915042333545,
+  "peak_mem_gb": 18.74418592453003,
+  "test_loss": 2.456394720425207,
+  "test_ppl": 11.662688400482704,
+  "ckpt": "/data/extra/weights/cisc8006/mlm-L-baseline-bidir-lr0.002-s0-20261121-204132-p5231.pt"
+}

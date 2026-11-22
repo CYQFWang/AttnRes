@@ -9,4 +9,5 @@
 | 2026-11-19/20 | vit-v1, vit-c2a, vit-c2b | Idea C: Block AttnRes in ViT/CIFAR-100 | −2.3 / −1.8 / −1.4 pp accuracy; not explained by over-fitting |
 | 2026-11-20 | mlm-v1 (10 runs) | Idea C: Block AttnRes in bidirectional MLM | +0.666 [+0.259,+1.072]; routing collapse within 200 steps |
 | 2026-11-20 | mlm-pilot full-bidir, cap5, lr1e-3 | D pilots not selected | Full 2.752, cap 5 2.734, lr 1e-3 2.953 (vs D4 2.506) |
-| 2026-11-20 | clm-check | D4 on causal LM | +0.023 [−0.015,+0.062] vs Block (no gain in CLM) |
+| 2026-11-20/21 | clm-check (seeds 1–5) | D4 on causal LM | +0.027 [+0.008,+0.046] vs Block: small real cost in CLM |
+| 2026-11-21 | mlm-improve-test | Rerun of MLM confirmation | baseline/Block not reproducible run to run (one baseline +0.28, one Block −0.88); D4 within ±0.034 |

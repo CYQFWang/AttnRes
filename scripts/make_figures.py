@@ -226,6 +226,12 @@ def fig_scope():
             mlm.append((f"{v} vs baseline, MLM [n={len(s)}]", (m, lo, hi), "other"))
             (m, lo, hi), s = paired(both, v, "block-S4-bidir")
             mlm.append((f"{v} vs Block, MLM [n={len(s)}]", (m, lo, hi), "other"))
+    mL = load("mlm-L")
+    if mL:
+        for v in ("block-S4-bidir", "block-S4-bidir-dqlr0.1"):
+            if any(k[0] == v for k in mL):
+                (m, lo, hi), s = paired(mL, v, "baseline-bidir")
+                mlm.append((f"size L: {v} vs baseline [n={len(s)}]", (m, lo, hi), "block" if v == "block-S4-bidir" else "other"))
     vit = []
     reg = ROOT / "experiments/registry_vit.csv"
     for lab, g in (("ViT 60 ep (memorising)", "vit-v1"), ("ViT 60 ep + mixup/cutmix/LS", "vit-c2a"), ("ViT 15 ep", "vit-c2b")):
@@ -265,7 +271,7 @@ def fig_forests():
 
     imp = []
     pooled = {}
-    for g in ("repro-v1", "repro-v1-s3", "improve-v1", "explore-v1", "clm-check"):
+    for g in ("repro-v1", "repro-v1-s3", "repro-v1-s45", "improve-v1", "explore-v1", "clm-check"):
         pooled.update(load(g))
     for lab, v in [("A: low-rank query r=4", "block-S4-qr4"), ("A: r=16", "block-S4-qr16"), ("A: r=64", "block-S4-qr64"),
                    ("A r=16 + logit cap 5 (explor.)", "block-S4-qr16-cap5"), ("A r=16 + query LR ×0.1 (explor.)", "block-S4-qr16-qlr0.1"),
@@ -283,7 +289,7 @@ def fig_forests():
     forest(imp, "fig6_forest_improvements.png", "Improvement variants vs Block-S4 (WikiText CLM)", "Δ val loss vs Block-S4")
 
     abl = []
-    pa = load("paperabl-v1"); rp = load("repro-v1")
+    pa = load("paperabl-v1"); rp = load("repro-v1"); rp.update(load("repro-v1-s34"))
     both = dict(rp); both.update(pa)
     for lab, v in [("Full, input-independent mixing", "full-static"), ("Full, sigmoid instead of softmax", "full-sigmoid")]:
         if any(k[0] == v for k in pa):

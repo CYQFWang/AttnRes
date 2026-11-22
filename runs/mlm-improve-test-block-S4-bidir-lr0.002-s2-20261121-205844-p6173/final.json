@@ -1,0 +1,14 @@
+{
+  "val_loss": 2.910640003365241,
+  "val_ppl": 18.368550740189907,
+  "val_tokens": 36773,
+  "initial_val_loss": 10.769054188874989,
+  "tokens_seen": 117964800,
+  "runtime_s": 1381.7541019916534,
+  "gpu_hours": 0.3838205838865704,
+  "growth_ratio_input_attn": 29.340453841135776,
+  "peak_mem_gb": 20.841546058654785,
+  "test_loss": 2.8196258236868514,
+  "test_ppl": 16.770574346308585,
+  "ckpt": "/data/extra/weights/cisc8006/mlm-improve-test-block-S4-bidir-lr0.002-s2-20261121-205844-p6173.pt"
+}
