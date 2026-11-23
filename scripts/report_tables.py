@@ -103,7 +103,7 @@ def main():
         tab(["variant", "val loss", "ppl", "Δ vs baseline", "H2 (loss)", "G (pre-reg.)", "H1 (pre-reg.)",
              "growth L13–16/L5–8 (post-hoc)", "grad CV across layers", "depth entropy"], rows)
         L.append("")
-        L.append("Paper (Table 1, 5 sizes): Block −0.020 to −0.026, Full −0.020 to −0.032. "
+        L.append("Paper (Table 2, 5 sizes): Block −0.020 to −0.026, Full −0.020 to −0.032. "
                  "G = mean input-RMS of last 4 / first 4 layers (pre-registered); the post-hoc ratio skips the "
                  "embedding-dominated layers 1–4 (see PROTOCOL §6.1 and AI_USAGE #9).")
 

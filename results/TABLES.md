@@ -10,7 +10,7 @@ Loss = validation cross-entropy in nats/token (GPT-2 BPE). Δ = variant − refe
 | block-S4 | 3.360 [3.335, 3.385] | 28.78 | -0.067 [-0.083, -0.051] | supported | 3.34 | not supported | 0.96 | 0.33 | 0.84 |
 | full | 3.366 [3.338, 3.395] | 28.97 | -0.060 [-0.070, -0.050] | supported | 0.79 | supported | 0.71 | 0.41 | 0.84 |
 
-Paper (Table 1, 5 sizes): Block −0.020 to −0.026, Full −0.020 to −0.032. G = mean input-RMS of last 4 / first 4 layers (pre-registered); the post-hoc ratio skips the embedding-dominated layers 1–4 (see PROTOCOL §6.1 and AI_USAGE #9).
+Paper (Table 2, 5 sizes): Block −0.020 to −0.026, Full −0.020 to −0.032. G = mean input-RMS of last 4 / first 4 layers (pre-registered); the post-hoc ratio skips the embedding-dominated layers 1–4 (see PROTOCOL §6.1 and AI_USAGE #9).
 
 ## T2. Test split (one-time evaluation) and rerun reproducibility (`repro-v1-rerun`, same configs/seeds)
 

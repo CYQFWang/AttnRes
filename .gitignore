@@ -8,3 +8,4 @@ logs/bench_runs/*/grad_history.json
 *.bin
 # run outputs (json/jsonl, a few hundred KB each) ARE committed: runs/
 runs_demo/
+.env

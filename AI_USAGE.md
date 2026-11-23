@@ -1,28 +1,37 @@
-# AI usage record
+# AI usage ledger (spec §4.3)
 
-Every important coding-agent interaction is listed here: task, tool, decision, human checks and evidence.
-Phases: **P1** paper understanding / code review / reproduction planning, **P2** implementation /
-testing / debugging / runs, **P3** improvement design / result analysis / critical review.
-No credentials, personal data or restricted data were shared with agents.
+Consequential interactions only. Excerpts are in `logs/agents/`. Data egress is listed in `logs/agents/DATA_EGRESS.md`.
+Phases: **P1** paper understanding / audit / planning, **P2** implementation / testing / debugging / runs, **P3** improvement design / analysis / adversarial review.
+"Decision" records what the delegating member did with the agent's proposal, as visible in the session. "Human verification" lists checks actually performed. Fields marked **TODO** must be completed by the member themself; they are not filled in on their behalf.
 
-| # | Date | Phase | Tool | Task | Agent output / suggestion | Team decision (accept / change / reject) and reason | Human checks done | Evidence |
-|---|---|---|---|---|---|---|---|---|
-| 1 | 2026-11-18 | P1 | Claude Code (Claude Opus 5.5) | Summarise the course requirements and the group discussion; propose a feasible low-compute plan | Scaled-faithful plan: 16-layer ~28M dense model on WikiText-103; baseline / Full / Block (S=4); 3 seeds; H1 (magnitude) primary, H2 (loss) secondary; 3 improvement ideas | _TODO (team)_ | _TODO: check the paper numbers it quoted (Table 1, ablation table) against the PDF_ | session transcript (export) |
-| 2 | 2026-11-18 | P1 | Claude Code | Critical review of the claimed metric | Pointed out that for AttnRes the layer input is a softmax-weighted (convex) combination, so "smaller hidden-state magnitude" is partly true by construction; suggested also logging sublayer-output RMS (M2) and the accumulated state (M3) | _TODO (team): accept / change / reject, with reason_ | _TODO_ | PROTOCOL.md §6.1 |
-| 3 | 2026-11-19 | P2 | Claude Code | Write the protocol draft and the code skeleton (model, data, training, metrics, tests, smoke check, aggregation) | Initial commit of `src/`, `tests/`, `scripts/`, `PROTOCOL.md` | _TODO (team)_ | _TODO: each member reviews one module; rerun `bash scripts/smoke.sh`_ | commit `<hash>` |
-| 4 | 2026-11-19 | P2 | Claude Code | Self-found bug during the smoke check | `aggregate.py` read a growth-ratio scalar stored by runs made *before* a fix to `growth_ratio` (shallow models), mixing two definitions. Changed it to recompute G from the raw per-layer stats | _TODO (team)_ | _TODO: confirm with `runs_smoke/agg/summary.md`_ | `scripts/aggregate.py::gr` |
-| 5 | 2026-11-19 | P2 | Claude Code | Throughput benchmark and optimisation | Full AttnRes ran at 15k tok/s (≈2 h/run). Agent rewrote depth attention to cache parameter-free normalised keys and fold the RMSNorm weight into the query (mathematically identical), raising throughput to 48k (Full) and 88k (Block) tok/s | _TODO (team)_ | Agent added a test comparing logits **and gradients** with the literal formula; _team: re-derive the identity w·(g⊙n) = (w⊙g)·n_ | `tests/test_model.py::test_cached_key_path_equals_reference`, `logs/bench_runs/` |
-| 6 | 2026-11-19 | P2 | Claude Code | Bugs found while launching | (a) run_id collision for identical configs started in the same second, fixed with a PID suffix; (b) `--set train.lr=1e-3` parsed as a string by YAML 1.1, so the first LR sweep failed before creating runs, fixed in `load_config` | _TODO (team)_ | _TODO_ | `logs/queue.jsonl`, `logs/incidents.jsonl`, `logs/failed_attempt1/` |
-| 7 | 2026-11-19 | P2/P3 | Claude Code | Session plan with 8×A100 for 7 h | Protocol amendment v0.2 (§13): wider LR sweep, Block LR sensitivity, block-size ablation, pilots A/B, and a pre-registered pilot→full-test rule with disjoint seeds; automated by `scripts/pipeline.py` | _TODO (team)_ | _TODO: check that §13 was written before the runs (file timestamps / registry start times)_ | `PROTOCOL.md` §13, `logs/pipeline.log` |
-| 8 | 2026-11-19 | P3 | Claude Code | Pilot diagnosis | Pilot A diverged (val 4.47). Agent inspected the curves (loss spike at end of warmup, grad-norm 26) and the depth-weight entropy (0.33 vs 0.83), diagnosed routing collapse, and proposed an exploratory, explicitly post-hoc follow-up (§15: logit cap, query LR ×0.1, cap-only control) instead of silently changing the pre-registered plan | _TODO (team)_ | _TODO: check that stage 4 (pre-registered) was not altered; compare `logs/selected_pilot.json` with §13.4_ | `PROTOCOL.md` §15, `results/explore-v1/` |
-| 9 | 2026-11-19 | P3 | Claude Code | Critical review of our own pre-registered H1 metric | The pre-registered growth ratio G judged Block "not supported" (3.34 vs 2.91), although per-layer RMS is bounded for Block. Agent traced this to the embedding-dominated first layers in the denominator and proposed a clearly labelled post-hoc metric (layers 13–16 / 5–8) **in addition to**, not instead of, the pre-registered verdict | _TODO (team): accept / change / reject_ | _TODO_ | `results/figures/fig1_training_dynamics_repro-v1_M1.png`, `results/posthoc_metrics.json` |
-| 10 | 2026-11-20 | P3 | Claude Code | Idea C was confounded | The ViT drop (−2.3 pp) happened in a memorisation regime (train loss 0.002), unlike the 1-epoch LM. Agent pre-registered two de-confounding experiments (§16: regularised / short ViT; bidirectional MLM) with interpretation rules fixed in advance | _TODO (team)_ | _TODO_ | `PROTOCOL.md` §16, `results/vit-c2a`, `results/vit-c2b`, `results/mlm-v1` |
-| 11 | 2026-11-20 | P2 | Claude Code | Watchdog bug | The session-1 watchdog pattern `attnres.train` would not have matched ViT runs (`attnres_vit.train_vit`); fixed to `attnres(_vit)?\.train` before session 3 | _TODO (team)_ | _TODO_ | `scripts/watchdog.sh` diff in git |
-| 12 | 2026-11-20 | P1/P2 | Claude Code | Session-3 plan | Test-split confirmation via reruns (the original runs saved no checkpoints), paper ablations (static mixing, sigmoid), improvement D (repairing collapse) with a selection rule and disjoint confirmation seeds, XL scaling, FineWeb-Edu | _TODO (team)_ | _TODO_ | `PROTOCOL.md` §17, `scripts/stage8.py` |
+## A. Track S — Member A (lwb); tool: Claude Code CLI, model Claude Opus 5.5 (`claude-opus-5-5`), default settings, session 2026-11-18 … 11-23
 
-## Agent-suggestion check (required case)
-_Document at least one suggestion the team checked and then accepted, changed or rejected, with the reason._
-Strong candidates:
-- **#9**: the agent's own pre-registered metric failed. Decide whether the post-hoc metric is acceptable and how to present it; the pre-registered verdict must stay visible.
-- **#5**: re-derive the cached-key identity by hand before trusting the 3× speed-up.
-- **#2**: the metric-definition caveat.
+| # | date | phase | delegated task | decision | human verification | evidence |
+|---|---|---|---|---|---|---|
+| 1 | 11-18 | P1 | Summarise the course requirements and the group discussion; propose a low-compute plan | **accepted** ("好，先写协议文档和代码骨架") | **TODO**: compare the quoted paper numbers (Table 1, ablation table) with the PDF | `logs/agents/track_S_claude_code_session.md` #1 |
+| 2 | 11-18 | P1/P3 | Review whether "magnitude growth" is a fair metric | **accepted**: M2/M3 metrics added next to M1 | **TODO** | `PROTOCOL.md` §6.1 |
+| 3 | 11-19 | P2 | Protocol draft and code skeleton (model, data, training, tests, smoke test) | **accepted** | smoke test re-run by the member: **TODO** (record the output) | `tests/`, `scripts/smoke.sh`, commit `28fdaa5` |
+| 4 | 11-19 | P2 | Throughput fix: cached unit-RMS keys, norm weight folded into the query | **accepted** (3× speed-up) | automated: logits and gradients equal the literal formula (`test_cached_key_path_equals_reference`); **TODO**: re-derive w·(g⊙n(v)) = (w⊙g)·n(v) by hand | `src/attnres/model.py` |
+| 5 | 11-19 | P2 | Launch bugs (run-id collision; YAML `1e-3` parsed as string) | **accepted** fixes | failed launches preserved in `logs/queue.jsonl`, `logs/failed_attempt1/` | `logs/incidents.jsonl` |
+| 6 | 11-19 | P1/P3 | Session plan + protocol amendments §13–§14, written before the runs | **accepted**; the member set the budget (8×A100, 7 h) | **TODO**: check amendment timestamps vs first run start times in the registry | `PROTOCOL.md` §13–§14 |
+| 7 | 11-19 | P3 | Diagnose pilot A divergence (routing collapse); post-hoc follow-up §15 | **accepted** | **TODO** | `PROTOCOL.md` §15, `results/explore-v1/` |
+| 8 | 11-19 | P3 | Critical review of the agent's own pre-registered H1 metric | **modified**: the verdict stays "not supported"; a labelled post-hoc metric is added next to it, not as a replacement | **TODO**: decide how to present it in the report | `docs/RESULTS.md` §3.2, `results/posthoc_metrics.json` |
+| 9 | 11-20 | P3 | The member asked about idea C ("改进C呢"), which the agent's summary had under-reported; the agent identified a confound and proposed two de-confounding experiments | **accepted and widened**: the member chose to run *both* ("两个都跑"), restricted to GPUs 6–7 | the member reviewed the confound explanation before approving | `PROTOCOL.md` §16, `results/vit-c2*`, `results/mlm-v1` |
+| 10 | 11-20 | P1/P2 | 9-hour plan (§17): test-split reruns, paper ablations, improvement D, XL, FineWeb | **accepted** | **TODO** | `PROTOCOL.md` §17, `scripts/stage8.py` |
+| 11 | 11-20 | P2 | Recovery after container disconnect; checkpoint-resume | **accepted** | automated: resumed run bit-identical to an uninterrupted one (CPU) | `logs/incidents.jsonl`, `scripts/recover.sh` |
+| 12 | 11-21 | P2/P3 | §19 polishing runs; watchdog misfire found and logged | **accepted** | **TODO** | `PROTOCOL.md` §19, `logs/incidents.jsonl` |
+| 13 | 11-23 | P1 | The member checked whether Track S used Qwen ("我们的实验是在qwen上开展的吗") | **clarification**: Track S trains its own decoder; Track Q is Qwen3-shaped. This prompted the two-track framing | the member cross-checked against the teammate's code | session #11 |
+| 14 | 11-23 | P2 | Integrate Track Q; complete the grading-criteria package (scope, data, licences, security, registry export, claims-to-artifacts, clean environment, report, slides) | **TODO** (accept / modify after review) | **TODO**: review report and slides; run `bash scripts/smoke.sh` in the clean environment | this commit series |
+
+## B. Track Q — Member B (junchang)
+
+**TODO (Member B):** add the track's consequential agent interactions with the same fields. Candidates visible in the track documents:
+- the scaling bug in the input-dependent query (R6, fixed by 1/d);
+- the decision to derive round-2 designs from removal experiments instead of weight maps (variants App. A);
+- the pre-run predictions for V1–V5.
+
+## Critical-review episodes (spec §4.3, at least one required)
+
+1. **Agent's own metric rejected as sole evidence (#8).** The agent had pre-registered the growth ratio G. When it judged Block "not supported" against clearly bounded per-layer curves, the proposal *"replace G by a better metric"* was **not** accepted. The pre-registered verdict stays in every table, and the post-hoc ratio is shown next to it, labelled post hoc. Reason: changing a decision rule after seeing results would invalidate the pre-registration. **TODO (Member A):** add your own check and sign-off.
+2. **Scope decision by the member (#9).** The agent's first summary under-reported idea C. The member questioned it. The agent proposed de-confounding, and the member widened the plan to both experiments under a GPU restriction. This decision changed the improvement conclusions: the ViT drop is not an over-fitting artefact.
+3. **Teammate code vs agent claim (#13).** The member verified that the two tracks use different models before integration. This prevented mislabelling Track S as a Qwen study.

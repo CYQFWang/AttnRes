@@ -173,6 +173,7 @@ Plan: pilot A and B, then fully test the more promising one against `block-S4`. 
 | Date | Change | Reason |
 |---|---|---|
 | 2026-11-19 | v0.1 draft | initial |
+| 2026-11-23 | **Erratum (citation only, no rule changed):** the paper's scaling table is *Table 2* and the ablation table is *Table 4*; the dynamics figure is *Fig. 5*. Earlier text in §1, §7 and §10 calls them "Table 1" / "ablation table" / "Fig. Training dynamics". | found when integrating Track Q |
 | 2026-11-21 | v0.7: §19 session 4 (tighten paper ablation & D4 CLM cost, D4 at size L, MLM test split) | GPUs 4–7 for 5 h |
 | 2026-11-20 | v0.5: §17 session-3 plan (test confirmation, paper ablations, improvement D, XL, FineWeb) | 8×A100 for 9 h |
 | 2026-11-20 | v0.4: §16 C2 (ViT regularised / short) + C3 (bidirectional MLM), pre-registered | de-confound idea C |
