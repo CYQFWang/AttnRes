@@ -9,3 +9,7 @@ logs/bench_runs/*/grad_history.json
 # run outputs (json/jsonl, a few hundred KB each) ARE committed: runs/
 runs_demo/
 .env
+report/*.aux
+report/*.log
+report/*.out
+report/build.log
