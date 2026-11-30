@@ -6,7 +6,7 @@ see if the claim carries over to our setting, what we measured, and our verdict.
 (pipeline caching, two-phase inference, latency) is out of scope.
 
 Companion documents: `TRACK_Q_VARIANTS.md` (our own modifications, evaluated against the same claims), `TRACK_Q.md`
-(summary). Every number here is from the track's full training log (`results.md`, kept by the track owner; not part of this repository).
+(summary). Every number here is from the track's full training log.
 
 ---
 

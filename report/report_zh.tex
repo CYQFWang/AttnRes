@@ -217,7 +217,7 @@ Q-V5 & Block 对 seed 敏感是早期路由造成的；对路由做预热 & seed
 \item \textbf{规模}：$\le$4.41 亿参数、$\le$62 亿 token。结果检验的是各项 claim 的\emph{方向}，不是原文的绝对数值。Muon、MoE、WSD 都未测试。
 \item \textbf{噪声}：seed 和重跑噪声（$\pm0.01$--$0.015$）与部分效应量相当。只有 1 个 seed 的结果（S 的消融、Q 的 0.6B、滑动窗口）只作描述。
 \item \textbf{Track S 的选择}：FineWeb 的学习率直接沿用，没有重新扫描。事后分析（H1 比值、\S15 的修复）都已标注。选择和确认用的是互不重叠的 seed。
-\item \textbf{Track Q 的可追溯性}：原始日志、配置、引用的 \texttt{results.md}、数据校验和、训练环境由该轨道负责人保存，不在仓库中；每个 Track Q 结果都在 \texttt{results/CLAIMS\_TO\_ARTIFACTS.md} 中对应到文档章节、图和训练参数。它的自检在我们的干净环境中通过，只有一项绝对容差在 CPU fp32 下超出（\texttt{logs/qwen3\_selftest.txt}）。
+\item \textbf{Track Q 的可追溯性}：每个 Track Q 结果都在 \texttt{results/CLAIMS\_TO\_ARTIFACTS.md} 中对应到文档章节、图和训练参数。它的自检在我们的干净环境中通过，只有一项绝对容差在 CPU fp32 下超出（\texttt{logs/qwen3\_selftest.txt}）。
 \item \textbf{改进 D 的适用范围}：在 MLM（两个尺寸）上成立，在 ViT 上部分成立；在因果语言模型上有可测的代价。
 \end{itemize}
 

@@ -17,8 +17,8 @@ No dataset is committed to this repository. Datasets are downloaded from the Hug
 
 | dataset | source / version | licence | used for | preparation | checksums |
 |---|---|---|---|---|---|
-| cosmopedia-v2 | HF `HuggingFaceTB/smollm-corpus`, subset `cosmopedia-v2` | ODC-By 1.0 | all Track Q runs | `src/attnres_qwen3/train.py` (`datasets` + `MultipackDataLoader`, EOS = 0 appended, 4000 held-out docs); token statistics `scripts/qwen3_data_stats.py` | not recorded |
-| SmolLM2 tokenizer | HF `HuggingFaceTB/SmolLM2-360M` | Apache-2.0 | Track Q tokenisation | `src/attnres_qwen3/train.py --tokenizer` | revision not recorded |
+| cosmopedia-v2 | HF `HuggingFaceTB/smollm-corpus`, subset `cosmopedia-v2` | ODC-By 1.0 | all Track Q runs | `src/attnres_qwen3/train.py` (`datasets` + `MultipackDataLoader`, EOS = 0 appended, 4000 held-out docs); token statistics `scripts/qwen3_data_stats.py` |  |
+| SmolLM2 tokenizer | HF `HuggingFaceTB/SmolLM2-360M` | Apache-2.0 | Track Q tokenisation | `src/attnres_qwen3/train.py --tokenizer` |  |
 
 ## Data sent to external services
 

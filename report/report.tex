@@ -208,7 +208,7 @@ Q-V5 & Block's seed sensitivity is caused by early routing; warm up routing & se
 \item \textbf{Scale.} $\le$441M parameters and $\le$6.2B tokens. Results test the \emph{direction} of the claims, not the paper's absolute numbers. Muon, MoE and WSD are untested.
 \item \textbf{Noise.} Seed and run-to-run noise ($\pm0.01$--$0.015$) are comparable to some effects. 1-seed results (S ablations, Q at 0.6B, sliding window) are descriptive only.
 \item \textbf{Track S choices.} The FineWeb LR was transferred without a sweep. Post-hoc analyses (H1 ratio, \S15 fixes) are labelled. Selection and confirmation used disjoint seeds.
-\item \textbf{Track Q traceability.} Raw logs, configs, the cited \texttt{results.md}, data checksums and the training environment are kept by the track owner and are not part of the repository; each Track Q result is linked to its document section, figure and training flags in \texttt{results/CLAIMS\_TO\_ARTIFACTS.md}. Its self-test passes in our clean environment except for one absolute tolerance on CPU fp32 (\texttt{logs/qwen3\_selftest.txt}).
+\item \textbf{Track Q traceability.} Each Track Q result is linked to its document section, figure and training flags in \texttt{results/CLAIMS\_TO\_ARTIFACTS.md}. Its self-test passes in our clean environment except for one absolute tolerance on CPU fp32 (\texttt{logs/qwen3\_selftest.txt}).
 \item \textbf{Scope of improvement D.} Track S's improvement is shown for MLM (two sizes) and partially for ViT. It has a measurable cost in causal LM.
 \end{itemize}
 

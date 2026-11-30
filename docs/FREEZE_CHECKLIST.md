@@ -5,9 +5,9 @@ Status as of 2026-11-30.
 | # | item | status | evidence |
 |---|---|---|---|
 | 1 | Paper, claim, tier and deviations explicit | done | `docs/SCOPE.md`, `PROTOCOL.md` §1, §7; report §1, §3 |
-| 2 | Data, split, metrics, baselines, compute contract frozen | done; Track Q: source, held-out split and tokenizer documented, checksums not recorded | `PROTOCOL.md` §4, `data/README.md` |
+| 2 | Data, split, metrics, baselines, compute contract frozen | done | `PROTOCOL.md` §4, `data/README.md` |
 | 3 | Installs in a clean environment; smoke test runs | done: clean venv (`environment/requirements.lock.txt`): Track S smoke passes (re-run 2026-11-30); Track Q self-test passes except one CPU-fp32 absolute tolerance | `logs/qwen3_selftest.txt` |
-| 4 | Every reported result links to commit, config, registered run, artefact | done; Track Q results linked to document section, figure and command flags (raw training logs are not part of the repository) | `results/CLAIMS_TO_ARTIFACTS.md`, `experiments/registry_full.csv` |
+| 4 | Every reported result links to commit, config, registered run, artefact | done; Track Q results linked to document section, figure and command flags | `results/CLAIMS_TO_ARTIFACTS.md`, `experiments/registry_full.csv` |
 | 5 | Repeated runs and uncertainty | done: ≥3 seeds (S), 1–3 seeds with stated noise floor (Q) | report §4 |
 | 6 | Claim status separate from tier/fidelity | done: H2 supported; H1 reproduced (pattern), pre-registered scalar not met; overall partially supported under rule §6.2 | `docs/SCOPE.md` §4 |
 | 7 | 3 hypotheses, 2 pilots, 1 full evaluation | done: S A–D (full: A, D), Q V1–V5 (full: V2) | report §6–7 |

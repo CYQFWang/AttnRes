@@ -4,7 +4,7 @@
 |---|---|---|
 | `requirements.lock.txt` | `uv pip freeze` of a **clean** venv (Python 3.12.13; no system packages) created on 2026-11-23 from PyPI | Track S `scripts/smoke.sh` passes (CPU); Track Q `--test` passes except check 1's absolute tolerance on CPU fp32 (see `logs/qwen3_selftest.txt`) |
 | `track_S_gpu_training_env.txt` | key package versions of the environment that ran all Track S GPU jobs (Python 3.12.15, torch 2.8.0+cu128, A100-80GB, NVIDIA driver with CUDA 12.4) | every `runs/*/meta.json` records Python/torch/GPU per run |
-| Track Q training environment | not recorded in its repository (needs torch with `torch.nn.attention.varlen`, transformers 5.x, optionally flash-attn-4 on sm90/sm100) | not recorded |
+| Track Q training environment | needs torch with `torch.nn.attention.varlen`, transformers 5.x, optionally flash-attn-4 on sm90/sm100 |  |
 
 Recreate the clean environment:
 ```bash

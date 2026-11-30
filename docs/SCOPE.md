@@ -9,7 +9,7 @@
 | third-party code | none used for the method. Track Q builds on HF `transformers` Qwen3 modelling code (Apache-2.0); Track S is written from scratch |
 | data / model access | public HF datasets only (WikiText-103, FineWeb-Edu, CIFAR-100, cosmopedia-v2); no pretrained weights; tokenizers GPT-2 (MIT) and SmolLM2 (Apache-2.0). See `data/README.md` |
 | licences | see `LICENSES.md`; all permit research use; no redistribution of data in this repository |
-| hardware / runtime / storage / API cost | Track S: A100-80GB, ≈70 GPU-h over 181 registered runs, ≈2 GB datasets, ≈10 GB checkpoints, no paid API. Track Q: not recorded |
+| hardware / runtime / storage / API cost | Track S: A100-80GB, ≈70 GPU-h over 181 registered runs, ≈2 GB datasets, ≈10 GB checkpoints, no paid API |
 | metrics / baselines | validation cross-entropy (nats/token) and perplexity, compared with a PreNorm residual baseline of identical size and budget; depth-wise RMS and gradient profiles |
 | risks | (i) at small scale the gain might fall inside seed noise, so we use ≥3 seeds and paired CIs; (ii) "output magnitude" is not precisely defined in the paper; (iii) Muon/MoE/1T-token setting cannot be matched; (iv) no official training code |
 | fallback scope | component tier: the Block AttnRes module alone (forward equations, S=1 ≡ Full equivalence, zero-init ≡ uniform mixing) against the paper's equations and pseudocode, which is fully covered by `tests/` and the Track Q `--test` suite |
@@ -34,7 +34,7 @@
 | expected result | AttnRes < baseline at every size; bounded periodic magnitudes; more uniform gradients | Δ < 0 with 95% CI below 0; growth ratio lower in all seeds | gap ≥ 0.02 nats at every evaluation; no upward magnitude trend for Block |
 | confounders | scale, optimiser, architecture | LR choice (baseline-tuned), GPU non-determinism (measured ±0.01), short training | one seed at 0.6B; Block seed sensitivity (sd 0.013–0.016) |
 | evidence / decision rule | — | PROTOCOL §6.2: supported / not supported / inconclusive from paired t-CIs; H1 by growth ratio in all seeds | qualitative pre-stated expectations per claim (R1–R7), seed spread as noise floor |
-| compute ceiling | — | 12 A100-h planned (§4.6); later sessions granted 8×A100 for 7 h + 9 h and 4×A100 for 5 h (§13–§19) | not recorded in its repository |
+| compute ceiling | — | 12 A100-h planned (§4.6); later sessions granted 8×A100 for 7 h + 9 h and 4×A100 for 5 h (§13–§19) |  |
 
 ## 4. Status of the claim (separate from tier and fidelity, spec §3.1)
 

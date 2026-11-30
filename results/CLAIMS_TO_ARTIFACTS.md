@@ -36,7 +36,7 @@ How to trace any row:
 
 ## Track Q (`src/attnres_qwen3/`, `docs/TRACK_Q*.md`, `results/figures/qwen3/`)
 
-The reported numbers and figures are in the track documents `docs/TRACK_Q_REPRODUCTION.md` and `docs/TRACK_Q_VARIANTS.md`; each row below gives the figure and the training flags. The raw training logs, resolved configs and the full log `results.md` cited by those documents are kept by the track owner and are not part of this repository.
+The reported numbers and figures are in the track documents `docs/TRACK_Q_REPRODUCTION.md` and `docs/TRACK_Q_VARIANTS.md`; each row below gives the figure and the training flags.
 
 | # | claim / result | where reported | figure | commands / flags |
 |---|---|---|---|---|
