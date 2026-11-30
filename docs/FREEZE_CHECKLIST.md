@@ -20,4 +20,4 @@ Status as of 2026-11-23. Items marked **team** need a member's action or sign-of
 **Deterministic artefact hash (for the peer audit, `docs/PEER_AUDIT.md` step 4):**
 `sha256(results/TABLES.md) = f2b7b96523c2b50e47fca9a563d8c13c1adb111d96e46f161dc599abfe5adeba`
 
-Sign-off (each member, date): Member A ________  Member B ________
+Sign-off (each member, date): Member A (Weibin Li) ________  Member B (Junchang Wang) ________  Member C (Qiao Zhao) ________
