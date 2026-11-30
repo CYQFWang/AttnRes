@@ -23,9 +23,16 @@ Phases: **P1** paper understanding / audit / planning, **P2** implementation / t
 | 13 | 11-23 | P1 | The member checked whether Track S used Qwen ("我们的实验是在qwen上开展的吗") | **clarification**: Track S trains its own decoder; Track Q is Qwen3-shaped. This prompted the two-track framing | the member cross-checked against the teammate's code | session #11 |
 | 14 | 11-23 | P2 | Integrate Track Q; complete the grading-criteria package (scope, data, licences, security, registry export, claims-to-artifacts, clean environment, report, slides) | **TODO** (accept / modify after review) | **TODO**: review report and slides; run `bash scripts/smoke.sh` in the clean environment | this commit series |
 
-## B. Track Q — Member B (junchang)
+## B. Track Q — Member B (junchang); tool: **TODO** (agent and model)
 
-**TODO (Member B):** add the track's consequential agent interactions with the same fields. Candidates visible in the track documents:
+Key prompts recorded by Member B, verbatim: `qwen3_track/AI_USAGE.md` (commit `5a11e49`). The rows below restate them in the ledger fields; fields the prompts do not show are left to Member B.
+
+| # | date | phase | delegated task | decision | human verification | evidence |
+|---|---|---|---|---|---|---|
+| B1 | **TODO** | P1 | Project framing: study AttnRes and its variants with smaller models; (1) reproduce the paper's main conclusions, (2) broader experiments for insight, (3) own modifications (paper §5.3 component designs, Table 5); focus on the architecture | **TODO** | **TODO** | `qwen3_track/AI_USAGE.md` prompt 1 |
+| B2 | **TODO** | P2 | Implement `train.py`: `multipack_loader.py` data on a test subset, model from `modeling_qwen3_attnres.py`, bf16, cosine schedule over one epoch with 500 warm-up steps, peak LR 5e-4, SmolLM2-360M tokenizer with 32k context, handling of texts longer than `max_len`; "remind me if I miss something I need to decide" | **TODO** | **TODO** | `qwen3_track/AI_USAGE.md` prompt 2, `qwen3_track/train.py` |
+
+**TODO (Member B):** complete the fields above and add further consequential interactions if any. Candidates visible in the track documents:
 - the scaling bug in the input-dependent query (R6, fixed by 1/d);
 - the decision to derive round-2 designs from removal experiments instead of weight maps (variants App. A);
 - the pre-run predictions for V1–V5.
