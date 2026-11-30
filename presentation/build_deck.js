@@ -1,4 +1,6 @@
-// Builds presentation/attnres_deck.pptx — 15-minute team talk, three speakers.
+// Builds presentation/attnres_deck_generated.pptx — the generated base of the 15-minute team talk, three speakers.
+// The presented deck, presentation/attnres_deck.pptx, is this output edited by hand on slides 1, 2, 4, 16, 17
+// and 18 (title page, background slide, claim slide, agent slide, limitations/demo slide, speaker notes).
 //   Speaker 1: background, claim, agent workflow, limitations, conclusion
 //   Speaker 2: Track S (own GPT; pre-registered verdicts; improvement D4)
 //   Speaker 3: Track Q (Qwen3-shaped; scale, depth, mechanism, V2) and the joint insight
@@ -20,7 +22,7 @@ const { applyTheme } = require(path.join(process.env.PPTX_SKILL, "scripts/apply_
 
 const ROOT = path.resolve(__dirname, "..");
 const F = (p) => path.join(ROOT, p);
-const OUT = F("presentation/attnres_deck.pptx");
+const OUT = F("presentation/attnres_deck_generated.pptx");
 const FONT = "Arial";
 
 const X = {
