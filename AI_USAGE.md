@@ -32,6 +32,12 @@ Key prompts recorded by Member B, verbatim: `logs/agents/track_Q_prompts.md` (co
 | B1 | before 11-20 | P1 | Project framing: study AttnRes and its variants with smaller models; (1) reproduce the paper's main conclusions, (2) broader experiments for insight, (3) own modifications (paper §5.3 component designs, Table 5); focus on the architecture |  |  | `logs/agents/track_Q_prompts.md` prompt 1 |
 | B2 | before 11-20 | P2 | Implement `train.py`: `multipack_loader.py` data on a test subset, model from `modeling_qwen3_attnres.py`, bf16, cosine schedule over one epoch with 500 warm-up steps, peak LR 5e-4, SmolLM2-360M tokenizer with 32k context, handling of texts longer than `max_len`; "remind me if I miss something I need to decide" | **accepted**: `train.py` trains every Track Q run |  | `logs/agents/track_Q_prompts.md` prompt 2, `src/attnres_qwen3/train.py` (in commit `2d889ce`, 2026-11-20) |
 
+## C. Report — Member C (Qiao Zhao); tool: ChatGPT
+
+| # | date | phase | delegated task | decision | human verification | evidence |
+|---|---|---|---|---|---|---|
+| C1 | 11-30 | P3 | Report writing: ICML-format version of the combined report | **accepted** | the report compiles to 7 pages; results and figures taken from the project materials | `report/report.tex` (commit `5789e49`) |
+
 ## Critical-review episodes (spec §4.3, at least one required)
 
 1. **Agent's own metric rejected as sole evidence (#8).** The agent had pre-registered the growth ratio G. When it judged Block "not supported" against clearly bounded per-layer curves, the proposal *"replace G by a better metric"* was **not** accepted. The pre-registered verdict stays in every table, and the post-hoc ratio is shown next to it, labelled post hoc. Reason: changing a decision rule after seeing results would invalidate the pre-registration.

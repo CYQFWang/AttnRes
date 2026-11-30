@@ -1,259 +1,245 @@
-\documentclass[10pt,a4paper]{article}
-\usepackage[margin=2cm]{geometry}
-\usepackage{graphicx,booktabs,amsmath,xcolor,caption,enumitem}
-\usepackage[hidelinks]{hyperref}
-\graphicspath{{../results/figures/}{../results/figures/qwen3/}}
-\setlist{nosep,leftmargin=*}
-\captionsetup{font=small,labelfont=bf}
-\newcommand{\res}[1]{\textbf{Result.} #1}
-\newcommand{\interp}[1]{\textit{Interpretation.} #1}
-\title{Attention Residuals at Small Scale:\\ a Two-Track Scaled-Faithful Reproduction and Improvement Study}
-\author{CISC8006 course project --- Qiao Zhao, Weibin Li (Member A, Track S) and Junchang Wang (Member B, Track Q)\\
-\small Repository: this project, Week-12 tag \texttt{week12-freeze}; every number is traceable via \texttt{results/CLAIMS\_TO\_ARTIFACTS.md}}
-\date{November 2026}
-\begin{document}
-\maketitle
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{etoolbox}
+\usepackage{graphicx}
+% The report/ directory is one level below the repository figure folders.
+\graphicspath{{../}}
+\usepackage{placeins}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage[preprint]{icml2026}
 
+\icmltitlerunning{Do Attention Residuals Really Help?}
+
+\begin{document}
+\twocolumn[
+\icmltitle{Do Attention Residuals Really Help?}
+\begin{icmlauthorlist}
+\icmlauthor{Qiao Zhao}{course}
+\icmlauthor{Weibin Li}{course}
+\icmlauthor{Junchang Wang}{course}
+\end{icmlauthorlist}
+\icmlaffiliation{course}{CISC8006 course project}
+\icmlkeywords{Attention Residuals, Transformers, Reproducibility}
+\vskip 0.3in
+]
+% Omit the correspondence line in the course report's author footnote.
+\makeatletter
+\patchcmd{\printAffiliationsAndNotice}{%
+      \ifdefined\icmlcorrespondingauthor@text
+         { }Correspondence to: \icmlcorrespondingauthor@text.
+      \else
+        {\bf AUTHORERR: Missing \textbackslash{}icmlcorrespondingauthor.}
+      \fi
+}{}{}{\PackageError{course-report}{Could not omit the correspondence line}{}}
+\pretocmd{\@makefntext}{\raggedright}{}{}
+\makeatother
+\printAffiliationsAndNotice{}
+\raggedbottom
 \begin{abstract}
-\noindent
-\emph{Attention Residuals} (AttnRes; Kimi Team, 2026) replace the fixed unit-weight residual sum of PreNorm Transformers with softmax attention over earlier layer outputs. The paper reports a lower language-modelling loss and bounded depth-wise hidden-state growth.
-We test this claim at the \emph{scaled-faithful} tier in two independent implementations:
-\begin{itemize}
-\item \textbf{Track S}: a from-scratch decoder (9.6M--113M parameters) on WikiText-103 and FineWeb-Edu, with a pre-registered protocol, $\ge$3 seeds and paired 95\% CIs.
-\item \textbf{Track Q}: Qwen3-shaped models (77M--441M) on cosmopedia-v2, with a mechanism study.
-\end{itemize}
-\textbf{Loss.} The gain is reproduced in both tracks and at every size, depth and corpus we tried. It is 2--3$\times$ the paper's ($-0.045$ to $-0.097$ nats vs.\ $-0.020$ to $-0.026$).
-\textbf{Magnitude.} Bounded magnitude growth is reproduced as a \emph{description}, but it is not needed for the gain. Our pre-registered scalar metric for it failed.
-\textbf{Improvements.}
-Track S shows that AttnRes \emph{hurts} outside causal LM (bidirectional MLM, ViT). We diagnose the failure as early depth-routing collapse and repair it with a one-line change (depth-query learning rate $\times0.1$). The repaired model beats the baseline on MLM at two sizes, including the test split.
-Track Q shows that long-range depth reading is essentially one early channel. A 3-source design built on it matches or beats Block AttnRes at every depth.
+Attention Residuals (AttnRes) lets Transformer sublayers weight earlier outputs along depth. We test two claims from the original study in small GPT-style and larger Qwen3-style dense models. Block AttnRes lowers causal language-modeling validation loss and reproduces the reported blockwise activation profile. In the small GPT experiments, Block meets the pre-registered loss criterion, and Full meets both criteria. Block fails the pre-registered magnitude-growth criterion despite reproducing the qualitative pattern. Extending Block to masked language modeling and image classification lowers performance in the tested settings. Reducing the pseudo-query learning rate improves masked language modeling on fresh seeds and in a larger model's test evaluation. In trained Qwen3-style Block models, removing the first block causes a much larger loss increase than removing later blocks. This motivates a three-source design that retains the causal loss reduction across the tested depths.
 \end{abstract}
 
-\section{Target claim and scope}
-\textbf{Paper.} Kimi Team, \emph{Attention Residuals}, arXiv:2603.15031~\cite{attnres}. The official repository contains only pseudocode.
+\section{Introduction}
 
-\textbf{Frozen claim} (PROTOCOL \S1). \emph{AttnRes improves causal language-modelling performance and stabilises depth-wise training dynamics on an open-source dataset, using a scaled-faithful decoder-only Transformer implementation, measured by validation perplexity and output-magnitude growth.} The claim has two parts:
-\begin{itemize}
-\item \textbf{H2 (loss)}: paper Table~2, Block $-0.020$ to $-0.026$ and Full $-0.020$ to $-0.032$ over five sizes.
-\item \textbf{H1 (magnitude)}: paper Fig.~5b, the baseline output magnitude grows monotonically with depth, while Block AttnRes is ``bounded, periodic''.
-\end{itemize}
-\textbf{H3 (gradient uniformity, Fig.~5c)} is reported descriptively.
+Residual connections give information and gradients a direct path across layers \citep{he2016}. In a PreNorm Transformer, each sublayer normalizes a running sum of the token embedding and earlier updates before applying its transformation \citep{xiong2020}. Every update enters the sum with a fixed coefficient of one. A sublayer that needs an early feature therefore receives it within the combined state \citep{kimi2026}. As the residual norm grows with depth, an update of a given size can also account for a smaller share of the normalized input \citep{li2026siamesenorm,kimi2026}.
 
-\textbf{Tier.} Scaled-faithful: the comparison is the paper's (Block/Full AttnRes vs.\ PreNorm at hyperparameters chosen for the baseline), with about $10^3\times$ fewer tokens.
-\textbf{Fallback.} Component tier (the AttnRes module against the paper's equations), which is covered by unit tests in both tracks.
-\textbf{Decision rule} (Track S, \S6.2): a comparison is \emph{supported} if the paired 95\% $t$-CI over seeds lies entirely on the predicted side of zero, \emph{not supported} if it lies entirely on the other side, and \emph{inconclusive} otherwise. H1 is supported if the growth ratio is lower in every seed. The overall claim requires H1 and H2 for Block.
+\citet{kimi2026} propose Attention Residuals (AttnRes) to give later sublayers direct access to earlier representations. Full AttnRes assigns each earlier update a weight by applying a softmax over depth. Block AttnRes reduces the number of candidates by summing updates within blocks. The original study reports lower validation loss across training budgets and a periodic magnitude profile with growth confined within blocks.
 
-\section{Method summary}
-A PreNorm Transformer computes $h_{l+1}=h_l+f_l(\mathrm{RMSNorm}(h_l))$, so the input of sublayer $l$ is the unweighted sum $e+\sum_{i<l} f_i$ of the embedding and all earlier sublayer outputs (attention and MLP each count as a sublayer). AttnRes replaces this sum by
+We test both findings in dense models. Track S uses small GPT models to study variation across seeds, datasets, and training objectives. Track Q uses larger Qwen3-style models to study depth and routing. Table~\ref{tab:settings} compares our two settings with the original study \citep[Table~2 and Section~5.2]{kimi2026}.\footnote{Project settings are documented in \texttt{PROTOCOL.md}, Section 4, \texttt{results/TABLES.md}, T1--T4, and \texttt{docs/TRACK\_Q\_REPRODUCTION.md}, Section 2.}
+
+\begin{table*}[t]
+\centering\small
+\caption{Experimental settings.}
+\label{tab:settings}
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}l*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+& Original & Track S & Track Q \\
+\midrule
+Architecture & Kimi Linear MoE & Dense GPT & Dense Qwen3-style \\
+\#Parameters & 194M--3B active (up to 48B total) & 9.6M--113M & 76M--441M \\
+Dataset & Kimi Linear pretraining mix & WikiText-103, FineWeb-Edu & Cosmopedia-v2 \\
+\#Training Tokens & 38.7B--1.4T & 118M (WikiText-103)\newline 590M (FineWeb-Edu) & 0.54B--6.2B \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Our study has three parts. First, we evaluate the loss and magnitude claims using the pre-registered GPT criteria and the Qwen3 loss and magnitude profiles. Second, we test whether Block's gains extend to masked language modeling and image classification and evaluate a change to the pseudo-query learning rate. Third, we use source removal to identify the early representations that trained models depend on and test a routing design with fewer candidates. We find a consistent causal loss reduction, a mixed verdict on magnitude growth, and two routes to improved depth routing: slower pseudo-query updates for masked LM and a three-source design for causal LM.
+
+\section{Reproduction Scope and Method}
+
+We test the blockwise magnitude pattern (H1) and the causal validation-loss reduction (H2) from Figure~5b and Table~2 of \citet{kimi2026}. Gradient profiles (H3) are descriptive. We reproduce the residual design in dense decoders with public corpora and smaller training budgets. The matched comparisons use the same model and training conditions for standard residuals, Block, and Full AttnRes.\footnote{\texttt{PROTOCOL.md}, Sections 1--2 and 6--7.}
+
+\subsection{Residual aggregation}
+For embedding $e$ and sublayer updates $u_i$, the standard input to sublayer $\ell$ is $e+\sum_{i<\ell}u_i$. AttnRes mixes candidate vectors $v_i$ by learned depth weights:
 \[
-h_l=\sum_{i<l}\alpha_{i\to l}v_i,\qquad \alpha_{i\to l}=\operatorname{softmax}_i\!\big(w_l^{\top}\mathrm{RMSNorm}(v_i)\big),
+\begin{aligned}
+s_{\ell i}&=w_\ell^\top\operatorname{RMSNorm}(v_i),\\
+x_\ell&=\sum_i\operatorname{softmax}_i(s_{\ell i})\,v_i.
+\end{aligned}
 \]
-with one learned pseudo-query $w_l$ per sublayer, initialised to zero (so training starts from a uniform average). \emph{Full} AttnRes attends over all sublayer outputs. \emph{Block} AttnRes sums outputs within blocks of $S$ sublayers and attends over [embedding, completed blocks, current partial sum] ($\approx$8 blocks in the paper). A final aggregation feeds the LM head.
+The pseudo-query $w_\ell$ starts at zero, giving equal initial weights. Full scores the embedding and all previous sublayer outputs. Block scores the embedding, completed block sums, and the current partial sum. A final mixture feeds the language-model head. Both implementations test the aggregation equations. Caching normalized keys made GPT Full about $3\times$ faster in the implementation check, with matching outputs and gradients.\footnote{\texttt{PROTOCOL.md}, Section 13; \texttt{AI\_USAGE.md}.}
 
-\textbf{Implementation note (both tracks, found independently).} Because $w^{\top}(g\odot n(v))=(w\odot g)^{\top}n(v)$, the parameter-free normalised keys $n(v_i)$ can be cached once per source. This made Full AttnRes 3$\times$ faster in Track S. Tests check that logits \emph{and gradients} equal the literal formula.
+\subsection{Experimental setup}
+The main GPT decoder has 16 layers of width 384 and blocks of four sublayers. It uses the GPT-2 tokenizer, RMSNorm, RoPE, and SwiGLU. WikiText-103 training runs for one epoch with AdamW and cosine decay, and the learning rate is selected on the baseline. The main comparisons use three paired seeds. The identically configured reruns add a held-out test evaluation. The Qwen3-style decoder uses grouped-query attention, the SmolLM2 tokenizer, and AdamW with FP32 master weights on Cosmopedia-v2 \citep{smollmcorpus}. It holds out 4,000 documents and uses one to three seeds. Matched seeds share data order and initial weights.\footnote{\texttt{PROTOCOL.md}, Sections 4--5 and 17; \texttt{docs/TRACK\_Q\_REPRODUCTION.md}, Section 2.}
 
-\section{Setup, protocol and deviations}
-\begin{table}[h]\centering\small
-\begin{tabular}{p{0.10\linewidth}p{0.43\linewidth}p{0.41\linewidth}}\toprule
- & Track S (repo root) & Track Q (\texttt{src/attnres\_qwen3/})\\\midrule
-model & own decoder: PreNorm RMSNorm, RoPE, SwiGLU, tied emb. & Qwen3-shaped dense decoder, GQA, tied emb.\\
-sizes & XS 12$\times$256 (9.6M), \textbf{M 16$\times$384 (28.3M)}, L 16$\times$512, XL 16$\times$768 (113M) & 11$\times$768 / 20$\times$576 / 45$\times$384 ($\approx$77M), 28$\times$1024 (441M)\\
-data & WikiText-103 (118M tok, 1 epoch); FineWeb-Edu (590M tok); GPT-2 BPE & cosmopedia-v2 (0.54--6.2B tok); SmolLM2 tokenizer\\
-optimiser & AdamW, cosine; LR tuned on baseline only (2e-3; 1e-3 at XL) & AdamW 5e-4/1e-3, cosine, fp32 master weights\\
-AttnRes & Block $S{=}4$ sublayers (8 blocks), Full & Block 3--4 layers/block (7--9 sources), Full\\
-seeds & 3 (5 for key comparisons), paired; CIs & 1--3; seed sd as noise floor\\
-records & pre-registered protocol + 7 amendments; registry of 189 runs & write-ups + figures; raw logs pending (\S\ref{sec:limits})\\\bottomrule
+\subsection{Acceptance criteria}
+The GPT H1 metric $G$ divides the mean input RMS of the last four layers by that of the first four. H1 is supported if the seed-mean baseline profile grows monotonically and the variant has lower $G$ in all matched seeds. H1 is unsupported if the variant has equal or higher $G$ in every seed, and inconclusive otherwise. H2 requires the paired 95\% Student-$t$ interval of variant minus baseline loss to lie below zero. An interval above zero is unsupported, and one that includes zero is inconclusive. The joint pre-registered claim requires both criteria for Block. The Qwen3 comparisons report measured profiles and loss gaps across available seeds.\footnote{\texttt{PROTOCOL.md}, Section 6; \texttt{docs/TRACK\_Q\_REPRODUCTION.md}, Section 2.}
+
+\section{Reproduction Results}
+
+\subsection{Validation loss}
+
+\begin{table*}[!t]
+\centering\small
+\caption{Causal language-modeling loss. Brackets give paired 95\% confidence intervals. SE denotes standard error.}
+\label{tab:heldout-loss}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Setting & Variant & Baseline & Variant loss & Paired $\Delta$ \\
+\midrule
+GPT, WikiText-103, 28.3M & Block & 3.426 & 3.360 & $-0.067\;[-0.083,-0.051]$ \\
+GPT, WikiText-103, 28.3M & Full & 3.426 & 3.366 & $-0.060\;[-0.070,-0.050]$ \\
+GPT, WikiText-103, 28.3M test rerun & Block & 3.434 & 3.354 & $-0.080\;[-0.104,-0.055]$ \\
+GPT, FineWeb-Edu & Block & 3.570 & 3.498 & $-0.072\;[-0.088,-0.057]$ \\
+Qwen3-style, 0.15B, 1.6B tokens & Block & 1.9152 & 1.8664 & $-0.049$ (SE $0.009$) \\
+Qwen3-style, 0.6B, 6.2B tokens & Block & 1.4272 & 1.3851 & $-0.042$ \\
+\bottomrule
 \end{tabular}
-\caption{The two tracks. Paper: MoE Kimi-Linear (KDA/MLA hybrid), Muon, WSD schedule, $\ge$38B tokens.}
-\end{table}
+\end{table*}
 
-\textbf{Deviations from the paper (both tracks).}
-\begin{itemize}
-\item Dense models instead of MoE with KDA/MLA attention.
-\item AdamW instead of Muon; a cosine schedule instead of WSD.
-\item About $10^3\times$ fewer tokens; context 1024 (S) instead of 4096--8192.
-\item No downstream benchmarks; the models are too small for them.
-\end{itemize}
-Because the tokenizers differ, absolute losses are not comparable with the paper; only differences are.
 
-\textbf{Evaluation checks} (spec \S3.1).
-\begin{itemize}
-\item Track S evaluation code reproduces a known answer: a uniform predictor gives perplexity exactly $V$.
-\item Block AttnRes with $S{=}1$ is bit-identical to Full, and it matches an independent implementation of the paper's equations.
-\item Track Q's 51-check suite verifies the same equivalences plus KV-cache and checkpoint round-trips.
-\end{itemize}
-\textbf{Run-to-run noise.} Re-running identical Track S configs changes the val loss by up to $\pm0.013$ (GPU non-determinism), comparable to the seed spread. Single-run differences below $\approx0.015$ are therefore not interpreted.
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.42\linewidth]{results/figures/fig4_scaling.png}
+\hfill
+\includegraphics[width=0.56\linewidth]{results/figures/fig5_forest_claim.png}
+\caption{Small GPT causal language modeling. Left: Block's validation loss change across model sizes. Right: paired validation loss differences across the WikiText-103 and FineWeb-Edu comparisons, including validation loss from the test-split rerun.}
+\label{fig:gpt-causal}
+\end{figure*}
 
-\section{Reproduction results}
-\subsection{Loss (H2): supported in both tracks}
-\begin{table}[h]\centering\small
-\begin{tabular}{llcc}\toprule
-track & setting & $\Delta$ val loss (AttnRes $-$ PreNorm) & verdict\\\midrule
-S & M, Block, seeds 0--2 & $-0.067\ [-0.083,-0.051]$ & supported\\
-S & M, Full, seeds 0--2 & $-0.060\ [-0.070,-0.050]$ & supported\\
-S & M, Block, \emph{test split} (rerun) & $-0.080\ [-0.104,-0.055]$ & supported\\
-S & sizes XS / L / XL (Block) & $-0.045$ / $-0.080$ / $-0.076$ (all CIs $<0$) & supported\\
-S & FineWeb-Edu, 590M tokens (Block) & $-0.072\ [-0.088,-0.057]$ & supported\\
-Q & 0.15b, 1.6B tokens, 3 seeds (Block) & $-0.049\pm0.009$ (s.e.) & reproduced\\
-Q & 0.6B, 6.2B tokens, 1 seed (Block / Full) & $-0.042$ / $-0.045$ & reproduced\\
-Q & depth ladder 11 / 20 / 45 layers, equal params & $-0.054$ / $-0.067$ / $-0.097$ & reproduced\\\bottomrule
+Block and Full pass H2 at 28.3M (Table~\ref{tab:heldout-loss}). Block also passes at 9.6M, 50.6M, and 113.3M on WikiText-103, with loss reductions of 0.045, 0.080, and 0.076, and on FineWeb-Edu (Figure~\ref{fig:gpt-causal}). The WikiText-103 rerun confirms both variants on the test split, with reductions of 0.080 for Block and 0.072 for Full. Identical GPT runs vary by up to 0.013 in validation loss. At learning rate 0.004, GPT baseline loss rises to 3.623 while Block reaches 3.340.\footnote{\texttt{results/TABLES.md}, T1--T4 and T6; \texttt{docs/RESULTS.md}, Section 3.5; \path{results/figures/}, Figs.~4--5.}
+
+At 0.6B, Qwen3 Block is ahead at all 24 evaluations and reaches the baseline's final loss in about 9,300 of 11,917 steps. At a fixed 0.54B-token budget and roughly equal parameter counts, its loss reduction grows from 0.054 to 0.067 to 0.097 at 11, 20, and 45 layers. Both models achieve their lowest absolute loss at 11 layers.\footnote{\texttt{docs/TRACK\_Q\_REPRODUCTION.md}, R1 and R7.}
+
+\subsection{Magnitude and gradients}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\linewidth]{results/figures/fig1_training_dynamics_repro-v1.png}
+\caption{Small GPT training dynamics across three seeds. Shading shows the min--max range. The accumulated state grows in the baseline and resets at block boundaries in Block AttnRes.}
+\label{fig:gpt-training-dynamics}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.78\linewidth]{results/figures/qwen3/repro/repro_2_magnitude.png}
+\caption{Qwen3-style residual-state and MLP-output RMS by depth.}
+\label{fig:qwen-magnitudes}
+\end{figure*}
+
+\textbf{Block reproduces the magnitude pattern and fails the pre-registered H1 test.}
+Baseline accumulated-state RMS grows from about 2.1 to 7.5 in the GPT model and from 1.2 to 12.8 in the 0.6B Qwen3-style model. Block shows repeated resets in both (Figures~\ref{fig:gpt-training-dynamics} and~\ref{fig:qwen-magnitudes}). The pre-registered GPT input-RMS ratios are 2.91 for the baseline, 3.34 for Block, and 0.79 for Full. Full passes H1 and H2. Block passes H2 only.\footnote{\texttt{results/TABLES.md}, T1; \texttt{docs/TRACK\_Q\_REPRODUCTION.md}, R2.}
+
+GPT parameter-gradient coefficients of variation are 0.48, 0.33, and 0.41 for the baseline, Block, and Full, respectively. At 0.6B, Block reduces the spread of hidden-state gradients from $7.2\times$ to $3.8\times$, while the weight-gradient spread increases from $1.7\times$ to $2.3\times$. AdamW update ratios stay close across layers.\footnote{\texttt{results/TABLES.md}, T1; \texttt{docs/TRACK\_Q\_REPRODUCTION.md}, R3.}
+
+\subsection{Component and granularity ablations}
+
+In GPT, static depth mixing raises loss relative to Full by 0.029, with a paired interval of $[0.017,0.041]$. The sigmoid comparison is inconclusive. Dropping key RMSNorm costs 0.004, and block sizes 2, 8, and 16 are within 0.015 of the size-4 result in single runs.\footnote{\texttt{results/TABLES.md}, T5.}
+
+In Qwen3-style models, Block retains 94\% of Full's loss reduction at 0.6B and one block retains 31\% at 0.15B. Static mixing retains 48\% of the Block gain. An input-dependent query is close to Block after correcting its projection scale by $1/d$, and the eight-sublayer sliding window raises loss by 0.42 over the baseline. Each of the last two comparisons uses one seed.\footnote{\texttt{docs/TRACK\_Q\_REPRODUCTION.md}, R4 and R6.}
+
+\section{Discrepancy Analysis}
+
+The pre-registered $G$ is sensitive to early input RMS because early AttnRes sublayers read the low-magnitude embedding. Using layers 5--8 as the denominator post hoc gives 1.80 for the GPT baseline, 0.96 for Block, and 0.71 for Full. FineWeb-Edu gives 2.24 for the baseline and 0.81 for Block. The accumulated-state curves directly show the blockwise resets.\footnote{\texttt{results/TABLES.md}, T1 and T4; \texttt{docs/RESULTS.md}, Sections 3.2 and 4.}
+
+The GPT loss gap shrinks from about 0.24 at step 400 to 0.067 by the end of training. The Qwen3 gap also narrows early, then stays roughly flat under cosine decay. The original paper reports smaller final loss differences in its scaling experiments and late widening under the main model's schedule \citep{kimi2026}. Both one-block routing and the V2 design below retain gains with baseline-like magnitude growth.\footnote{\texttt{docs/RESULTS.md}, Section 4; \texttt{docs/TRACK\_Q\_REPRODUCTION.md}, R1 and R2; \texttt{docs/TRACK\_Q\_VARIANTS.md}, Section 3.}
+
+\section{Improvement Experiments}
+
+\subsection{Alternative queries and recency}
+
+The low-rank input-dependent query (A) raises validation loss at ranks 4, 16, and 64 by 0.042, 0.734, and 1.256 relative to Block. All three paired intervals include zero. Capping logits or slowing query updates reduces the instability. The loss differences remain positive for both fixes, and the cap-only control is inconclusive. The recency-bias pilot (B) raises loss by 0.107.\footnote{\texttt{PROTOCOL.md}, Sections 13--15; \texttt{results/TABLES.md}, T7.}
+
+\subsection{Transfer and slower pseudo-query updates}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\linewidth]{results/figures/fig10_entropy_trajectories.png}
+\caption{Routing entropy and validation loss during causal and masked language modeling. Each line represents a seed.}
+\label{fig:routing-entropy}
+\end{figure*}
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\linewidth]{results/figures/fig9_forest_scope.png}
+\caption{Small GPT study transfer comparisons. Left: masked language-modeling loss. Right: CIFAR-100 classification accuracy across the three Vision Transformer recipes. Bars show paired 95\% confidence intervals.}
+\label{fig:gpt-transfer}
+\end{figure*}
+
+\textbf{Transfer (C).} On WikiText-103 with bidirectional attention, 15\% token selection, and a fixed validation mask, Block raises masked language-modeling (MLM) loss by 0.666 ($[0.259,1.072]$). On CIFAR-100, Block lowers Vision Transformer accuracy by 2.31, 1.80, and 1.39 percentage points for the 60-epoch baseline recipe, the 60-epoch recipe with Mixup, CutMix, and label smoothing, and the 15-epoch recipe, respectively (Figure~\ref{fig:gpt-transfer}). The interval for the regularized recipe includes zero. The accuracy drop persists in the shorter run, and the blockwise magnitude pattern also appears in ViT.\footnote{\texttt{PROTOCOL.md}, Section 16; \texttt{results/TABLES.md}, T8; \texttt{docs/RESULTS.md}, Section 5; \path{results/figures/}, Fig.~9.}
+
+\textbf{Routing collapse (D).} Block's MLM depth-routing entropy drops in the first 200 steps (Figure~\ref{fig:routing-entropy}). Six pilot variants test lower base LR, logit caps, slower pseudo-query updates, static mixing, and Full routing. The pre-registered rule selected the best mean pilot loss if it improved on Block. D4, with a query learning rate of $0.1$ times the base rate, wins on seeds 0--1 (2.506 versus Block's 3.228) and is evaluated on fresh seeds 2--4. Entropy is higher at query LR multipliers 0.03 and 0.1 than at 0.3. Static mixing also improves the mean over Block, with an interval that includes zero.\footnote{\texttt{PROTOCOL.md}, Sections 17--19; \texttt{results/TABLES.md}, T9.}
+
+\begin{table*}[!t]
+\centering\small
+\caption{D4 paired loss differences. Parentheses indicate the baseline for each comparison.}
+\label{tab:d4-results}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Evaluation & $\Delta$ [95\% CI] & Verdict \\
+\midrule
+MLM 28.3M, fresh validation (standard) & $-0.063\;[-0.077,-0.049]$ & Supported \\
+MLM 28.3M, fresh validation (Block) & $-0.744\;[-1.797,0.309]$ & Inconclusive \\
+MLM 50.6M, test (standard) & $-0.057\;[-0.081,-0.034]$ & Supported \\
+MLM 50.6M, test (Block) & $-0.755\;[-1.136,-0.375]$ & Supported \\
+MLM 28.3M, test rerun (standard) & $-0.145\;[-0.647,0.358]$ & Inconclusive \\
+Causal LM, validation (Block) & $+0.027\;[0.008,0.046]$ & Higher loss \\
+\bottomrule
 \end{tabular}
-\caption{Loss gains (nats/token). Paper: $-0.020$ to $-0.026$ (Block).}
-\label{tab:h2}
-\end{table}
-\res{AttnRes is lower than the baseline at every evaluation in both tracks (Table~\ref{tab:h2}, Fig.~\ref{fig:dyn}a). In Track Q, Block reaches the baseline's final loss in 1.28$\times$ fewer steps (paper: 1.25$\times$ compute).
-Track S: at lr $4\!\times\!10^{-3}$ the baseline degrades to 3.623 while Block stays at 3.340. AttnRes widens the stable LR range, so the baseline-tuned LR is conservative for AttnRes.}
+\end{table*}
 
-\subsection{Magnitude (H1): reproduced as a description; pre-registered metric failed}
-\begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{fig1_training_dynamics_repro-v1.png}
-\caption{Track S, M model, 3 seeds (band = min--max). (a) Validation loss. (b) Accumulated state after each block: the baseline residual stream grows 2.1$\to$7.5, while Block AttnRes resets at every block boundary, as in paper Fig.~5b. (c) Attention-sublayer output RMS: deep baseline layers must ``shout'' (0.29$\to$1.35); AttnRes stays flat. (d) Per-layer gradient norm.}
-\label{fig:dyn}
-\end{figure}
-\res{
-\begin{itemize}
-\item \emph{Both tracks}: the baseline residual stream grows monotonically (S: 2.1$\to$7.5; Q 0.6B: 1.2$\to$12.8), and Block AttnRes shows a bounded saw-tooth that resets every block (Fig.~\ref{fig:dyn}b).
-\item \emph{Track S, pre-registered metric}: $G$ = RMS of the input state, last 4 / first 4 layers. Block 3.34 vs.\ baseline 2.91, so H1 is \textbf{not supported} for Block; Full 0.79, supported.
-\item \emph{Track S, post-hoc metric} (labelled post hoc; it skips layers 1--4): baseline 1.80, Block 0.96, Full 0.71. On FineWeb: 2.24 vs.\ 0.81.
-\item \emph{Track Q}: a one-block AttnRes model grows like the baseline (0.8$\to$8.6) yet gains 0.017 nats, and V2 (\S\ref{sec:q}) has no magnitude control at all and gains the most.
-\end{itemize}}
-\interp{The phenomenon in the paper's figure is real. Our scalar operationalisation failed because, for AttnRes, the first layers read mostly the near-zero-norm token embedding, which deflates the denominator. Track Q's dissociation shows that bounded magnitudes accompany Block AttnRes but do not explain its gain.}
+D4 improves MLM on fresh validation seeds and on the larger model's test split (Table~\ref{tab:d4-results}). The smaller test rerun is inconclusive against both references. D4's validation loss varies by at most 0.034 across the matched reruns, with larger shifts for standard residuals and Block. D4 raises causal LM loss by 0.027 relative to Block and recovers 1.2--1.6 accuracy points across the three ViT recipes. Mean ViT accuracy remains below the standard-residual baseline.\footnote{\texttt{results/TABLES.md}, T7 and T9--T12; \texttt{docs/RESULTS.md}, Section 5.}
 
-\subsection{Gradients (H3), granularity and paper ablations}
-\res{
-\begin{itemize}
-\item \emph{Gradients}: the baseline's first-layer gradient is 3--4$\times$ the others (S); the hidden-state gradient range drops from 7.2$\times$ to 3.8$\times$ (Q). However, weight gradients are not more uniform (Q), the late layers of AttnRes grow (S), and AdamW update sizes are flat for all models (Q).
-\item \emph{Block vs.\ Full}: Block recovers 94\% of Full's gain at 0.6B, and one block alone 31\%, exactly the paper's Fig.~6 value (Q). Full lags Block early in training (Q), consistent with Full $\approx$ Block after one epoch in S ($-0.060$ vs.\ $-0.067$).
-\item \emph{Paper ablations} (Table~4): input-independent mixing is worse than Full by $+0.029\,[+0.017,+0.041]$ over 5 seeds (S; paper $+0.012$) and keeps 48\% of the gain (Q; paper 59\%), so it is \textbf{reproduced}. Sigmoid instead of softmax gives $+0.001\,[-0.019,+0.021]$ (S; paper $+0.004$), too small to resolve. Block sizes $S{=}2,8,16$ are within $\pm0.015$ (S, 1 seed). A sliding window over the last 8 sources is 0.42 nats \emph{worse} than the baseline (Q, 1 seed; paper: $\approx$ baseline), which is not reproduced.
-\item \emph{Depth}: at equal parameters the gain grows with depth, 0.054/0.067/0.097 (Q, paper Fig.~7). Across sizes at fixed depth, the gain grows from XS to L and then levels off (S).
-\end{itemize}}
+\subsection{Early-channel routing}
 
-\section{Discrepancy diagnosis}
-\begin{enumerate}
-\item \textbf{Larger gains than the paper.} In both tracks the gap is largest early (S: $\approx$0.24 at step 400; Q: 0.21 nats after 0.26B tokens) and settles to 0.04--0.08.
-\begin{itemize}
-\item Track Q's warm-up experiment (freezing routing for the first 24\% of training loses half the gain permanently) shows that the advantage is acquired early.
-\item With $\sim$10$^3\times$ fewer tokens, deeper-narrower shapes (Q; paper Fig.~7 predicts larger gains there) and AdamW at a near-unstable baseline LR (S), a larger final gap is expected.
-\item The paper's late widening of the gap (WSD decay phase) is not reproduced under cosine schedules.
-\end{itemize}
-\item \textbf{Magnitude metric.} See H1. Lesson: a pre-registered ratio must not have a denominator dominated by a different component.
-\item \textbf{Embedding ``persistence''} (paper Fig.~8): the embedding receives 15--57\% of the softmax weight but supplies $<1\%$ of the mixed vector. Deleting it beyond block 1 costs 0.0014 nats (Q), so the weight maps overstate use.
-\item \textbf{Sliding window} (Q): the window drops block 1, the one source the model relies on (\S\ref{sec:q}). This explains why it is worse than the baseline, unlike in the paper.
-\end{enumerate}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\linewidth]{results/figures/qwen3/insight/early_channel.png}
+\caption{Validation-loss increases after removing block outputs from trained Qwen3-style models.}
+\label{fig:early-channel}
+\end{figure*}
 
-\section{Improvement hypotheses}
-\begin{table}[h]\centering\small
-\begin{tabular}{p{0.075\linewidth}p{0.30\linewidth}p{0.25\linewidth}p{0.29\linewidth}}\toprule
-id & hypothesis \& diagnosis it addresses & falsifiable prediction (written before runs) & outcome\\\midrule
-S-A & input-dependent query (paper Table~4: helps) made cheap by a low-rank term & better than Block; selection rule \S13.4 & \textbf{fails} 9/9 runs; routing collapse; worse with rank\\
-S-B & zero init dilutes the most recent source early; learnable recency bias & pilot better than Block & \textbf{fails} (+0.107)\\
-S-C & AttnRes is general: bidirectional MLM, ViT & pre-registered interpretation rules \S16 & \textbf{fails}: MLM +0.67, ViT $-$1.4 to $-$2.3\,pp; not due to over-fitting\\
-S-D & failures A/C are early routing collapse; slow the pseudo-queries (LR $\times0.1$) & MLM: beats baseline on fresh seeds (rule \S17) & \textbf{supported} (\S\ref{sec:d})\\
-Q-V1 & long-range reading is one early channel; 3 sources [emb., block 1, rest] suffice & $\ge$80\% of Block's gain at 20 and 45 layers & \textbf{passed}: 88\%, 101\%\\
-Q-V2 & late attention wants deep queries, shallow keys/values; split Q and K/V routers & V2 $\ge$ V1 & \textbf{passed}: beats V1 7/7, Block 6/7 pairs\\
-Q-V3, V4 & which reader carries the gain & each $\ge$25\% of Block's gain & K/V \textbf{39\%} passed; MLP \textbf{10\%} failed\\
-Q-V5 & Block's seed sensitivity is caused by early routing; warm up routing & seed sd falls, mean no worse & sd halves, but \textbf{half the gain is lost}\\\bottomrule
-\end{tabular}
-\caption{Hypotheses, pre-stated predictions and outcomes. Pilots: S-A, S-B (1 seed each, then the pre-registered full test of A); S-D: six repair pilots on 2 seeds; Q: six first-round designs (all failed, Appendix of \texttt{variants.md}), then V1--V5.}
-\end{table}
+\textbf{Source removal.} In trained Block models, removing block 1 from readers at least two blocks downstream raises loss by 1.0 at 0.6B and 1.7 at 0.15B. Removing any one of blocks 2--5 costs 0.04--0.16 (Figure~\ref{fig:early-channel}). Mid-depth MLPs and late attention depend on block 1. The embedding receives 15--57\% of routing weight but contributes under 1\% of the mixed vector beyond block 1. Its downstream removal raises loss by 0.0014. Replacing all token-dependent weights with their averages raises loss by 0.83.\footnote{\texttt{docs/TRACK\_Q\_REPRODUCTION.md}, R5; \texttt{docs/TRACK\_Q\_VARIANTS.md}, Appendix B.}
 
-\section{Controlled evaluation of the selected improvements}
-\subsection{Track S: repairing depth-routing collapse (D4)}\label{sec:d}
-\begin{figure}[t]\centering
-\includegraphics[width=0.98\linewidth]{fig10_entropy_trajectories.png}
-\caption{Track S. (a) Normalised depth-attention entropy during training, one line per seed. In bidirectional MLM, Block AttnRes collapses within the first 200 steps and never recovers; with depth-query LR $\times0.1$ (D4) it does not. Causal-LM Block dips to 0.8 and recovers. (b) The corresponding validation loss.}
-\label{fig:ent}
-\end{figure}
-\textbf{Diagnosis.} Idea A, and AttnRes in MLM, share a signature: the depth softmax saturates early, with normalised entropy 0.3--0.4 vs.\ 0.84 in causal LM, and the collapsed runs are the worst runs (Fig.~\ref{fig:ent}).
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.93\linewidth]{results/figures/qwen3/r2/gain_by_depth.png}
+\caption{Validation-loss reductions from early-channel and routing designs by depth (left) and for 20-layer controls (right).}
+\label{fig:v2-depth}
+\end{figure*}
 
-\textbf{Pilots} (MLM, seeds 0--1): six candidates. D4 (depth-query LR $\times0.1$) 2.506, static mixing 2.510, logit cap 2 2.565, Full 2.752, lr $10^{-3}$ 2.953; Block 3.228, baseline 2.584. D4 was selected by the pre-registered rule.
+\textbf{V1 and V2.} V1 keeps the embedding, the first block, and a sum of subsequent outputs as separate routing candidates. It exceeds its target of retaining 80\% of Block's gain at 20 and 45 layers, achieving 88\% and 101\%. The additional gain over one-block routing grows from 0.017 to 0.043 as depth rises from 11 to 45 layers. V2 gives attention queries and keys/values separate mixtures over the same three candidates (Figure~\ref{fig:v2-depth}). It improves on V1 in all seven matched runs and on Block in six, with mean loss 0.0063 lower than Block. At 0.6B, single-run losses are 1.3851 for Block, 1.3824 for Full, and 1.3822 for V2, with a maximum of 8, 57, and 3 candidates per body router, respectively. Both V1 and V2 keep the Block readout.\footnote{\texttt{docs/TRACK\_Q\_VARIANTS.md}, Sections 2--3.}
 
-\textbf{Controls} (fresh seeds, compute-matched; same LR, data, steps):
-\begin{itemize}
-\item \emph{MLM, M (seeds 2--4)}: vs.\ baseline $-0.063\,[-0.077,-0.049]$, \textbf{supported}. vs.\ Block $-0.744$, inconclusive only because Block's collapse is erratic.
-\item \emph{MLM, size L (16$\times$512, test split)}: vs.\ baseline $-0.057\,[-0.081,-0.034]$; vs.\ Block $-0.755\,[-1.136,-0.375]$; both supported.
-\item \emph{Rerun of the M confirmation}: D4 reproduces within $\pm0.034$ with a tight CI (2.556\,[2.532,2.581]). One baseline and one Block rerun moved by $+0.28$ and $-0.88$, so this paired rerun is inconclusive. Part of D4's value is stability.
-\end{itemize}
-\textbf{Ablations.} LR multiplier $\times0.03/0.1/0.3$: 2.541/2.542/2.598, with entropy 0.96/0.91/0.76. Static (input-independent) mixing reaches 2.560, so in MLM avoiding collapse matters more than content-dependent routing.
+\textbf{Reader and warm-up controls.} At 20 layers, giving only keys/values (V3) or only MLPs (V4) access to block 1 recovers 39\% and 10\% of Block's gain, respectively. The readout-only control recovers 26\%. In V5, freezing routing for the first 10\% or 24\% of training retains 85\% or 48\% of the gain while reducing seed variation. Across 22 first-round runs, the hierarchy, split-router, embedding and value scaling, alternate query, readout/body, and precision probes yielded no design that met the improvement criterion. The nonuniform-block design was dropped after the compression pre-check.\footnote{\texttt{docs/TRACK\_Q\_VARIANTS.md}, Section 3 and Appendices A--C.}
 
-\textbf{Transfer and cost.}
-\begin{itemize}
-\item ViT: +1.2 to +1.6\,pp over Block in three recipes, but still $-0.1$ to $-0.7$\,pp below the baseline.
-\item Causal LM: $+0.027\,[+0.008,+0.046]$ vs.\ Block over 5 seeds, a small, real cost that leaves it 0.04 better than the baseline.
-\end{itemize}
-\interp{D4 is a targeted fix for regimes where early routing collapses, not a free general improvement. Track Q's V5 result (slowing early routing in causal LM loses gain) and Track Q's own fix for the collapsing input-dependent query (a $1/d$ scaling, i.e.\ a slower effective query) point to the same quantity: \emph{the speed of early depth-routing learning} is a key, setting-dependent hyperparameter of AttnRes.}
+\section{Conclusion}
 
-\subsection{Track Q: the early channel and V2}\label{sec:q}
-\begin{figure}[t]\centering
-\includegraphics[width=\linewidth]{insight/early_channel.png}\\[2pt]
-\includegraphics[width=\linewidth]{r2/gain_by_depth.png}
-\caption{Track Q. Top: removal experiments on trained checkpoints. Removing block 1 (the first 3--4 layers) from all consumers two or more blocks downstream costs 1.0--1.7 nats; removing any other block costs 0.04--0.16. Bottom: gain over the baseline by depth for the designs.}
-\label{fig:q}
-\end{figure}
-\textbf{Diagnosis.} On trained Block checkpoints, long-range depth reading is essentially one source: block 1. It is consulted chiefly by late attention through its keys and values (Fig.~\ref{fig:q}).
+Block AttnRes lowers causal validation loss across the tested sizes and datasets. It reproduces the blockwise magnitude profile, while Full passes both pre-registered tests in the small GPT reproduction. Lowering the pseudo-query learning rate improves MLM when routing collapses. In causal LM, a three-source design preserves the loss reduction by keeping the first block accessible to later readers. V2 retains this reduction with baseline-like magnitude growth.
 
-\textbf{Design.} V2 gives every sublayer after block 1 three sources [embedding, block 1, plain sum of the rest], with separate routers for queries and for keys/values. The source count is constant at any depth.
+\section{Reproducibility and AI Use}
 
-\textbf{Result} (equal parameters, matched seeds):
-\begin{itemize}
-\item V2 gains 0.059/0.073/0.106 at 11/20/45 layers, 109\% of Block's gain at each depth. Over 7 seed pairs it is $0.0063$ lower than Block (6/7 pairs, $p=0.025$).
-\item At 0.6B (1 seed), V2 reaches 1.3822, vs.\ Block 1.3851 and Full 1.3824. The margin is below seed noise, so ``matches Block and Full with 3 instead of 8 or 57 sources'' is established, but ``beats'' is not.
-\item The depth-dependent part of the gain is the early channel: +0.017$\to$+0.043 nats from 11 to 45 layers, while attention over the remaining blocks adds 0.008$\to$0.000.
-\item Keys/values alone recover 39\% of Block's gain.
-\item V2 keeps baseline-like magnitude growth and gradient profiles, which separates the paper's diagnostics from its gain.
-\end{itemize}
+The GPT registry records 181 completed runs, eight failed or interrupted runs, and 70.2 A100 GPU-hours. The CPU smoke test checks the implementation, and report tables can be rebuilt from the registry. Full experiment tables, negative results, and incident records are available with the integrated code. Qwen3 experiment summaries and plots are in \path{docs/TRACK_Q_REPRODUCTION.md}, \path{docs/TRACK_Q_VARIANTS.md} and \path{results/figures/qwen3/}.\footnote{\path{results/TABLES.md}, T1--T12; \path{docs/DEMO.md}; \path{results/CLAIMS_TO_ARTIFACTS.md}; \path{experiments/negative_results.md}; \path{logs/incidents.jsonl}.}
 
-\section{Limitations}\label{sec:limits}
-\begin{itemize}
-\item \textbf{Scale.} $\le$441M parameters and $\le$6.2B tokens. Results test the \emph{direction} of the claims, not the paper's absolute numbers. Muon, MoE and WSD are untested.
-\item \textbf{Noise.} Seed and run-to-run noise ($\pm0.01$--$0.015$) are comparable to some effects. 1-seed results (S ablations, Q at 0.6B, sliding window) are descriptive only.
-\item \textbf{Track S choices.} The FineWeb LR was transferred without a sweep. Post-hoc analyses (H1 ratio, \S15 fixes) are labelled. Selection and confirmation used disjoint seeds.
-\item \textbf{Track Q traceability.} Each Track Q result is linked to its document section, figure and training flags in \texttt{results/CLAIMS\_TO\_ARTIFACTS.md}. Its self-test passes in our clean environment except for one absolute tolerance on CPU fp32 (\texttt{logs/qwen3\_selftest.txt}).
-\item \textbf{Scope of improvement D.} Track S's improvement is shown for MLM (two sizes) and partially for ViT. It has a measurable cost in causal LM.
-\end{itemize}
+Claude Code assisted with planning, implementation, runs, and analysis. We checked its code with output and gradient tests and its summaries against project records.\footnote{\texttt{AI\_USAGE.md}; \texttt{logs/agents/track\_Q\_prompts.md}.} ChatGPT assisted with report writing. The experimental results and figures come from the project materials.
 
-\section{Agent-use reflection}
-Both tracks used coding agents. Track S used Claude Code throughout; the ledger is in \texttt{AI\_USAGE.md} and excerpts in \texttt{logs/agents/}.
-\begin{itemize}
-\item \textbf{Most valuable uses}: a mathematically exact 3$\times$ speed-up with gradient-equality tests; automated pipelines that applied \emph{pre-registered} selection rules and logged each decision before the next stage; diagnosis of routing collapse from logged curves; disciplined recovery from a container disconnect (killed runs kept, checkpoint-resume tested bit-exactly).
-\item \textbf{Critical-review episodes}: the agent's own pre-registered H1 metric failed. It was \emph{not} replaced; a labelled post-hoc metric was added and the original verdict kept. The member questioned an under-reported result (idea C), which led to two de-confounding experiments. The member checked the agent's description against the teammate's code before integration, which prevented a Qwen/Track-S mislabel.
-\item \textbf{Failure modes we saw}: launch bugs (YAML parsing, run-id collisions, a watchdog with a wrong deadline). All were caught by logs and are recorded as incidents.
-\item \textbf{Responsibility}: every number in this report is generated from registered runs by scripts, not typed by hand. Citations must be checked by the team (see ledger).
-\end{itemize}
-
-\begin{thebibliography}{99}\small
-\bibitem{attnres} Kimi Team. Attention Residuals. arXiv:2603.15031, 2026.
-\bibitem{resnet} K.~He, X.~Zhang, S.~Ren, J.~Sun. Deep Residual Learning for Image Recognition. CVPR, 2016.
-\bibitem{prenorm} R.~Xiong et al. On Layer Normalization in the Transformer Architecture. ICML, 2020.
-\bibitem{rmsnorm} B.~Zhang, R.~Sennrich. Root Mean Square Layer Normalization. NeurIPS, 2019.
-\bibitem{rope} J.~Su et al. RoFormer: Enhanced Transformer with Rotary Position Embedding. arXiv:2104.09864, 2021.
-\bibitem{glu} N.~Shazeer. GLU Variants Improve Transformer. arXiv:2002.05202, 2020.
-\bibitem{adamw} I.~Loshchilov, F.~Hutter. Decoupled Weight Decay Regularization. ICLR, 2019.
-\bibitem{wikitext} S.~Merity, C.~Xiong, J.~Bradbury, R.~Socher. Pointer Sentinel Mixture Models. arXiv:1609.07843, 2016.
-\bibitem{fineweb} G.~Penedo et al. The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale. arXiv:2406.17557, 2024.
-\bibitem{gpt2} A.~Radford et al. Language Models are Unsupervised Multitask Learners. OpenAI, 2019.
-\bibitem{qwen3} A.~Yang et al. Qwen3 Technical Report. arXiv:2505.09388, 2025.
-\bibitem{smollm2} L.~Ben Allal et al. SmolLM2: When Smol Goes Big. arXiv:2502.02737, 2025.
-\bibitem{bert} J.~Devlin, M.-W.~Chang, K.~Lee, K.~Toutanova. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. NAACL, 2019.
-\bibitem{vit} A.~Dosovitskiy et al. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale. ICLR, 2021.
-\bibitem{cifar} A.~Krizhevsky. Learning Multiple Layers of Features from Tiny Images. Tech.\ report, 2009.
-\end{thebibliography}
-
-\appendix
-\section{Where to find everything}
-\begin{itemize}
-\item Full Track S tables: \texttt{results/TABLES.md} (T1--T12), generated by \texttt{scripts/report\_tables.py}.
-\item Claim-to-run map: \texttt{results/CLAIMS\_TO\_ARTIFACTS.md}.
-\item Protocol and amendments: \texttt{PROTOCOL.md} \S1--\S19.
-\item Track Q details: \texttt{docs/TRACK\_Q\_REPRODUCTION.md} (R1--R7), \texttt{docs/TRACK\_Q\_VARIANTS.md} (V1--V5, first-round designs D1--D6, zero-training diagnostics).
-\item Negative results: \texttt{experiments/negative\_results.md}.
-\item Incidents: \texttt{logs/incidents.jsonl}.
-\item Compute (Track S): 181 completed + 8 killed runs, 70.2 A100-hours.
-\end{itemize}
-\begin{figure}[h]\centering
-\includegraphics[width=0.48\linewidth]{fig4_scaling.png}\hfill
-\includegraphics[width=0.48\linewidth]{fig5_forest_claim.png}\\
-\includegraphics[width=\linewidth]{fig9_forest_scope.png}
-\caption{Track S. Top left: gain vs.\ model size (paired 95\% CI; shaded band = paper range). Top right: all causal-LM comparisons. Bottom: beyond causal LM (MLM loss; ViT accuracy).}
-\end{figure}
+\FloatBarrier
+\begin{samepage}
+\bibliographystyle{icml2026}
+\bibliography{references}
+\end{samepage}
 \end{document}
