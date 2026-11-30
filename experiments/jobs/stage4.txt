@@ -1,0 +1,9 @@
+--set group=improve-v1 train.lr=0.002 train.seed=1 model.residual=block model.query_rank=16 --note improve-A-r16
+--set group=improve-v1 train.lr=0.002 train.seed=2 model.residual=block model.query_rank=16 --note improve-A-r16
+--set group=improve-v1 train.lr=0.002 train.seed=3 model.residual=block model.query_rank=16 --note improve-A-r16
+--set group=improve-v1 train.lr=0.002 train.seed=1 model.residual=block model.query_rank=4 --note improve-A-r4
+--set group=improve-v1 train.lr=0.002 train.seed=2 model.residual=block model.query_rank=4 --note improve-A-r4
+--set group=improve-v1 train.lr=0.002 train.seed=3 model.residual=block model.query_rank=4 --note improve-A-r4
+--set group=improve-v1 train.lr=0.002 train.seed=1 model.residual=block model.query_rank=64 --note improve-A-r64
+--set group=improve-v1 train.lr=0.002 train.seed=2 model.residual=block model.query_rank=64 --note improve-A-r64
+--set group=improve-v1 train.lr=0.002 train.seed=3 model.residual=block model.query_rank=64 --note improve-A-r64

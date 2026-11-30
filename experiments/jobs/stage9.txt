@@ -1,0 +1,15 @@
+--set group=mlm-improve-abl train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.03 --note D4-abl
+--set group=mlm-improve-abl train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.3 --note D4-abl
+--set group=mlm-improve-abl train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.03 --note D4-abl
+--set group=mlm-improve-abl train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.3 --note D4-abl
+--set group=mlm-improve-abl train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.03 --note D4-abl
+--set group=mlm-improve-abl train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.3 --note D4-abl
+--set group=mlm-improve-d5 train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_kernel=static --note D5-confirm
+--set group=mlm-improve-d5 train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_kernel=static --note D5-confirm
+--set group=mlm-improve-d5 train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_kernel=static --note D5-confirm
+vit:--group vit-d60 --residual block --seed 0 --depth-query-lr-mult 0.1 --note D4-vit60
+vit:--group vit-d2a --residual block --seed 0 --depth-query-lr-mult 0.1 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note D4-vitc2a
+vit:--group vit-d60 --residual block --seed 1 --depth-query-lr-mult 0.1 --note D4-vit60
+vit:--group vit-d2a --residual block --seed 1 --depth-query-lr-mult 0.1 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note D4-vitc2a
+vit:--group vit-d60 --residual block --seed 2 --depth-query-lr-mult 0.1 --note D4-vit60
+vit:--group vit-d2a --residual block --seed 2 --depth-query-lr-mult 0.1 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --note D4-vitc2a

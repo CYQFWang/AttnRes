@@ -1,0 +1,4 @@
+--set group=scale-lr-XS model.residual=baseline train.seed=100 train.lr=1e-3 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale-lr
+--set group=scale-lr-XS model.residual=baseline train.seed=100 train.lr=2e-3 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale-lr
+--set group=scale-lr-L model.residual=baseline train.seed=100 train.lr=1e-3 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale-lr
+--set group=scale-lr-L model.residual=baseline train.seed=100 train.lr=2e-3 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale-lr

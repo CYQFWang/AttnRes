@@ -1,0 +1,18 @@
+{
+  "val_loss": 3.10938505859375,
+  "val_acc": 0.5458,
+  "test_loss": 3.0144254150390624,
+  "test_acc": 0.555,
+  "train_clean_acc": 0.9998,
+  "train_clean_loss": 0.0012847954750061035,
+  "recipe": {
+    "mixup": 0.0,
+    "cutmix": 0.0,
+    "label_smoothing": 0.0,
+    "epochs": 60
+  },
+  "runtime_s": 665.202351808548,
+  "epochs": 60,
+  "growth_ratio_input_attn": 1.505443077252703,
+  "peak_mem_gb": 3.622218132019043
+}

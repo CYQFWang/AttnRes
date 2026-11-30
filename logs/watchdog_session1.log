@@ -1,0 +1,4 @@
+[watchdog] pid 235194 deadline 2026-11-20 00:23:43
+[watchdog] 2026-11-20 00:23:45 deadline reached: stopping queue and training runs
+[watchdog] 2026-11-20 00:25:45 done; remaining:
+none

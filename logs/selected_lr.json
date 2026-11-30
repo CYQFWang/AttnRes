@@ -1,0 +1,12 @@
+{
+  "rule": "argmin val_loss over baseline runs of lrsweep-v1 (PROTOCOL \u00a74.4)",
+  "lr": 0.002,
+  "candidates": {
+    "0.002": 3.41043,
+    "0.004": 3.62344,
+    "0.001": 3.53254,
+    "0.003": 3.45467,
+    "0.006": 4.13735
+  },
+  "run_id": "lrsweep-v1-baseline-lr0.002-s100-20261119-173117-p248468"
+}

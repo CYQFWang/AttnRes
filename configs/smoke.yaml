@@ -1,0 +1,44 @@
+# One-command system check: tiny model on a synthetic stream, CPU, < 1 min.
+group: smoke
+model:
+  vocab_size: 64
+  seq_len: 64
+  n_layer: 4
+  d_model: 64
+  n_head: 4
+  ffn_hidden: 128
+  residual: baseline
+  block_size: 2
+  key_norm: true
+  tie_embeddings: true
+  rope_base: 10000.0
+  init_std: 0.02
+data:
+  source: synthetic
+  synthetic_tokens: 50000
+train:
+  seed: 0
+  device: cpu
+  dtype: fp32
+  global_batch: 16
+  micro_batch: 8
+  max_steps: 60
+  lr: 3.0e-3
+  min_lr_ratio: 0.1
+  warmup_steps: 10
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  log_interval: 20
+  eval_interval: 30
+  eval_batch: 16
+  eval_max_windows: 32
+  dyn_batches: 1
+  grad_log_interval: 5
+  grad_avg_last: 4
+  compile: false
+  out_dir: runs_smoke
+  registry: runs_smoke/registry.csv
+  save_ckpt: false
+  ckpt_dir: runs_smoke/ckpt

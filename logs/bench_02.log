@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/8006/attnres_repro/src/attnres/train.py", line 290, in <module>
+    main()
+  File "/workspace/8006/attnres_repro/src/attnres/train.py", line 286, in main
+    train(load_config(a.config, a.set), note=a.note, final_test=a.final_test)
+  File "/workspace/8006/attnres_repro/src/attnres/train.py", line 142, in train
+    out.mkdir(parents=True, exist_ok=False)
+  File "/data/env/anaconda3/envs/mmdet/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: 'logs/bench_runs/bench-block-S4-lr0.002-s0-20261119-172402'

@@ -1,0 +1,45 @@
+# Frozen reproduction config (scaled-faithful). Variants differ ONLY in model.residual
+# (and model.block_size for Block AttnRes). See PROTOCOL.md §4.
+group: repro-v1
+model:
+  vocab_size: 50304        # GPT-2 BPE (50257) padded to a multiple of 64
+  seq_len: 1024
+  n_layer: 16              # 16 Transformer layers = 32 sublayers (paper ablation model depth)
+  d_model: 384
+  n_head: 6
+  ffn_hidden: 1024         # SwiGLU, ~8/3 * d_model
+  residual: baseline       # baseline | full | block
+  block_size: 4            # sublayers per block -> N = 8 blocks (paper "Block (S=4)")
+  key_norm: true
+  tie_embeddings: true
+  rope_base: 10000.0
+  init_std: 0.02
+data:
+  source: wikitext103
+  dir: ${ATTNRES_DATA}/wikitext103
+train:
+  seed: 0
+  device: cuda
+  dtype: bf16
+  global_batch: 64         # sequences -> 65,536 tokens / step
+  micro_batch: 16
+  max_steps: 1800          # ~118M tokens, ~1 epoch of WikiText-103 train
+  lr: 2.0e-3               # TO BE FIXED by the baseline-only LR sweep (PROTOCOL.md §4.4)
+  min_lr_ratio: 0.1
+  warmup_steps: 100
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  log_interval: 20
+  eval_interval: 200
+  eval_batch: 32
+  eval_max_windows: null   # null = full validation split
+  dyn_batches: 8           # 8 x 32 windows of val for end-of-training dynamics
+  grad_log_interval: 10
+  grad_avg_last: 20        # average per-layer grad norms over the last 20 logged steps
+  compile: false
+  out_dir: runs
+  registry: experiments/registry.csv
+  save_ckpt: false
+  ckpt_dir: ${ATTNRES_CKPT}

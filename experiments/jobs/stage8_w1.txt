@@ -1,0 +1,29 @@
+--set group=paperabl-v1 train.seed=0 train.lr=2e-3 model.residual=full model.depth_kernel=static --note paperabl-static
+--set group=paperabl-v1 train.seed=1 train.lr=2e-3 model.residual=full model.depth_kernel=static --note paperabl-static
+--set group=paperabl-v1 train.seed=2 train.lr=2e-3 model.residual=full model.depth_kernel=static --note paperabl-static
+--set group=paperabl-v1 train.seed=0 train.lr=2e-3 model.residual=full model.depth_kernel=sigmoid --note paperabl-sigmoid
+--set group=paperabl-v1 train.seed=1 train.lr=2e-3 model.residual=full model.depth_kernel=sigmoid --note paperabl-sigmoid
+--set group=paperabl-v1 train.seed=2 train.lr=2e-3 model.residual=full model.depth_kernel=sigmoid --note paperabl-sigmoid
+--set group=repro-v1-rerun train.seed=0 train.lr=2e-3 model.residual=full train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note rerun-test --final-test
+--set group=repro-v1-rerun train.seed=1 train.lr=2e-3 model.residual=full train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note rerun-test --final-test
+--set group=repro-v1-rerun train.seed=2 train.lr=2e-3 model.residual=full train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note rerun-test --final-test
+--set group=mlm-pilot train.seed=0 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=full --note D6-full
+--set group=mlm-pilot train.seed=1 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=full --note D6-full
+--set group=scale-lr-XL train.seed=100 train.lr=1e-3 model.residual=baseline model.n_layer=16 model.d_model=768 model.n_head=12 model.ffn_hidden=2048 --note scale-lr
+--set group=scale-lr-XL train.seed=100 train.lr=2e-3 model.residual=baseline model.n_layer=16 model.d_model=768 model.n_head=12 model.ffn_hidden=2048 --note scale-lr
+--set group=repro-v1-rerun train.seed=0 train.lr=2e-3 model.residual=block train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note rerun-test --final-test
+--set group=repro-v1-rerun train.seed=1 train.lr=2e-3 model.residual=block train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note rerun-test --final-test
+--set group=repro-v1-rerun train.seed=2 train.lr=2e-3 model.residual=block train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note rerun-test --final-test
+--set group=mlm-pilot train.seed=0 train.lr=1e-3 model.causal=false train.objective=mlm model.residual=block  --note D1-lr1e-3
+--set group=mlm-pilot train.seed=1 train.lr=1e-3 model.causal=false train.objective=mlm model.residual=block  --note D1-lr1e-3
+--set group=mlm-pilot train.seed=0 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_logit_cap=5.0 --note D2-cap5
+--set group=mlm-pilot train.seed=1 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_logit_cap=5.0 --note D2-cap5
+--set group=mlm-pilot train.seed=0 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_logit_cap=2.0 --note D3-cap2
+--set group=mlm-pilot train.seed=1 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_logit_cap=2.0 --note D3-cap2
+--set group=mlm-pilot train.seed=0 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=mlm-pilot train.seed=1 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=mlm-pilot train.seed=0 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_kernel=static --note D5-static
+--set group=mlm-pilot train.seed=1 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block model.depth_kernel=static --note D5-static
+--set group=repro-v1-rerun train.seed=0 train.lr=2e-3 model.residual=baseline train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note rerun-test --final-test
+--set group=repro-v1-rerun train.seed=1 train.lr=2e-3 model.residual=baseline train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note rerun-test --final-test
+--set group=repro-v1-rerun train.seed=2 train.lr=2e-3 model.residual=baseline train.save_ckpt=true train.ckpt_dir=/data/extra/weights/cisc8006 --note rerun-test --final-test

@@ -1,0 +1,9 @@
+--set group=explore-v1 train.lr=0.002 train.seed=1 model.residual=block model.query_rank=16 model.depth_logit_cap=5.0 --note explore-A-cap5
+--set group=explore-v1 train.lr=0.002 train.seed=2 model.residual=block model.query_rank=16 model.depth_logit_cap=5.0 --note explore-A-cap5
+--set group=explore-v1 train.lr=0.002 train.seed=3 model.residual=block model.query_rank=16 model.depth_logit_cap=5.0 --note explore-A-cap5
+--set group=explore-v1 train.lr=0.002 train.seed=1 model.residual=block model.query_rank=16 train.query_lr_mult=0.1 --note explore-A-qlr0.1
+--set group=explore-v1 train.lr=0.002 train.seed=2 model.residual=block model.query_rank=16 train.query_lr_mult=0.1 --note explore-A-qlr0.1
+--set group=explore-v1 train.lr=0.002 train.seed=3 model.residual=block model.query_rank=16 train.query_lr_mult=0.1 --note explore-A-qlr0.1
+--set group=explore-v1 train.lr=0.002 train.seed=1 model.residual=block model.depth_logit_cap=5.0 --note explore-cap5-control
+--set group=explore-v1 train.lr=0.002 train.seed=2 model.residual=block model.depth_logit_cap=5.0 --note explore-cap5-control
+--set group=explore-v1 train.lr=0.002 train.seed=3 model.residual=block model.depth_logit_cap=5.0 --note explore-cap5-control

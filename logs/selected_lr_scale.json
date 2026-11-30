@@ -1,0 +1,13 @@
+{
+  "rule": "baseline argmin val loss, seed 100 (PROTOCOL \u00a714)",
+  "lr": {
+    "XS": 0.002,
+    "L": 0.002
+  },
+  "candidates": {
+    "scale-lr-XS@0.001": "3.75736",
+    "scale-lr-XS@0.002": "3.61400",
+    "scale-lr-L@0.002": "3.35209",
+    "scale-lr-L@0.001": "3.41475"
+  }
+}

@@ -1,0 +1,83 @@
+[2026-11-19 19:45:29] pipeline finished -> stage 5
+[2026-11-19 19:45:29] stage5b_lr: 4 jobs
+[2026-11-19 19:45:29] stage5a_vit: 6 jobs
+{"stage": "stage5b_lr", "event": "launched", "job": 0, "gpu": "0", "pid": 266331, "args": "--set group=scale-lr-XS model.residual=baseline train.seed=100 train.lr=1e-3 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale-lr", "t": "2026-11-19 19:45:29"}
+{"stage": "stage5a_vit", "event": "launched", "job": 0, "gpu": "4", "pid": 266330, "args": "--residual block --seed 0 --note vit-scope", "t": "2026-11-19 19:45:29"}
+{"stage": "stage5b_lr", "event": "launched", "job": 1, "gpu": "1", "pid": 266332, "args": "--set group=scale-lr-XS model.residual=baseline train.seed=100 train.lr=2e-3 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale-lr", "t": "2026-11-19 19:45:29"}
+{"stage": "stage5a_vit", "event": "launched", "job": 1, "gpu": "5", "pid": 266333, "args": "--residual baseline --seed 0 --note vit-scope", "t": "2026-11-19 19:45:29"}
+{"stage": "stage5b_lr", "event": "launched", "job": 2, "gpu": "2", "pid": 266334, "args": "--set group=scale-lr-L model.residual=baseline train.seed=100 train.lr=1e-3 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale-lr", "t": "2026-11-19 19:45:29"}
+{"stage": "stage5a_vit", "event": "launched", "job": 2, "gpu": "6", "pid": 266335, "args": "--residual block --seed 1 --note vit-scope", "t": "2026-11-19 19:45:29"}
+{"stage": "stage5b_lr", "event": "launched", "job": 3, "gpu": "3", "pid": 266336, "args": "--set group=scale-lr-L model.residual=baseline train.seed=100 train.lr=2e-3 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale-lr", "t": "2026-11-19 19:45:29"}
+{"stage": "stage5a_vit", "event": "launched", "job": 3, "gpu": "7", "pid": 266337, "args": "--residual baseline --seed 1 --note vit-scope", "t": "2026-11-19 19:45:29"}
+{"stage": "stage5a_vit", "event": "finished", "job": 1, "gpu": "5", "rc": 0, "t": "2026-11-19 19:50:39"}
+{"stage": "stage5a_vit", "event": "finished", "job": 3, "gpu": "7", "rc": 0, "t": "2026-11-19 19:50:39"}
+{"stage": "stage5a_vit", "event": "launched", "job": 4, "gpu": "5", "pid": 267781, "args": "--residual block --seed 2 --note vit-scope", "t": "2026-11-19 19:50:39"}
+{"stage": "stage5a_vit", "event": "launched", "job": 5, "gpu": "7", "pid": 267782, "args": "--residual baseline --seed 2 --note vit-scope", "t": "2026-11-19 19:50:39"}
+{"stage": "stage5b_lr", "event": "finished", "job": 0, "gpu": "0", "rc": 0, "t": "2026-11-19 19:53:39"}
+{"stage": "stage5b_lr", "event": "finished", "job": 1, "gpu": "1", "rc": 0, "t": "2026-11-19 19:53:39"}
+{"stage": "stage5a_vit", "event": "finished", "job": 5, "gpu": "7", "rc": 0, "t": "2026-11-19 19:55:39"}
+{"stage": "stage5a_vit", "event": "finished", "job": 0, "gpu": "4", "rc": 0, "t": "2026-11-19 19:57:09"}
+{"stage": "stage5a_vit", "event": "finished", "job": 2, "gpu": "6", "rc": 0, "t": "2026-11-19 19:57:19"}
+{"stage": "stage5b_lr", "event": "finished", "job": 2, "gpu": "2", "rc": 0, "t": "2026-11-19 20:01:19"}
+{"stage": "stage5b_lr", "event": "finished", "job": 3, "gpu": "3", "rc": 0, "t": "2026-11-19 20:01:19"}
+{"stage": "stage5b_lr", "event": "stage-done", "t": "2026-11-19 20:01:29"}
+[2026-11-19 20:01:29] scale LRs {'XS': 0.002, 'L': 0.002}
+{"stage": "stage5a_vit", "event": "finished", "job": 4, "gpu": "5", "rc": 0, "t": "2026-11-19 20:02:09"}
+{"stage": "stage5a_vit", "event": "stage-done", "t": "2026-11-19 20:02:19"}
+[2026-11-19 20:02:19] stage5b_scale: 12 jobs
+{"stage": "stage5b_scale", "event": "launched", "job": 0, "gpu": "0", "pid": 269024, "args": "--set group=scale-v1-L model.residual=block train.seed=0 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale", "t": "2026-11-19 20:02:19"}
+{"stage": "stage5b_scale", "event": "launched", "job": 1, "gpu": "1", "pid": 269025, "args": "--set group=scale-v1-L model.residual=block train.seed=1 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale", "t": "2026-11-19 20:02:19"}
+{"stage": "stage5b_scale", "event": "launched", "job": 2, "gpu": "2", "pid": 269026, "args": "--set group=scale-v1-L model.residual=block train.seed=2 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale", "t": "2026-11-19 20:02:19"}
+{"stage": "stage5b_scale", "event": "launched", "job": 3, "gpu": "3", "pid": 269027, "args": "--set group=scale-v1-L model.residual=baseline train.seed=0 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale", "t": "2026-11-19 20:02:19"}
+{"stage": "stage5b_scale", "event": "launched", "job": 4, "gpu": "4", "pid": 269028, "args": "--set group=scale-v1-L model.residual=baseline train.seed=1 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale", "t": "2026-11-19 20:02:19"}
+{"stage": "stage5b_scale", "event": "launched", "job": 5, "gpu": "5", "pid": 269029, "args": "--set group=scale-v1-L model.residual=baseline train.seed=2 train.lr=0.002 model.n_layer=16 model.d_model=512 model.n_head=8 model.ffn_hidden=1376 --note scale", "t": "2026-11-19 20:02:19"}
+{"stage": "stage5b_scale", "event": "launched", "job": 6, "gpu": "6", "pid": 269030, "args": "--set group=scale-v1-XS model.residual=block train.seed=0 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale", "t": "2026-11-19 20:02:19"}
+{"stage": "stage5b_scale", "event": "launched", "job": 7, "gpu": "7", "pid": 269031, "args": "--set group=scale-v1-XS model.residual=block train.seed=1 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale", "t": "2026-11-19 20:02:19"}
+{"stage": "stage5b_scale", "event": "finished", "job": 6, "gpu": "6", "rc": 0, "t": "2026-11-19 20:15:09"}
+{"stage": "stage5b_scale", "event": "finished", "job": 7, "gpu": "7", "rc": 0, "t": "2026-11-19 20:15:09"}
+{"stage": "stage5b_scale", "event": "launched", "job": 8, "gpu": "6", "pid": 271067, "args": "--set group=scale-v1-XS model.residual=block train.seed=2 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale", "t": "2026-11-19 20:15:09"}
+{"stage": "stage5b_scale", "event": "launched", "job": 9, "gpu": "7", "pid": 271068, "args": "--set group=scale-v1-XS model.residual=baseline train.seed=0 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale", "t": "2026-11-19 20:15:09"}
+{"stage": "stage5b_scale", "event": "finished", "job": 3, "gpu": "3", "rc": 0, "t": "2026-11-19 20:18:09"}
+{"stage": "stage5b_scale", "event": "finished", "job": 4, "gpu": "4", "rc": 0, "t": "2026-11-19 20:18:09"}
+{"stage": "stage5b_scale", "event": "finished", "job": 5, "gpu": "5", "rc": 0, "t": "2026-11-19 20:18:09"}
+{"stage": "stage5b_scale", "event": "launched", "job": 10, "gpu": "3", "pid": 271570, "args": "--set group=scale-v1-XS model.residual=baseline train.seed=1 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale", "t": "2026-11-19 20:18:09"}
+{"stage": "stage5b_scale", "event": "launched", "job": 11, "gpu": "4", "pid": 271571, "args": "--set group=scale-v1-XS model.residual=baseline train.seed=2 train.lr=0.002 model.n_layer=12 model.d_model=256 model.n_head=4 model.ffn_hidden=704 --note scale", "t": "2026-11-19 20:18:09"}
+{"stage": "stage5b_scale", "event": "finished", "job": 9, "gpu": "7", "rc": 0, "t": "2026-11-19 20:23:19"}
+{"stage": "stage5b_scale", "event": "finished", "job": 10, "gpu": "3", "rc": 0, "t": "2026-11-19 20:26:19"}
+{"stage": "stage5b_scale", "event": "finished", "job": 11, "gpu": "4", "rc": 0, "t": "2026-11-19 20:26:19"}
+{"stage": "stage5b_scale", "event": "finished", "job": 8, "gpu": "6", "rc": 0, "t": "2026-11-19 20:27:59"}
+{"stage": "stage5b_scale", "event": "finished", "job": 0, "gpu": "0", "rc": 0, "t": "2026-11-19 20:31:19"}
+{"stage": "stage5b_scale", "event": "finished", "job": 1, "gpu": "1", "rc": 0, "t": "2026-11-19 20:31:19"}
+{"stage": "stage5b_scale", "event": "finished", "job": 2, "gpu": "2", "rc": 0, "t": "2026-11-19 20:31:19"}
+{"stage": "stage5b_scale", "event": "stage-done", "t": "2026-11-19 20:31:29"}
+# scale-v1-XS
+
+| variant | seeds | val loss (mean [95% CI]) | val ppl | growth ratio (input) | growth ratio (output) | min/run |
+|---|---|---|---|---|---|---|
+| baseline | [0, 1, 2] | 3.5888 [3.5853, 3.5923] | 36.19 | 2.91 [2.80, 3.02] | 4.00 [2.87, 5.12] | 8.0 |
+| block-S4 | [0, 1, 2] | 3.5435 [3.5310, 3.5559] | 34.59 | 4.67 [3.45, 5.89] | 1.47 [1.21, 1.73] | 12.7 |
+
+| variant vs baseline | Δ val loss (paired, 95% CI) | H2 (loss) | H1 (magnitude) |
+|---|---|---|---|
+| block-S4 | -0.0453 [-0.0572, -0.0334] | supported | not supported |
+# scale-v1-L
+
+| variant | seeds | val loss (mean [95% CI]) | val ppl | growth ratio (input) | growth ratio (output) | min/run |
+|---|---|---|---|---|---|---|
+| baseline | [0, 1, 2] | 3.3606 [3.3484, 3.3728] | 28.81 | 2.68 [2.59, 2.78] | 5.11 [3.57, 6.65] | 15.7 |
+| block-S4 | [0, 1, 2] | 3.2802 [3.2724, 3.2879] | 26.58 | 1.66 [1.02, 2.30] | 0.90 [0.70, 1.11] | 28.9 |
+
+| variant vs baseline | Δ val loss (paired, 95% CI) | H2 (loss) | H1 (magnitude) |
+|---|---|---|---|
+| block-S4 | -0.0804 [-0.0901, -0.0708] | supported | supported |
+# vit-v1
+
+| variant | seeds | val acc | val loss | test acc | growth ratio (input) |
+|---|---|---|---|---|---|
+| baseline | [0, 1, 2] | 55.29 [54.61, 55.96] | 2.8885 | 56.14 | 2.17 [1.90, 2.43] |
+| block-S4 | [0, 1, 2] | 52.98 [52.15, 53.81] | 3.1641 | 54.05 | 1.52 [1.07, 1.97] |
+
+| variant vs baseline | Δ val acc (pp, paired 95% CI) | Δ val loss | verdict (acc) | growth lower in all seeds |
+|---|---|---|---|---|
+| block-S4 (seeds [0, 1, 2]) | -2.31 [-2.48, -2.13] | +0.2757 [+0.0915, +0.4598] | not supported | True |
+[2026-11-19 20:31:36] stage 5 finished

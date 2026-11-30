@@ -1,0 +1,9 @@
+{"stage": "stage10_fineweb", "event": "launched", "job": 0, "gpu": "0", "pid": 4114, "args": "--set group=fineweb-v1 train.seed=0 train.lr=2e-3 model.residual=block data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 train.resume_every=1000 --note fineweb", "t": "2026-11-20 18:31:32"}
+{"stage": "stage10_fineweb", "event": "launched", "job": 1, "gpu": "1", "pid": 4115, "args": "--set group=fineweb-v1 train.seed=1 train.lr=2e-3 model.residual=block data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 train.resume_every=1000 --note fineweb", "t": "2026-11-20 18:31:32"}
+{"stage": "stage10_fineweb", "event": "launched", "job": 2, "gpu": "2", "pid": 4116, "args": "--set group=fineweb-v1 train.seed=2 train.lr=2e-3 model.residual=block data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 train.resume_every=1000 --note fineweb", "t": "2026-11-20 18:31:32"}
+{"stage": "stage10_fineweb", "event": "launched", "job": 3, "gpu": "3", "pid": 4117, "args": "--set group=fineweb-v1 train.seed=2 train.lr=2e-3 model.residual=baseline data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 train.resume_every=1000 --note fineweb", "t": "2026-11-20 18:31:32"}
+{"stage": "stage10_fineweb", "event": "finished", "job": 3, "gpu": "3", "rc": 0, "t": "2026-11-20 19:33:19"}
+{"stage": "stage10_fineweb", "event": "finished", "job": 0, "gpu": "0", "rc": 0, "t": "2026-11-20 20:24:34"}
+{"stage": "stage10_fineweb", "event": "finished", "job": 1, "gpu": "1", "rc": 0, "t": "2026-11-20 20:25:04"}
+{"stage": "stage10_fineweb", "event": "finished", "job": 2, "gpu": "2", "rc": 0, "t": "2026-11-20 20:25:04"}
+{"stage": "stage10_fineweb", "event": "stage-done", "t": "2026-11-20 20:25:35"}

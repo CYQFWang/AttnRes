@@ -1,0 +1,34 @@
+run_id,group,status,variant,residual,block_size,seed,lr,commit,dirty,code_sha,config_sha,start_time,runtime_s,device,gpu_hours,tokens,val_loss,val_ppl,test_loss,test_ppl,out_dir,note
+bench-baseline-lr0.002-s0-20261119-172402,bench,ok,baseline,baseline,,0,0.002,nogit,True,9cef294c2864,f104404a137a,2026-11-19T17:24:02,20.0,NVIDIA A100-SXM4-80GB,0.006,2621440,7.37062,1588.625,,,logs/bench_runs/bench-baseline-lr0.002-s0-20261119-172402,bench
+bench-block-S4-lr0.002-s0-20261119-172401,bench,ok,block-S4,block,4,0,0.002,nogit,True,9cef294c2864,2eb073993f73,2026-11-19T17:24:02,55.9,NVIDIA A100-SXM4-80GB,0.016,2621440,6.94282,1035.690,,,logs/bench_runs/bench-block-S4-lr0.002-s0-20261119-172401,bench-2pergpu
+bench-block-S4-lr0.002-s0-20261119-172402,bench,failed,block-S4,block,4,0,0.002,nogit,True,9cef294c2864,c4019bd67464,2026-11-19T17:24:02,76.5,NVIDIA A100-SXM4-80GB,0.021,0,,,,,logs/bench_runs/bench-block-S4-lr0.002-s0-20261119-172402,"bench-compile | InternalTorchDynamoError: RuntimeError: failed execvp
+"
+bench-block-S4-lr0.002-s0-20261119-172402,bench,failed,block-S4,block,4,0,0.002,nogit,True,9cef294c2864,c4019bd67464,2026-11-19T17:24:02,76.5,NVIDIA A100-SXM4-80GB,0.021,0,,,,,logs/bench_runs/bench-block-S4-lr0.002-s0-20261119-172402,"bench-compile | InternalTorchDynamoError: RuntimeError: failed execvp
+"
+bench-block-S4-lr0.002-s0-20261119-172402,bench,failed,block-S4,block,4,0,0.002,nogit,True,9cef294c2864,c4019bd67464,2026-11-19T17:24:02,76.6,NVIDIA A100-SXM4-80GB,0.021,0,,,,,logs/bench_runs/bench-block-S4-lr0.002-s0-20261119-172402,"bench-compile | InternalTorchDynamoError: RuntimeError: failed execvp
+"
+bench-block-S4-lr0.002-s0-20261119-172402,bench,failed,block-S4,block,4,0,0.002,nogit,True,9cef294c2864,c4019bd67464,2026-11-19T17:24:02,76.6,NVIDIA A100-SXM4-80GB,0.021,0,,,,,logs/bench_runs/bench-block-S4-lr0.002-s0-20261119-172402,"bench-compile | InternalTorchDynamoError: RuntimeError: failed execvp
+"
+bench-block-S4-lr0.002-s0-20261119-172402,bench,failed,block-S4,block,4,0,0.002,nogit,True,9cef294c2864,c4019bd67464,2026-11-19T17:24:02,76.6,NVIDIA A100-SXM4-80GB,0.021,0,,,,,logs/bench_runs/bench-block-S4-lr0.002-s0-20261119-172402,"bench-compile | InternalTorchDynamoError: RuntimeError: failed execvp
+"
+bench-block-S4-lr0.002-s0-20261119-172429-p236242,bench,ok,block-S4,block,4,0,0.002,nogit,True,7c5f3b02e92f,2eb073993f73,2026-11-19T17:24:29,56.3,NVIDIA A100-SXM4-80GB,0.016,2621440,6.91392,1006.186,,,logs/bench_runs/bench-block-S4-lr0.002-s0-20261119-172429-p236242,bench
+bench-block-S4-lr0.002-s0-20261119-172429-p236243,bench,ok,block-S4,block,4,0,0.002,nogit,True,7c5f3b02e92f,2eb073993f73,2026-11-19T17:24:29,56.4,NVIDIA A100-SXM4-80GB,0.016,2621440,6.91995,1012.268,,,logs/bench_runs/bench-block-S4-lr0.002-s0-20261119-172429-p236243,bench-2pergpu-B
+bench-block-S4-lr0.002-s0-20261119-172402,bench,failed,block-S4,block,4,0,0.002,nogit,True,9cef294c2864,c4019bd67464,2026-11-19T17:24:02,89.3,NVIDIA A100-SXM4-80GB,0.025,0,,,,,logs/bench_runs/bench-block-S4-lr0.002-s0-20261119-172402,"bench-compile | InternalTorchDynamoError: ValueError: stoi
+"
+bench-full-lr0.002-s0-20261119-172429-p236245,bench,failed,full,full,,0,0.002,nogit,True,7c5f3b02e92f,92a7b72a2e1f,2026-11-19T17:24:29,97.4,NVIDIA A100-SXM4-80GB,0.027,0,,,,,logs/bench_runs/bench-full-lr0.002-s0-20261119-172429-p236245,"bench-compile | InternalTorchDynamoError: RuntimeError: failed execvp
+"
+bench-full-lr0.002-s0-20261119-172429-p236245,bench,failed,full,full,,0,0.002,nogit,True,7c5f3b02e92f,92a7b72a2e1f,2026-11-19T17:24:29,97.5,NVIDIA A100-SXM4-80GB,0.027,0,,,,,logs/bench_runs/bench-full-lr0.002-s0-20261119-172429-p236245,"bench-compile | InternalTorchDynamoError: RuntimeError: failed execvp
+"
+bench-full-lr0.002-s0-20261119-172429-p236245,bench,failed,full,full,,0,0.002,nogit,True,7c5f3b02e92f,92a7b72a2e1f,2026-11-19T17:24:29,97.5,NVIDIA A100-SXM4-80GB,0.027,0,,,,,logs/bench_runs/bench-full-lr0.002-s0-20261119-172429-p236245,"bench-compile | InternalTorchDynamoError: RuntimeError: failed execvp
+"
+bench-full-lr0.002-s0-20261119-172429-p236245,bench,failed,full,full,,0,0.002,nogit,True,7c5f3b02e92f,92a7b72a2e1f,2026-11-19T17:24:29,97.5,NVIDIA A100-SXM4-80GB,0.027,0,,,,,logs/bench_runs/bench-full-lr0.002-s0-20261119-172429-p236245,"bench-compile | InternalTorchDynamoError: RuntimeError: failed execvp
+"
+bench-full-lr0.002-s0-20261119-172429-p236245,bench,failed,full,full,,0,0.002,nogit,True,7c5f3b02e92f,92a7b72a2e1f,2026-11-19T17:24:29,97.5,NVIDIA A100-SXM4-80GB,0.027,0,,,,,logs/bench_runs/bench-full-lr0.002-s0-20261119-172429-p236245,"bench-compile | InternalTorchDynamoError: RuntimeError: failed execvp
+"
+bench-full-lr0.002-s0-20261119-172429-p236245,bench,failed,full,full,,0,0.002,nogit,True,7c5f3b02e92f,92a7b72a2e1f,2026-11-19T17:24:29,110.9,NVIDIA A100-SXM4-80GB,0.031,0,,,,,logs/bench_runs/bench-full-lr0.002-s0-20261119-172429-p236245,"bench-compile | InternalTorchDynamoError: ValueError: stoi
+"
+bench-full-lr0.002-s0-20261119-172402,bench,ok,full,full,,0,0.002,nogit,True,9cef294c2864,8a7d122913c1,2026-11-19T17:24:02,174.7,NVIDIA A100-SXM4-80GB,0.049,2621440,7.01531,1113.552,,,logs/bench_runs/bench-full-lr0.002-s0-20261119-172402,bench
+bench-block-S4-lr0.002-s0-20261119-172813-p245956,bench,ok,block-S4,block,4,0,0.002,nogit,True,14deb476d8c8,2eb073993f73,2026-11-19T17:28:13,34.9,NVIDIA A100-SXM4-80GB,0.010,2621440,6.92287,1015.230,,,logs/bench_runs/bench-block-S4-lr0.002-s0-20261119-172813-p245956,bench-v2-cachedkeys
+bench-block-S4-qr16-lr0.002-s0-20261119-172813-p245958,bench,ok,block-S4-qr16,block,4,0,0.002,nogit,True,14deb476d8c8,dd150b310e56,2026-11-19T17:28:13,42.2,NVIDIA A100-SXM4-80GB,0.012,2621440,6.98000,1074.916,,,logs/bench_runs/bench-block-S4-qr16-lr0.002-s0-20261119-172813-p245958,bench-v2-qr16
+bench-full-lr0.002-s0-20261119-172813-p245959,bench,ok,full,full,,0,0.002,nogit,True,14deb476d8c8,0cce3f636e0e,2026-11-19T17:28:13,56.6,NVIDIA A100-SXM4-80GB,0.016,2621440,6.94612,1039.105,,,logs/bench_runs/bench-full-lr0.002-s0-20261119-172813-p245959,bench-v2-mb32
+bench-full-lr0.002-s0-20261119-172813-p245955,bench,ok,full,full,,0,0.002,nogit,True,14deb476d8c8,8a7d122913c1,2026-11-19T17:28:13,61.4,NVIDIA A100-SXM4-80GB,0.017,2621440,6.97850,1073.304,,,logs/bench_runs/bench-full-lr0.002-s0-20261119-172813-p245955,bench-v2-cachedkeys

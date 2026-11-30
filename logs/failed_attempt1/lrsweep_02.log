@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/8006/attnres_repro/src/attnres/train.py", line 290, in <module>
+    main()
+  File "/workspace/8006/attnres_repro/src/attnres/train.py", line 286, in main
+    train(load_config(a.config, a.set), note=a.note, final_test=a.final_test)
+  File "/workspace/8006/attnres_repro/src/attnres/train.py", line 140, in train
+    run_id = f"{cfg.get('group', 'run')}-{variant_of(mc)}-lr{tc['lr']:g}-s{seed}-{stamp}-p{os.getpid()}"
+                                                            ^^^^^^^^^^^^
+ValueError: Unknown format code 'g' for object of type 'str'

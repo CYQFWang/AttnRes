@@ -1,0 +1,17 @@
+--set group=repro-v1 train.lr=0.002 train.seed=0 model.residual=full --note repro
+--set group=repro-v1 train.lr=0.002 train.seed=1 model.residual=full --note repro
+--set group=repro-v1 train.lr=0.002 train.seed=2 model.residual=full --note repro
+--set group=ablation-v1 train.lr=0.002 train.seed=0 model.residual=block model.block_size=2 --note ablation-blocksize
+--set group=pilot-v1 train.lr=0.002 train.seed=0 model.residual=block model.query_rank=16 --note pilot-A
+--set group=repro-v1 train.lr=0.002 train.seed=0 model.residual=block --note repro
+--set group=repro-v1 train.lr=0.002 train.seed=1 model.residual=block --note repro
+--set group=repro-v1 train.lr=0.002 train.seed=2 model.residual=block --note repro
+--set group=repro-v1-s3 train.lr=0.002 train.seed=3 model.residual=block --note extra-seed-for-improve
+--set group=pilot-v1 train.lr=0.002 train.seed=0 model.residual=block model.recency_bias=2.0 --note pilot-B
+--set group=ablation-v1 train.lr=0.002 train.seed=0 model.residual=block model.block_size=8 --note ablation-blocksize
+--set group=ablation-v1 train.lr=0.002 train.seed=0 model.residual=block model.block_size=16 --note ablation-blocksize
+--set group=ablation-v1 train.lr=0.002 train.seed=0 model.residual=block model.key_norm=false --note ablation-nokeynorm
+--set group=repro-v1 train.lr=0.002 train.seed=0 model.residual=baseline --note repro
+--set group=repro-v1 train.lr=0.002 train.seed=1 model.residual=baseline --note repro
+--set group=repro-v1 train.lr=0.002 train.seed=2 model.residual=baseline --note repro
+--set group=repro-v1-s3 train.lr=0.002 train.seed=3 model.residual=baseline --note extra-seed-for-improve

@@ -1,0 +1,6 @@
+--residual block --seed 0 --note vit-scope
+--residual baseline --seed 0 --note vit-scope
+--residual block --seed 1 --note vit-scope
+--residual baseline --seed 1 --note vit-scope
+--residual block --seed 2 --note vit-scope
+--residual baseline --seed 2 --note vit-scope

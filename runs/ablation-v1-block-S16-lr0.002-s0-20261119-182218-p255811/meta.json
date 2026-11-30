@@ -1,0 +1,33 @@
+{
+  "run_id": "ablation-v1-block-S16-lr0.002-s0-20261119-182218-p255811",
+  "status": "ok",
+  "note": "ablation-blocksize",
+  "config_sha": "986365e02910",
+  "code_sha": "9692de8c2a59",
+  "variant": "block-S16",
+  "commit": "nogit",
+  "dirty": true,
+  "host": "agent-box",
+  "python": "3.12.15",
+  "torch": "2.8.0+cu128",
+  "platform": "Linux-5.15.0-91-generic-x86_64-with-glibc2.36",
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "argv": [
+    "/workspace/8006/attnres_repro/src/attnres/train.py",
+    "--config",
+    "configs/base.yaml",
+    "--set",
+    "group=ablation-v1",
+    "train.lr=0.002",
+    "train.seed=0",
+    "model.residual=block",
+    "model.block_size=16",
+    "--note",
+    "ablation-blocksize"
+  ],
+  "start_time": "2026-11-19T18:22:18",
+  "params_non_embedding": 28349568,
+  "params_total": 47666304,
+  "runtime_s": 1065.2571260929108
+}

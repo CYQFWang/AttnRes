@@ -1,0 +1,33 @@
+{
+  "run_id": "explore-v1-block-S4-cap5-lr0.002-s3-20261119-205431-p275963",
+  "status": "ok",
+  "note": "explore-cap5-control",
+  "config_sha": "ba4ff513c9c0",
+  "code_sha": "2be9e95eef4e",
+  "variant": "block-S4-cap5",
+  "commit": "nogit",
+  "dirty": true,
+  "host": "agent-box",
+  "python": "3.12.15",
+  "torch": "2.8.0+cu128",
+  "platform": "Linux-5.15.0-91-generic-x86_64-with-glibc2.36",
+  "device": "cuda",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "argv": [
+    "/workspace/8006/attnres_repro/src/attnres/train.py",
+    "--config",
+    "configs/base.yaml",
+    "--set",
+    "group=explore-v1",
+    "train.lr=0.002",
+    "train.seed=3",
+    "model.residual=block",
+    "model.depth_logit_cap=5.0",
+    "--note",
+    "explore-cap5-control"
+  ],
+  "start_time": "2026-11-19T20:54:31",
+  "params_non_embedding": 28349568,
+  "params_total": 47666304,
+  "runtime_s": 1352.694503545761
+}

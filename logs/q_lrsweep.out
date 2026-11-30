@@ -1,0 +1,17 @@
+{"stage": "lrsweep", "event": "launched", "job": 0, "gpu": "0", "pid": 248467, "args": "--set group=lrsweep-v1 model.residual=baseline train.seed=100 train.lr=1e-3 --note lr-sweep", "t": "2026-11-19 17:31:15"}
+{"stage": "lrsweep", "event": "launched", "job": 1, "gpu": "1", "pid": 248468, "args": "--set group=lrsweep-v1 model.residual=baseline train.seed=100 train.lr=2e-3 --note lr-sweep", "t": "2026-11-19 17:31:15"}
+{"stage": "lrsweep", "event": "launched", "job": 2, "gpu": "2", "pid": 248469, "args": "--set group=lrsweep-v1 model.residual=baseline train.seed=100 train.lr=3e-3 --note lr-sweep", "t": "2026-11-19 17:31:15"}
+{"stage": "lrsweep", "event": "launched", "job": 3, "gpu": "3", "pid": 248470, "args": "--set group=lrsweep-v1 model.residual=baseline train.seed=100 train.lr=4e-3 --note lr-sweep", "t": "2026-11-19 17:31:15"}
+{"stage": "lrsweep", "event": "launched", "job": 4, "gpu": "4", "pid": 248471, "args": "--set group=lrsweep-v1 model.residual=baseline train.seed=100 train.lr=6e-3 --note lr-sweep", "t": "2026-11-19 17:31:15"}
+{"stage": "lrsweep", "event": "launched", "job": 5, "gpu": "5", "pid": 248472, "args": "--set group=lrsens-v1 model.residual=block train.seed=100 train.lr=1e-3 --note lr-sensitivity", "t": "2026-11-19 17:31:15"}
+{"stage": "lrsweep", "event": "launched", "job": 6, "gpu": "6", "pid": 248473, "args": "--set group=lrsens-v1 model.residual=block train.seed=100 train.lr=2e-3 --note lr-sensitivity", "t": "2026-11-19 17:31:15"}
+{"stage": "lrsweep", "event": "launched", "job": 7, "gpu": "7", "pid": 248474, "args": "--set group=lrsens-v1 model.residual=block train.seed=100 train.lr=4e-3 --note lr-sensitivity", "t": "2026-11-19 17:31:15"}
+{"stage": "lrsweep", "event": "finished", "job": 0, "gpu": "0", "rc": 0, "t": "2026-11-19 17:43:35"}
+{"stage": "lrsweep", "event": "finished", "job": 1, "gpu": "1", "rc": 0, "t": "2026-11-19 17:43:35"}
+{"stage": "lrsweep", "event": "finished", "job": 2, "gpu": "2", "rc": 0, "t": "2026-11-19 17:43:35"}
+{"stage": "lrsweep", "event": "finished", "job": 3, "gpu": "3", "rc": 0, "t": "2026-11-19 17:43:35"}
+{"stage": "lrsweep", "event": "finished", "job": 4, "gpu": "4", "rc": 0, "t": "2026-11-19 17:43:35"}
+{"stage": "lrsweep", "event": "finished", "job": 5, "gpu": "5", "rc": 0, "t": "2026-11-19 17:53:55"}
+{"stage": "lrsweep", "event": "finished", "job": 6, "gpu": "6", "rc": 0, "t": "2026-11-19 17:53:55"}
+{"stage": "lrsweep", "event": "finished", "job": 7, "gpu": "7", "rc": 0, "t": "2026-11-19 17:53:55"}
+{"stage": "lrsweep", "event": "stage-done", "t": "2026-11-19 17:54:05"}

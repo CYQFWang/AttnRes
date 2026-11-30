@@ -1,0 +1,4 @@
+[watchdog] pid 598 deadline 2026-11-22 00:04:59
+[watchdog] 2026-11-22 00:05:01 deadline reached: stopping queue and training runs
+[watchdog] 2026-11-22 00:07:01 done; remaining:
+none

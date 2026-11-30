@@ -1,0 +1,11 @@
+# Versions used for development (Python 3.12.15, CUDA 12.8). Install torch from the matching index:
+#   pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0
+numpy==2.5.4
+pyyaml==6.0.3
+datasets==5.1.0
+transformers==5.4.0
+tokenizers==0.22.2
+huggingface_hub==1.33.0
+matplotlib==3.11.2
+pytest==8.3.5

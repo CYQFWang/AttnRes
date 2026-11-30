@@ -1,0 +1,14 @@
+{
+  "val_loss": 3.3471036570695425,
+  "val_ppl": 28.42029938924165,
+  "val_tokens": 246784,
+  "initial_val_loss": 10.889845725411696,
+  "tokens_seen": 117964800,
+  "runtime_s": 1353.0682544708252,
+  "gpu_hours": 0.37585229290856254,
+  "growth_ratio_input_attn": 2.4741654658490373,
+  "peak_mem_gb": 20.843438148498535,
+  "test_loss": 3.3447715648706406,
+  "test_ppl": 28.354097854790503,
+  "ckpt": "/data/extra/weights/cisc8006/repro-v1-rerun-block-S4-lr0.002-s1-20261120-160559-p15732.pt"
+}

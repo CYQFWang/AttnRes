@@ -1,0 +1,4 @@
+[watchdog] pid 447 deadline 2026-11-21 00:17:01
+[watchdog] 2026-11-21 00:17:27 deadline reached: stopping queue and training runs
+[watchdog] 2026-11-21 00:19:27 done; remaining:
+none

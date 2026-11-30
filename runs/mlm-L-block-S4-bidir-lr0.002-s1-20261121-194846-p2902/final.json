@@ -1,0 +1,14 @@
+{
+  "val_loss": 3.1617665835837436,
+  "val_ppl": 23.612272158328032,
+  "val_tokens": 36773,
+  "initial_val_loss": 10.840922581615587,
+  "tokens_seen": 117964800,
+  "runtime_s": 1769.3313148021698,
+  "gpu_hours": 0.4914809207783805,
+  "growth_ratio_input_attn": 9.159775498286532,
+  "peak_mem_gb": 26.960919857025146,
+  "test_loss": 3.1375720331686576,
+  "test_ppl": 23.047839480145424,
+  "ckpt": "/data/extra/weights/cisc8006/mlm-L-block-S4-bidir-lr0.002-s1-20261121-194846-p2902.pt"
+}

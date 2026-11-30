@@ -1,0 +1,22 @@
+--set group=fineweb-v1 train.seed=0 train.lr=2e-3 model.residual=block data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 --note fineweb
+--set group=fineweb-v1 train.seed=1 train.lr=2e-3 model.residual=block data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 --note fineweb
+--set group=fineweb-v1 train.seed=2 train.lr=2e-3 model.residual=block data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 --note fineweb
+--set group=scale-v1-XL train.seed=0 train.lr=0.001 model.residual=block model.n_layer=16 model.d_model=768 model.n_head=12 model.ffn_hidden=2048 --note scale
+--set group=scale-v1-XL train.seed=1 train.lr=0.001 model.residual=block model.n_layer=16 model.d_model=768 model.n_head=12 model.ffn_hidden=2048 --note scale
+--set group=scale-v1-XL train.seed=2 train.lr=0.001 model.residual=block model.n_layer=16 model.d_model=768 model.n_head=12 model.ffn_hidden=2048 --note scale
+--set group=fineweb-v1 train.seed=0 train.lr=2e-3 model.residual=baseline data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 --note fineweb
+--set group=fineweb-v1 train.seed=1 train.lr=2e-3 model.residual=baseline data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 --note fineweb
+--set group=fineweb-v1 train.seed=2 train.lr=2e-3 model.residual=baseline data.dir=/data/extra/datasets/fineweb_edu_600m train.max_steps=9000 train.eval_interval=1000 train.warmup_steps=200 --note fineweb
+--set group=scale-v1-XL train.seed=0 train.lr=0.001 model.residual=baseline model.n_layer=16 model.d_model=768 model.n_head=12 model.ffn_hidden=2048 --note scale
+--set group=scale-v1-XL train.seed=1 train.lr=0.001 model.residual=baseline model.n_layer=16 model.d_model=768 model.n_head=12 model.ffn_hidden=2048 --note scale
+--set group=scale-v1-XL train.seed=2 train.lr=0.001 model.residual=baseline model.n_layer=16 model.d_model=768 model.n_head=12 model.ffn_hidden=2048 --note scale
+--set group=mlm-improve train.seed=2 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=mlm-improve train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=mlm-improve train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=clm-check train.seed=1 train.lr=2e-3 model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=clm-check train.seed=2 train.lr=2e-3 model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=clm-check train.seed=3 train.lr=2e-3 model.residual=block train.depth_query_lr_mult=0.1 --note D4-dqlr0.1
+--set group=mlm-v1 train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block --note mlm-extra-seeds
+--set group=mlm-v1 train.seed=3 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=baseline --note mlm-extra-seeds
+--set group=mlm-v1 train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=block --note mlm-extra-seeds
+--set group=mlm-v1 train.seed=4 train.lr=2e-3 model.causal=false train.objective=mlm model.residual=baseline --note mlm-extra-seeds

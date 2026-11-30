@@ -1,0 +1,14 @@
+{
+  "val_loss": 3.365530306867544,
+  "val_ppl": 28.948845000505973,
+  "val_tokens": 246784,
+  "initial_val_loss": 10.879798097729187,
+  "tokens_seen": 117964800,
+  "runtime_s": 2589.9655940532684,
+  "gpu_hours": 0.719434887237019,
+  "growth_ratio_input_attn": 0.8883060502909564,
+  "peak_mem_gb": 30.995476722717285,
+  "test_loss": 3.3651763252590015,
+  "test_ppl": 28.93859945526152,
+  "ckpt": "/data/extra/weights/cisc8006/repro-v1-rerun-full-lr0.002-s1-20261120-152119-p11836.pt"
+}

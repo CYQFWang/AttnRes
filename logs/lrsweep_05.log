@@ -1,0 +1,100 @@
+[lrsens-v1-block-S4-lr0.001-s100-20261119-173117-p248472] non-embedding params 28,349,568 | device cuda | accum 4
+step     0 loss 10.9184 lr 1.00e-05 gnorm 10.09 43,690 tok/s
+step    20 loss 9.1009 lr 2.10e-04 gnorm 2.55 88,568 tok/s
+step    40 loss 7.3686 lr 4.10e-04 gnorm 1.08 88,569 tok/s
+step    60 loss 6.6010 lr 6.10e-04 gnorm 0.72 88,559 tok/s
+step    80 loss 6.2714 lr 8.10e-04 gnorm 0.95 88,587 tok/s
+step   100 loss 5.9659 lr 1.00e-03 gnorm 0.88 88,570 tok/s
+step   120 loss 5.7360 lr 1.00e-03 gnorm 1.52 88,520 tok/s
+step   140 loss 5.6462 lr 9.99e-04 gnorm 0.72 88,526 tok/s
+step   160 loss 5.4099 lr 9.97e-04 gnorm 0.67 88,531 tok/s
+step   180 loss 5.2794 lr 9.95e-04 gnorm 0.55 88,529 tok/s
+  eval step 200: val_loss 5.0798
+step   200 loss 5.1203 lr 9.92e-04 gnorm 0.42 82,499 tok/s
+step   220 loss 4.9270 lr 9.89e-04 gnorm 0.48 88,479 tok/s
+step   240 loss 4.9510 lr 9.85e-04 gnorm 0.52 88,514 tok/s
+step   260 loss 4.8167 lr 9.80e-04 gnorm 0.62 88,534 tok/s
+step   280 loss 4.7107 lr 9.75e-04 gnorm 0.49 88,524 tok/s
+step   300 loss 4.7736 lr 9.70e-04 gnorm 0.43 88,525 tok/s
+step   320 loss 4.6762 lr 9.63e-04 gnorm 0.55 88,528 tok/s
+step   340 loss 4.4829 lr 9.56e-04 gnorm 0.42 88,535 tok/s
+step   360 loss 4.4983 lr 9.49e-04 gnorm 0.44 88,539 tok/s
+step   380 loss 4.4496 lr 9.41e-04 gnorm 0.40 88,539 tok/s
+  eval step 400: val_loss 4.3855
+step   400 loss 4.3570 lr 9.33e-04 gnorm 0.41 82,537 tok/s
+step   420 loss 4.3339 lr 9.24e-04 gnorm 0.43 88,522 tok/s
+step   440 loss 4.2431 lr 9.14e-04 gnorm 0.45 88,524 tok/s
+step   460 loss 4.2777 lr 9.04e-04 gnorm 0.42 88,510 tok/s
+step   480 loss 4.1788 lr 8.94e-04 gnorm 0.56 88,548 tok/s
+step   500 loss 4.2520 lr 8.83e-04 gnorm 0.43 88,555 tok/s
+step   520 loss 4.2464 lr 8.71e-04 gnorm 0.46 88,542 tok/s
+step   540 loss 4.0648 lr 8.59e-04 gnorm 0.46 88,536 tok/s
+step   560 loss 4.0013 lr 8.47e-04 gnorm 0.43 88,544 tok/s
+step   580 loss 4.0795 lr 8.34e-04 gnorm 0.48 88,557 tok/s
+  eval step 600: val_loss 4.0340
+step   600 loss 4.0647 lr 8.21e-04 gnorm 0.43 82,530 tok/s
+step   620 loss 4.0689 lr 8.08e-04 gnorm 0.51 88,554 tok/s
+step   640 loss 4.0067 lr 7.94e-04 gnorm 0.38 88,552 tok/s
+step   660 loss 3.9894 lr 7.80e-04 gnorm 0.41 88,549 tok/s
+step   680 loss 3.9337 lr 7.65e-04 gnorm 0.48 88,550 tok/s
+step   700 loss 3.8948 lr 7.51e-04 gnorm 0.42 88,550 tok/s
+step   720 loss 3.9724 lr 7.36e-04 gnorm 0.41 88,441 tok/s
+step   740 loss 3.8980 lr 7.20e-04 gnorm 0.37 88,544 tok/s
+step   760 loss 3.8266 lr 7.05e-04 gnorm 0.53 88,469 tok/s
+step   780 loss 3.8982 lr 6.89e-04 gnorm 0.45 88,528 tok/s
+  eval step 800: val_loss 3.8099
+step   800 loss 3.8973 lr 6.73e-04 gnorm 0.50 81,644 tok/s
+step   820 loss 3.8032 lr 6.57e-04 gnorm 0.47 88,559 tok/s
+step   840 loss 3.7470 lr 6.41e-04 gnorm 0.48 88,530 tok/s
+step   860 loss 3.7928 lr 6.24e-04 gnorm 0.44 88,542 tok/s
+step   880 loss 3.7243 lr 6.08e-04 gnorm 0.36 88,537 tok/s
+step   900 loss 3.7247 lr 5.92e-04 gnorm 0.38 88,541 tok/s
+step   920 loss 3.6630 lr 5.75e-04 gnorm 0.44 88,531 tok/s
+step   940 loss 3.6518 lr 5.58e-04 gnorm 0.40 88,556 tok/s
+step   960 loss 3.7010 lr 5.42e-04 gnorm 0.42 88,544 tok/s
+step   980 loss 3.7036 lr 5.25e-04 gnorm 0.54 88,537 tok/s
+  eval step 1000: val_loss 3.6623
+step  1000 loss 3.6940 lr 5.08e-04 gnorm 0.39 82,535 tok/s
+step  1020 loss 3.5903 lr 4.92e-04 gnorm 0.46 88,548 tok/s
+step  1040 loss 3.6959 lr 4.76e-04 gnorm 0.40 88,554 tok/s
+step  1060 loss 3.5951 lr 4.59e-04 gnorm 0.48 88,556 tok/s
+step  1080 loss 3.5949 lr 4.43e-04 gnorm 0.39 88,532 tok/s
+step  1100 loss 3.6290 lr 4.27e-04 gnorm 0.39 88,554 tok/s
+step  1120 loss 3.6783 lr 4.11e-04 gnorm 0.38 88,543 tok/s
+step  1140 loss 3.6059 lr 3.95e-04 gnorm 0.50 88,549 tok/s
+step  1160 loss 3.6053 lr 3.80e-04 gnorm 0.52 88,536 tok/s
+step  1180 loss 3.5385 lr 3.64e-04 gnorm 0.42 88,518 tok/s
+  eval step 1200: val_loss 3.5601
+step  1200 loss 3.5638 lr 3.49e-04 gnorm 0.38 82,522 tok/s
+step  1220 loss 3.5104 lr 3.35e-04 gnorm 0.41 88,549 tok/s
+step  1240 loss 3.6013 lr 3.20e-04 gnorm 0.40 88,512 tok/s
+step  1260 loss 3.5793 lr 3.06e-04 gnorm 0.45 88,538 tok/s
+step  1280 loss 3.5114 lr 2.92e-04 gnorm 0.38 88,531 tok/s
+step  1300 loss 3.4733 lr 2.79e-04 gnorm 0.42 88,539 tok/s
+step  1320 loss 3.5567 lr 2.66e-04 gnorm 0.40 88,525 tok/s
+step  1340 loss 3.4856 lr 2.53e-04 gnorm 0.47 88,533 tok/s
+step  1360 loss 3.5729 lr 2.41e-04 gnorm 0.40 88,544 tok/s
+step  1380 loss 3.5010 lr 2.29e-04 gnorm 0.39 88,554 tok/s
+  eval step 1400: val_loss 3.4905
+step  1400 loss 3.5610 lr 2.17e-04 gnorm 0.41 82,546 tok/s
+step  1420 loss 3.4151 lr 2.06e-04 gnorm 0.37 88,563 tok/s
+step  1440 loss 3.4970 lr 1.96e-04 gnorm 0.38 88,531 tok/s
+step  1460 loss 3.4046 lr 1.86e-04 gnorm 0.39 88,555 tok/s
+step  1480 loss 3.4549 lr 1.76e-04 gnorm 0.42 88,550 tok/s
+step  1500 loss 3.4777 lr 1.67e-04 gnorm 0.39 88,529 tok/s
+step  1520 loss 3.4080 lr 1.59e-04 gnorm 0.42 88,551 tok/s
+step  1540 loss 3.4227 lr 1.51e-04 gnorm 0.40 88,571 tok/s
+step  1560 loss 3.5364 lr 1.44e-04 gnorm 0.40 88,558 tok/s
+step  1580 loss 3.3709 lr 1.37e-04 gnorm 0.39 88,558 tok/s
+  eval step 1600: val_loss 3.4464
+step  1600 loss 3.4007 lr 1.30e-04 gnorm 0.43 82,578 tok/s
+step  1620 loss 3.4026 lr 1.25e-04 gnorm 0.40 88,611 tok/s
+step  1640 loss 3.3267 lr 1.20e-04 gnorm 0.37 88,565 tok/s
+step  1660 loss 3.3729 lr 1.15e-04 gnorm 0.38 88,595 tok/s
+step  1680 loss 3.3227 lr 1.11e-04 gnorm 0.36 88,571 tok/s
+step  1700 loss 3.4231 lr 1.08e-04 gnorm 0.38 88,598 tok/s
+step  1720 loss 3.4343 lr 1.05e-04 gnorm 0.37 88,600 tok/s
+step  1740 loss 3.4636 lr 1.03e-04 gnorm 0.40 88,385 tok/s
+step  1760 loss 3.3613 lr 1.01e-04 gnorm 0.40 88,594 tok/s
+step  1780 loss 3.4242 lr 1.00e-04 gnorm 0.38 88,593 tok/s
+[lrsens-v1-block-S4-lr0.001-s100-20261119-173117-p248472] done: val_loss 3.4203 (init 10.9084) in 22.5 min
