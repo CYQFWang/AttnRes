@@ -19,7 +19,7 @@ values**, not its queries. The baseline also carries block 1 in its sum, but by 
 of a stream that has grown tenfold, and late attention barely uses it (0.02-0.04 nats). This is the paper's
 "irreversible loss" and "dilution" argument made concrete: what is lost is specifically the early channel.
 
-![early channel](figs/insight/early_channel.png)
+![early channel](../results/figures/qwen3/insight/early_channel.png)
 
 **B3. A large part of the gain needs no attention over many blocks.** A one-block AttnRes model (sources: the
 embedding and one running sum) gets 31% of Full's gain (R4; the paper's Fig. 6 has the same point). In the 0.6B
@@ -261,7 +261,7 @@ the baseline at the same seed divided by Block's gain.
 
 ### R1 analogue: lower loss throughout training
 
-![gain by depth](figs/r2/gain_by_depth.png)
+![gain by depth](../results/figures/qwen3/r2/gain_by_depth.png)
 
 | final val loss | 11 x 768 | 20 x 576 | 45 x 384 |
 |---|---|---|---|
@@ -285,7 +285,7 @@ the baseline at the same seed divided by Block's gain.
 
 At 0.6B with the full budget (one seed each; same configuration and seed as the reproduction runs):
 
-![0.6B](figs/r2/confirm_0.6b.png)
+![0.6B](../results/figures/qwen3/r2/confirm_0.6b.png)
 
 | 0.6B | final val loss | gain | share of Block's gain | sources per sublayer |
 |---|---|---|---|---|
@@ -329,12 +329,12 @@ on that line: 3 sources, chosen by function rather than by position.
 | Full | 57 | 100% |
 
 At this scale, choosing the right source matters more than the number of sources. V2 also avoids Full's early
-lag (`figs/repro/repro_5_full_0.6b.png`: V2's gain over the baseline is above both Block's and Full's throughout
+lag (`results/figures/qwen3/repro/repro_5_full_0.6b.png`: V2's gain over the baseline is above both Block's and Full's throughout
 the first 4B tokens).
 
 ### R2 and R3 analogues: magnitudes and gradients
 
-![profiles](figs/story/var_profiles.png)
+![profiles](../results/figures/qwen3/story/var_profiles.png)
 
 | | MLP output growth through the stream* | hidden-state gradient, max/min over layers |
 |---|---|---|
@@ -366,7 +366,7 @@ in `results.md` section 5) hide this growth because outputs drop in the last blo
 
 Token-mean weights of the 0.6B V2 model on the three sources, per router:
 
-![routing](figs/story/var_routing.png)
+![routing](../results/figures/qwen3/story/var_routing.png)
 
 * **Query router:** weight on the early channel 0.00-0.08 at every layer.
 * **Key/value router:** 0.04-0.09 up to layer 15, then rising to 0.60 in the last layers. The last layers' keys
@@ -395,7 +395,7 @@ Token-mean weights of the 0.6B V2 model on the three sources, per router:
 
 ### Training dynamics: when the gain is acquired (V5)
 
-![warm-up](figs/story/var_warmup.png)
+![warm-up](../results/figures/qwen3/story/var_warmup.png)
 
 | routing frozen for | val loss | seed sd | share of Block's gain |
 |---|---|---|---|

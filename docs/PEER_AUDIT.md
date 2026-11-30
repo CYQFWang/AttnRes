@@ -8,7 +8,7 @@ No credentials, private annexes or restricted data are needed. The audit runs on
    uv pip install -r environment/requirements.lock.txt
    ```
 2. Track S smoke test: `bash scripts/smoke.sh` → expected last line `SMOKE CHECK PASSED` (pytest: all tests pass).
-3. Track Q self-test: `python qwen3_track/modeling_qwen3_attnres.py --test` → expected: all checks pass (see `logs/qwen3_selftest.txt`).
+3. Track Q self-test: `python src/attnres_qwen3/modeling_qwen3_attnres.py --test` → expected: all checks pass (see `logs/qwen3_selftest.txt`).
 4. Deterministic artefact check (no data needed; uses committed run outputs):
    ```bash
    python scripts/report_tables.py > /dev/null && sha256sum results/TABLES.md

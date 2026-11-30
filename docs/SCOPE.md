@@ -9,7 +9,7 @@
 | third-party code | none used for the method. Track Q builds on HF `transformers` Qwen3 modelling code (Apache-2.0); Track S is written from scratch |
 | data / model access | public HF datasets only (WikiText-103, FineWeb-Edu, CIFAR-100, cosmopedia-v2); no pretrained weights; tokenizers GPT-2 (MIT) and SmolLM2 (Apache-2.0). See `data/README.md` |
 | licences | see `LICENSES.md`; all permit research use; no redistribution of data in this repository |
-| hardware / runtime / storage / API cost | Track S: A100-80GB, ≈70 GPU-h over 181 registered runs, ≈2 GB datasets, ≈10 GB checkpoints, no paid API. Track Q: see `qwen3_track/TRACEABILITY.md` (not recorded in its repository) |
+| hardware / runtime / storage / API cost | Track S: A100-80GB, ≈70 GPU-h over 181 registered runs, ≈2 GB datasets, ≈10 GB checkpoints, no paid API. Track Q: not recorded |
 | metrics / baselines | validation cross-entropy (nats/token) and perplexity, compared with a PreNorm residual baseline of identical size and budget; depth-wise RMS and gradient profiles |
 | risks | (i) at small scale the gain might fall inside seed noise, so we use ≥3 seeds and paired CIs; (ii) "output magnitude" is not precisely defined in the paper; (iii) Muon/MoE/1T-token setting cannot be matched; (iv) no official training code |
 | fallback scope | component tier: the Block AttnRes module alone (forward equations, S=1 ≡ Full equivalence, zero-init ≡ uniform mixing) against the paper's equations and pseudocode, which is fully covered by `tests/` and the Track Q `--test` suite |
@@ -40,8 +40,8 @@
 
 | part | Track S | Track Q |
 |---|---|---|
-| H2 loss | **supported** (main, test split, 4 sizes, FineWeb) | **reproduced** |
-| H1 magnitude | **not supported** under the pre-registered scalar; **reproduced qualitatively** (Fig. 1b) | **reproduced as a description**, not needed for the gain |
-| overall (rule §6.2: H1 and H2 for Block) | **partially supported** | — |
+| H2 loss | **supported** (main, test split, 4 sizes, FineWeb) | **supported** (3 seeds at 0.15B; lower at every evaluation at 0.6B) |
+| H1 magnitude | **reproduced**: same pattern as the paper's figure (Fig. 1b); the pre-registered scalar metric was not met (flawed denominator, `results/TABLES.md` T1) | **reproduced**: same bounded sawtooth; not needed for the gain |
+| overall (rule §6.2: H1 and H2 for Block) | loss supported, magnitude pattern reproduced; formally **partially supported** under rule §6.2 because the pre-registered H1 scalar was not met | — |
 
-Fidelity limitations: dense instead of MoE/KDA-MLA; AdamW instead of Muon; ≤6.2B instead of ≥38B tokens; cosine instead of WSD schedule. See `PROTOCOL.md` §7 and `qwen3_track/reproduction.md` §2.
+Fidelity limitations: dense instead of MoE/KDA-MLA; AdamW instead of Muon; ≤6.2B instead of ≥38B tokens; cosine instead of WSD schedule. See `PROTOCOL.md` §7 and `docs/TRACK_Q_REPRODUCTION.md` §2.

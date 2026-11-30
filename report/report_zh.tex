@@ -6,7 +6,7 @@
 \usepackage[margin=2cm]{geometry}
 \usepackage{graphicx,booktabs,amsmath,xcolor,caption,enumitem}
 \usepackage[hidelinks]{hyperref}
-\graphicspath{{../results/figures/}{../qwen3_track/figs/}}
+\graphicspath{{../results/figures/}{../results/figures/qwen3/}}
 \setlist{nosep,leftmargin=*}
 \captionsetup{font=small,labelfont=bf}
 \newcommand{\res}[1]{\textbf{结果。}#1}
@@ -64,7 +64,7 @@ h_l=\sum_{i<l}\alpha_{i\to l}v_i,\qquad \alpha_{i\to l}=\operatorname{softmax}_i
 \section{设置、协议与偏差}
 \begin{table}[h]\centering\small
 \begin{tabular}{p{0.10\linewidth}p{0.43\linewidth}p{0.41\linewidth}}\toprule
- & Track S（仓库根目录） & Track Q（\texttt{qwen3\_track/}）\\\midrule
+ & Track S（仓库根目录） & Track Q（\texttt{src/attnres\_qwen3/}）\\\midrule
 模型 & 自写 decoder：PreNorm RMSNorm、RoPE、SwiGLU、共享 embedding & Qwen3 结构稠密 decoder，GQA，共享 embedding\\
 规模 & XS 12$\times$256（960 万）、\textbf{M 16$\times$384（2830 万）}、L 16$\times$512、XL 16$\times$768（1.13 亿） & 11$\times$768 / 20$\times$576 / 45$\times$384（约 7700 万）、28$\times$1024（4.41 亿）\\
 数据 & WikiText-103（1.18 亿 token，1 epoch）；FineWeb-Edu（5.9 亿 token）；GPT-2 BPE & cosmopedia-v2（5.4 亿--62 亿 token）；SmolLM2 tokenizer\\
@@ -217,7 +217,7 @@ Q-V5 & Block 对 seed 敏感是早期路由造成的；对路由做预热 & seed
 \item \textbf{规模}：$\le$4.41 亿参数、$\le$62 亿 token。结果检验的是各项 claim 的\emph{方向}，不是原文的绝对数值。Muon、MoE、WSD 都未测试。
 \item \textbf{噪声}：seed 和重跑噪声（$\pm0.01$--$0.015$）与部分效应量相当。只有 1 个 seed 的结果（S 的消融、Q 的 0.6B、滑动窗口）只作描述。
 \item \textbf{Track S 的选择}：FineWeb 的学习率直接沿用，没有重新扫描。事后分析（H1 比值、\S15 的修复）都已标注。选择和确认用的是互不重叠的 seed。
-\item \textbf{Track Q 的可追溯性}：原始日志、配置、引用的 \texttt{results.md}、数据校验和、训练环境都还不在仓库中（\texttt{qwen3\_track/TRACEABILITY.md}）。它的自检在我们的干净环境中通过，只有一项绝对容差在 CPU fp32 下超出（\texttt{logs/qwen3\_selftest.txt}）。
+\item \textbf{Track Q 的可追溯性}：原始日志、配置、引用的 \texttt{results.md}、数据校验和、训练环境由该轨道负责人保存，不在仓库中；每个 Track Q 结果都在 \texttt{results/CLAIMS\_TO\_ARTIFACTS.md} 中对应到文档章节、图和训练参数。它的自检在我们的干净环境中通过，只有一项绝对容差在 CPU fp32 下超出（\texttt{logs/qwen3\_selftest.txt}）。
 \item \textbf{改进 D 的适用范围}：在 MLM（两个尺寸）上成立，在 ViT 上部分成立；在因果语言模型上有可测的代价。
 \end{itemize}
 
@@ -254,7 +254,7 @@ Q-V5 & Block 对 seed 敏感是早期路由造成的；对路由做预热 & seed
 \item Track S 完整表格：\texttt{results/TABLES.md}（T1--T12），由 \texttt{scripts/report\_tables.py} 生成。
 \item 结论到 run 的对照：\texttt{results/CLAIMS\_TO\_ARTIFACTS.md}。
 \item 协议与修订：\texttt{PROTOCOL.md} \S1--\S19。
-\item Track Q 细节：\texttt{qwen3\_track/reproduction.md}（R1--R7）、\texttt{qwen3\_track/variants.md}（V1--V5、第一轮设计 D1--D6、无需训练的诊断）。
+\item Track Q 细节：\texttt{docs/TRACK\_Q\_REPRODUCTION.md}（R1--R7）、\texttt{docs/TRACK\_Q\_VARIANTS.md}（V1--V5、第一轮设计 D1--D6、无需训练的诊断）。
 \item 负结果：\texttt{experiments/negative\_results.md}。
 \item 事件：\texttt{logs/incidents.jsonl}。
 \item 算力（Track S）：181 个完成的 run 加 8 个被中断的 run，共 70.2 A100 小时。

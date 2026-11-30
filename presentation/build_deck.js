@@ -6,7 +6,7 @@
 //   Speaker 3: Track Q (Qwen3-shaped; scale, depth, mechanism, V2) and the joint insight
 // Run:  NODE_PATH=<dir with pptxgenjs, react, react-dom, react-icons, sharp> PPTX_SKILL=<pptx skill dir> node presentation/build_deck.js
 // Slide figures: python presentation/make_slide_figs.py (Track S run data) before this script.
-// Every number is from results/TABLES.md, docs/RESULTS.md, PROTOCOL.md or qwen3_track/*.md.
+// Every number is from results/TABLES.md, docs/RESULTS.md, PROTOCOL.md or docs/TRACK_Q*.md.
 //
 // Colour semantics (never reused for anything else):
 //   tracks   : Track S blue 2B63A6, Track Q purple 7B4AA0 (navigation, headers only)
@@ -378,7 +378,7 @@ async function main() {
       "Lower at all 24 evaluations at 0.6B",
       "Reaches the baseline's final loss with 1.28× fewer steps (paper: 1.25×)",
     ], { x: 6.25, y: 5.55, w: 6.5, h: 1.2, fontSize: 17 });
-    source(s, "qwen3_track/reproduction.md §2, R1 · figs/repro/repro_1_loss.png");
+    source(s, "docs/TRACK_Q_REPRODUCTION.md §2, R1 · results/figures/qwen3/repro/repro_1_loss.png");
     s.addNotes("Speaker 3 · ~50 s.\nI will present Track Q. Here we use a larger, Qwen3-style model: up to 0.6 billion parameters and 6 billion tokens.\nDoes the loss gain survive at this scale? It does. Block AttnRes has lower loss at both sizes, and at 0.6B it is lower at all 24 evaluations. It reaches the baseline's final loss with 1.28 times fewer steps, close to the paper's 1.25.");
   }
 
@@ -400,7 +400,7 @@ async function main() {
       T(s, [{ text: h, options: { bold: true, color: X.Q, fontSize: 18, breakLine: true } }, { text: d, options: { fontSize: 16 } }], { x: 7.7, y: y + 0.12, w: 4.9, h: 1.4 });
     });
     verdict(s, "ok", "Reproduced", 7.5, 6.2, 5.23, 0.55, 17);
-    source(s, "qwen3_track/reproduction.md R2, R4, R7 · figs/story/r7_depth.png");
+    source(s, "docs/TRACK_Q_REPRODUCTION.md R2, R4, R7 · results/figures/qwen3/story/r7_depth.png");
     s.addNotes("Speaker 3 · ~45 s.\nThe paper also says AttnRes helps deeper models more. We kept the parameter count fixed and only changed the depth. The gain grows from 0.054 at 11 layers to 0.097 at 45 layers. Put differently, going deeper costs the baseline 0.1 nats, but AttnRes only about half of that.\nBlock also keeps 94 percent of Full AttnRes's gain, and one single block keeps 31 percent, exactly the paper's number.");
   }
 
@@ -424,7 +424,7 @@ async function main() {
     });
     box(s, M, 6.0, CW, 0.75, X.soft, "take");
     T(s, "One early channel carries the long-range reading, not the embedding.", { x: M + 0.3, y: 6.0, w: CW - 0.6, h: 0.75, fontSize: 19, bold: true, color: X.Q, valign: "middle" });
-    source(s, "qwen3_track/reproduction.md R5 · figs/insight/early_channel.png · 0.6B and 0.15B checkpoints");
+    source(s, "docs/TRACK_Q_REPRODUCTION.md R5 · results/figures/qwen3/insight/early_channel.png · 0.6B and 0.15B checkpoints");
     s.addNotes("Speaker 3 · ~55 s.\nNext we asked where the gain comes from. The weight maps suggest the embedding is read everywhere, so we checked with a removal test: on a trained model, we cut one source out of every later layer's mix, and measured how much the loss went up.\nRemoving the first block costs more than one nat. Any other block costs at most 0.16, and the embedding almost nothing, even though it gets up to 57 percent of the weight.\nSo the long-range reading goes through one early channel, which the weight maps alone do not show.");
   }
 
@@ -449,7 +449,7 @@ async function main() {
       showValue: true, dataLabelPosition: "outEnd", dataLabelColor: X.ink, dataLabelFormatCode: "0.000", dataLabelFontSize: 13, valAxisMinVal: 0, valAxisMaxVal: 0.12,
       valAxisMajorUnit: 0.02, valAxisLabelFormatCode: "0.00", showLegend: true, legendPos: "b", showTitle: true,
       title: "Loss reduction vs baseline, same parameters", ...chartText, dataLabelFontSize: 13, objectName: "v2-chart" });
-    source(s, "qwen3_track/variants.md §2 (V2), §3, §4 · figs/r2/gain_by_depth.png, confirm_0.6b.png");
+    source(s, "docs/TRACK_Q_VARIANTS.md §2 (V2), §3, §4 · results/figures/qwen3/r2/gain_by_depth.png, confirm_0.6b.png");
     s.addNotes("Speaker 3 · ~50 s.\nIf one early channel does the work, we should not need eight sources. Our design V2 lets each layer mix only three: the embedding, block one, and the plain sum of everything else. We wrote the prediction before training.\nV2 gets 109 percent of Block's gain at all three depths, and beats Block in six of seven seed pairs. At 0.6B it matches Full AttnRes; with one seed we say 'matches', not 'beats'.\nV2 keeps this gain even though its hidden state grows like the baseline's, which again points to the early channel as the main source of the gain.");
   }
 
@@ -471,7 +471,7 @@ async function main() {
       "Two different setups (model shape, data, scale) agree",
       "Gains of 0.04–0.08 nats vs the paper's 0.02–0.026, partly because we train for much shorter",
     ], { x: 8.65, y: 2.65, w: 4.08, h: 4.1, fontSize: 18 });
-    source(s, "results/TABLES.md T3 (3 seeds each) · qwen3_track/reproduction.md R1 (77M: 3 seeds; 441M: 1 seed)");
+    source(s, "results/TABLES.md T3 (3 seeds each) · docs/TRACK_Q_REPRODUCTION.md R1 (77M: 3 seeds; 441M: 1 seed)");
     s.addNotes("Speaker 3 · ~35 s.\nNow let me put the two tracks side by side. From 10 million to 0.6 billion parameters, AttnRes lowers the loss at every size we tested, in two different setups with different models and data. Our gains are larger than the paper's, partly because we train for much shorter.");
   }
 
@@ -494,7 +494,7 @@ async function main() {
     circle(s, IC.key, M + 0.3, 5.57, 0.85, X.ours, "key");
     T(s, "How fast the depth weights form early is a key knob, and the right speed depends on the task.",
       { x: M + 1.4, y: 5.3, w: CW - 1.7, h: 1.4, fontSize: 22, bold: true, color: X.white, valign: "middle" });
-    source(s, "qwen3_track/variants.md V5 (warm-up) · results/TABLES.md T7, T9 · figS_entropy");
+    source(s, "docs/TRACK_Q_VARIANTS.md V5 (warm-up) · results/TABLES.md T7, T9 · figS_entropy");
     s.addNotes("Speaker 3 · ~45 s.\nBeyond loss, the two tracks also point to the same knob: how fast the depth weights form early in training.\nIn Track Q, if we freeze the pseudo-queries for the first quarter of training, half of the gain is lost for good. So for next-word prediction, the depth weights must form early.\nIn Track S, masked LM forms its depth weights too fast and gets stuck, and slowing them fixes this.\nSo the right speed depends on the task.");
   }
 
@@ -561,7 +561,7 @@ async function main() {
     s.addTable(rows, { x: M, y: 1.65, w: CW, colW: [2.9, 3.45, 2.75, 3.03], fontFace: FONT, fontSize: 17, color: X.ink, valign: "middle",
       border: { type: "solid", pt: 1, color: X.line }, rowH: [0.55, 0.72, 0.72, 0.72], margin: [4, 10, 4, 10], objectName: "claims" });
     T(s, "Thank you · questions welcome", { x: M, y: 5.6, w: CW, h: 0.9, fontSize: 30, bold: true, color: X.navy, align: "center", valign: "middle" });
-    source(s, "report/report.pdf · results/TABLES.md · qwen3_track/ · frozen tag week12-freeze");
+    source(s, "report/report.pdf · results/TABLES.md · docs/TRACK_Q*.md · frozen tag week12-freeze");
     s.addNotes("Speaker 1 · ~25 s.\nTo sum up. Both parts of the claim reproduce in both tracks: the hidden state stays bounded, as in the paper's figure, and the loss is lower. Beyond the paper, we found a fix that makes AttnRes work for masked language models, and a three-source design that matches Block. Thank you, we are happy to take questions.");
   }
 

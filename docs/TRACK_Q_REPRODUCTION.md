@@ -5,8 +5,8 @@ small dense language models. For each claim it gives what the paper says and on 
 see if the claim carries over to our setting, what we measured, and our verdict. The paper's systems material
 (pipeline caching, two-phase inference, latency) is out of scope.
 
-Companion documents: `variants.md` (our own modifications, evaluated against the same claims), `README.md`
-(summary). Every number here is from `results.md`, which keeps the full log.
+Companion documents: `TRACK_Q_VARIANTS.md` (our own modifications, evaluated against the same claims), `TRACK_Q.md`
+(summary). Every number here is from the track's full training log (`results.md`, kept by the track owner; not part of this repository).
 
 ---
 
@@ -70,7 +70,7 @@ Vocabulary used below: a *source* is something that can be attended to (embeddin
 
 **How precise the numbers are.** Losses are validation cross-entropy in nats. Across seeds, the baseline's final
 loss varies by sd 0.004, Block's by sd 0.013-0.016. Block is much more seed-sensitive (its seed order is fixed in
-the first 500 steps, see `variants.md`). A difference below about 0.015 between two single runs is therefore not
+the first 500 steps, see `TRACK_Q_VARIANTS.md`). A difference below about 0.015 between two single runs is therefore not
 a result. Comparisons at the same seed share the data order and the initial weights. Full AttnRes and some
 mechanism arms have one seed, and we say so where it matters.
 
@@ -90,7 +90,7 @@ more, so the gap could be nearer 0.04.
 
 **What we measured.**
 
-![R1](figs/repro/repro_1_loss.png)
+![R1](../results/figures/qwen3/repro/repro_1_loss.png)
 
 | | baseline | Block | gap |
 |---|---|---|---|
@@ -107,7 +107,7 @@ more, so the gap could be nearer 0.04.
 
 **Verdict: reproduced.** The size of the gain matches Fig. 7 for our shape. The late widening is not reproduced
 and is probably specific to the schedule. The timing matters later: the advantage is acquired early in training
-(`variants.md`, routing warm-up).
+(`TRACK_Q_VARIANTS.md`, routing warm-up).
 
 ---
 
@@ -124,7 +124,7 @@ at least 5x from first to last layer. Block: no upward trend, with a period equa
 
 **What we measured.**
 
-![R2](figs/repro/repro_2_magnitude.png)
+![R2](../results/figures/qwen3/repro/repro_2_magnitude.png)
 
 | | baseline | Block | Full |
 |---|---|---|---|
@@ -140,7 +140,7 @@ does not show:
   sublayer of a block writes 1.4-3.3x larger outputs than the first. "Bounded" really means a sawtooth.
 * **Bounded magnitudes are not needed for a large part of the gain.** An AttnRes model with all layers in one
   block (sources: embedding and one running sum) grows like the baseline (hidden RMS 0.8 -> 8.6) and still beats
-  it by 0.017 nats (green curve in the lower-left panel above; R4). `variants.md` goes further: models that recover all of Block's
+  it by 0.017 nats (green curve in the lower-left panel above; R4). `TRACK_Q_VARIANTS.md` goes further: models that recover all of Block's
   gain while keeping baseline-like growth.
 
 **Verdict: reproduced as a description.** Block AttnRes does bound magnitudes, in a periodic way. Our data do not
@@ -160,7 +160,7 @@ in the weight gradients and in the size of the updates.
 
 **What we measured** (each curve divided by its mean over layers):
 
-![R3](figs/repro/repro_3_gradients.png)
+![R3](../results/figures/qwen3/repro/repro_3_gradients.png)
 
 | max / min over layers | baseline | Block | Full |
 |---|---|---|---|
@@ -195,7 +195,7 @@ one block recovering about 30%.
 
 **What we measured.** At 0.15b (one seed of each granularity):
 
-![R4](figs/repro/repro_4_granularity.png)
+![R4](../results/figures/qwen3/repro/repro_4_granularity.png)
 
 | 0.15b, seed 0 | val loss | gain over baseline | share of Full's gain |
 |---|---|---|---|
@@ -209,7 +209,7 @@ within seed noise at this scale. The one-block point lands exactly on the paper'
 
 At 0.6B with the full budget (one seed each):
 
-![R4 0.6B](figs/repro/repro_5_full_0.6b.png)
+![R4 0.6B](../results/figures/qwen3/repro/repro_5_full_0.6b.png)
 
 | 0.6B | val loss | gain over baseline | share of Full's gain |
 |---|---|---|---|
@@ -246,7 +246,7 @@ text suggests, removing a source with large weight should cost loss roughly in p
 paper plots. On the right is the *contribution share*, weight x RMS of the source, i.e. how much of the mixed
 vector actually comes from that source.
 
-![R5a](figs/0.6b/alpha_maps_block.png)
+![R5a](../results/figures/qwen3/0.6b/alpha_maps_block.png)
 
 * (a) Locality: **reproduced.** Mid-depth consumers put 40-65% of their weight on the current block.
 * (c) Block and Full show the same structure: **reproduced.**
@@ -261,7 +261,7 @@ vector actually comes from that source.
 Since weights can mislead, we tested what each source *does* by removing it (zero training, on trained
 checkpoints, held-out data):
 
-![R5b](figs/insight/early_channel.png)
+![R5b](../results/figures/qwen3/insight/early_channel.png)
 
 * **Long-range reading is almost entirely one source: block 1**, the output of the first 3-4 layers. Removing it
   from every consumer two or more blocks downstream costs 1.0 nats (0.6B) and 1.7 nats (0.15b). Doing the same for
@@ -270,7 +270,7 @@ checkpoints, held-out data):
   mid-depth attention and late MLPs hardly do. The baseline's late attention barely uses the same content
   (0.02-0.04 nats when it is subtracted), because by then it is a small part of a stream that has grown tenfold.
   This is the paper's "irreversible loss" in action, and AttnRes undoes it.
-* With separate routing for queries and for keys/values (`variants.md`), late layers give block 1 a key/value
+* With separate routing for queries and for keys/values (`TRACK_Q_VARIANTS.md`), late layers give block 1 a key/value
   weight of 0.25-0.35 but a query weight of 0.02-0.04. **Late attention matches deep queries against shallow keys
   and values.**
 * Making routing input-independent after training (replacing per-token weights by their mean) costs 0.83 nats
@@ -279,7 +279,7 @@ checkpoints, held-out data):
 
 **Verdict.** The pictures are reproduced. The "embedding persistence" interpretation does not survive a removal
 test. The "learned skip connections" are real and are essentially **one** skip, from the first block to typed
-readers. These findings are the starting point of `variants.md`.
+readers. These findings are the starting point of `TRACK_Q_VARIANTS.md`.
 
 ---
 
@@ -300,7 +300,7 @@ same relative size at 20 layers.
 **What we measured** (20 layers, short runs; each variant's gain as a fraction of its parent model's gain: Full
 for the paper, Block for us).
 
-![R6](figs/story/r6_ablations.png)
+![R6](../results/figures/qwen3/story/r6_ablations.png)
 
 | variant | ours | paper |
 |---|---|---|
@@ -333,7 +333,7 @@ AttnRes's is ≈ 45. AttnRes gains most for the deepest, narrowest shapes, i.e. 
 
 **What we measured** (11 x 768, 20 x 576, 45 x 384; 76-78M non-embedding parameters; 0.54B tokens; 2-3 seeds):
 
-![R7](figs/story/r7_depth.png)
+![R7](../results/figures/qwen3/story/r7_depth.png)
 
 | | 11 layers | 20 layers | 45 layers |
 |---|---|---|---|
@@ -348,7 +348,7 @@ AttnRes's is ≈ 45. AttnRes gains most for the deepest, narrowest shapes, i.e. 
   move, only the penalty for depth shrink.
 
 **Verdict: reproduced** (gain grows with depth). The shift of the optimum is not observed at this budget.
-`variants.md` identifies which part of the mechanism is responsible for the depth dependence.
+`TRACK_Q_VARIANTS.md` identifies which part of the mechanism is responsible for the depth dependence.
 
 ---
 

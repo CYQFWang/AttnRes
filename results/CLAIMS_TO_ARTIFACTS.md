@@ -34,20 +34,20 @@ How to trace any row:
 | S22 | collapse happens in the first 200 steps (entropy trajectories) | fig10 | `mlm-v1`, `mlm-improve(-test)`, `mlm-improve-abl`, `clm-check`, `repro-v1-rerun` | as above | descriptive |
 | S23 | compute and run record: 181 ok runs, 8 killed, 70.2 A100-h | T10 | all | all | — |
 
-## Track Q (`qwen3_track/`)
+## Track Q (`src/attnres_qwen3/`, `docs/TRACK_Q*.md`, `results/figures/qwen3/`)
 
-The reported numbers and figures are in the track documents. The raw training logs/TensorBoard runs, configs and the `results.md` log cited by those documents are **not** in this repository yet; see `qwen3_track/TRACEABILITY.md`.
+The reported numbers and figures are in the track documents `docs/TRACK_Q_REPRODUCTION.md` and `docs/TRACK_Q_VARIANTS.md`; each row below gives the figure and the training flags. The raw training logs, resolved configs and the full log `results.md` cited by those documents are kept by the track owner and are not part of this repository.
 
 | # | claim / result | where reported | figure | commands / flags |
 |---|---|---|---|---|
-| Q1 | Block −0.042 (0.6B, 1 seed), −0.049 ± 0.009 (0.15b, 3 seeds); lower at every eval | reproduction.md R1 | figs/repro/repro_1_loss.png | `train.py --preset 0.6b --mode block/baseline`; `--preset 0.15b` |
+| Q1 | Block −0.042 (0.6B, 1 seed), −0.049 ± 0.009 (0.15b, 3 seeds); lower at every eval | TRACK_Q_REPRODUCTION.md R1 | results/figures/qwen3/repro/repro_1_loss.png | `src/attnres_qwen3/train.py --preset 0.6b --mode block/baseline`; `--preset 0.15b` |
 | Q2 | baseline magnitude grows; Block sawtooth; one-block model grows yet gains 0.017 | R2 | repro_2_magnitude.png | `--attn_res_block_size` (one block) |
 | Q3 | hidden-state gradient 7.2×→3.8×; weight grads and AdamW updates not more uniform | R3 | repro_3_gradients.png | `study_hooks.py` (`--study_every`) |
 | Q4 | Block 94% of Full (0.6B); one block 31%; Full lags early | R4 | repro_4_granularity.png, repro_5_full_0.6b.png | `--mode full` |
-| Q5 | embedding weight non-functional; long-range reading = one early channel | R5; variants App. B | figs/0.6b/alpha_maps_block.png, figs/insight/early_channel.png | removal experiments on 0.6B checkpoints |
-| Q6 | static mixing 48%; input-dependent query 95% (after 1/d fix); sliding window −0.42 | R6 | figs/story/r6_ablations.png | `--attn_res_query`, `--attn_res_bias`, `--attn_res_window`, `--attn_res_query_scaled` |
-| Q7 | gain grows with depth: 0.054/0.067/0.097 | R7 | figs/story/r7_depth.png | `--preset 0.15b-L11` / default / `0.15b-L45` |
-| Q8 | V1/V2 early-channel designs: V2 109% of Block at each depth, p = 0.025 (7 pairs); 0.6B V2 1.3822 | variants §3 | figs/r2/gain_by_depth.png, confirm_0.6b.png | `--attn_res_body channel [--attn_res_split_qkv]` |
-| Q9 | V3 K/V only 39%, V4 MLP only 10%, readout only 26% | variants §3 (R6 analogue) | — | `--attn_res_readers kv/mlp --no-attn_res_final` |
-| Q10 | V5 routing warm-up loses half the gain | variants §3 | figs/story/var_warmup.png | `--attn_res_freeze_steps 200/500` |
-| Q11 | first-round designs D1–D6 all fail | variants App. A | figs/abl/* | flags in variants App. D |
+| Q5 | embedding weight non-functional; long-range reading = one early channel | R5; TRACK_Q_VARIANTS.md App. B | results/figures/qwen3/0.6b/alpha_maps_block.png, results/figures/qwen3/insight/early_channel.png | removal experiments on 0.6B checkpoints |
+| Q6 | static mixing 48%; input-dependent query 95% (after 1/d fix); sliding window −0.42 | R6 | results/figures/qwen3/story/r6_ablations.png | `--attn_res_query`, `--attn_res_bias`, `--attn_res_window`, `--attn_res_query_scaled` |
+| Q7 | gain grows with depth: 0.054/0.067/0.097 | R7 | results/figures/qwen3/story/r7_depth.png | `--preset 0.15b-L11` / default / `0.15b-L45` |
+| Q8 | V1/V2 early-channel designs: V2 109% of Block at each depth, p = 0.025 (7 pairs); 0.6B V2 1.3822 | TRACK_Q_VARIANTS.md §3 | results/figures/qwen3/r2/gain_by_depth.png, confirm_0.6b.png | `--attn_res_body channel [--attn_res_split_qkv]` |
+| Q9 | V3 K/V only 39%, V4 MLP only 10%, readout only 26% | TRACK_Q_VARIANTS.md §3 (R6 analogue) | — | `--attn_res_readers kv/mlp --no-attn_res_final` |
+| Q10 | V5 routing warm-up loses half the gain | TRACK_Q_VARIANTS.md §3 | results/figures/qwen3/story/var_warmup.png | `--attn_res_freeze_steps 200/500` |
+| Q11 | first-round designs D1–D6 all fail | TRACK_Q_VARIANTS.md App. A | results/figures/qwen3/abl/* | flags in TRACK_Q_VARIANTS.md App. D |

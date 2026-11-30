@@ -10,8 +10,8 @@ has two parts:
 
 | part | document | question |
 |---|---|---|
-| reproduction | [`reproduction.md`](reproduction.md) | Do the paper's claims hold at small scale, and does its explanation hold? |
-| own variants | [`variants.md`](variants.md) | What does AttnRes actually use, and can a simpler mechanism do the same or better? |
+| reproduction | [`TRACK_Q_REPRODUCTION.md`](TRACK_Q_REPRODUCTION.md) | Do the paper's claims hold at small scale, and does its explanation hold? |
+| own variants | [`TRACK_Q_VARIANTS.md`](TRACK_Q_VARIANTS.md) | What does AttnRes actually use, and can a simpler mechanism do the same or better? |
 
 ## Main results
 
@@ -60,11 +60,23 @@ diluted as the stream grows with depth.
 
 | figure | content |
 |---|---|
-| `figs/repro/repro_1_loss.png` | R1: loss curves, gap over training, gain vs model shape |
-| `figs/repro/repro_2_magnitude.png`, `repro_3_gradients.png` | R2 / R3: magnitudes and gradients across depth |
-| `figs/repro/repro_4_granularity.png`, `repro_5_full_0.6b.png` | R4: block granularity; Full vs Block at 0.6B |
-| `figs/0.6b/alpha_maps_block.png`, `figs/insight/early_channel.png` | R5: weight vs contribution; removal experiments |
-| `figs/story/r6_ablations.png`, `r7_depth.png` | R6: Table-4 arms; R7: depth |
-| `figs/r2/gain_by_depth.png`, `confirm_0.6b.png` | variants: gains by depth and arm; 0.6B confirmation |
-| `figs/story/var_profiles.png`, `var_routing.png`, `var_warmup.png` | variants: magnitudes/gradients, learned routing, warm-up |
+| `results/figures/qwen3/repro/repro_1_loss.png` | R1: loss curves, gap over training, gain vs model shape |
+| `results/figures/qwen3/repro/repro_2_magnitude.png`, `repro_3_gradients.png` | R2 / R3: magnitudes and gradients across depth |
+| `results/figures/qwen3/repro/repro_4_granularity.png`, `repro_5_full_0.6b.png` | R4: block granularity; Full vs Block at 0.6B |
+| `results/figures/qwen3/0.6b/alpha_maps_block.png`, `results/figures/qwen3/insight/early_channel.png` | R5: weight vs contribution; removal experiments |
+| `results/figures/qwen3/story/r6_ablations.png`, `r7_depth.png` | R6: Table-4 arms; R7: depth |
+| `results/figures/qwen3/r2/gain_by_depth.png`, `confirm_0.6b.png` | variants: gains by depth and arm; 0.6B confirmation |
+| `results/figures/qwen3/story/var_profiles.png`, `var_routing.png`, `var_warmup.png` | variants: magnitudes/gradients, learned routing, warm-up |
 
+
+## Where the Track Q files are
+
+| what | path |
+|---|---|
+| model (Qwen3-shaped AttnRes, 51 correctness checks) | `src/attnres_qwen3/modeling_qwen3_attnres.py` (`python src/attnres_qwen3/modeling_qwen3_attnres.py --test`; output in `logs/qwen3_selftest.txt`) |
+| packed variable-length attention, data loader | `src/attnres_qwen3/varlen_attention.py`, `src/attnres_qwen3/multipack_loader.py` |
+| training (DDP), study hooks for magnitudes/gradients | `src/attnres_qwen3/train.py`, `src/attnres_qwen3/study_hooks.py` (`torchrun --nproc_per_node N src/attnres_qwen3/train.py --preset 0.15b --mode block ...`; flags in `TRACK_Q_VARIANTS.md` App. D) |
+| corpus token statistics | `scripts/qwen3_data_stats.py` |
+| write-ups | `docs/TRACK_Q_REPRODUCTION.md`, `docs/TRACK_Q_VARIANTS.md` |
+| figures | `results/figures/qwen3/` |
+| coding-agent prompts | `logs/agents/track_Q_prompts.md` (ledger: `AI_USAGE.md` section B) |
